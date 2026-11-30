@@ -50,14 +50,35 @@ h1{font-size:clamp(40px,7vw,72px);line-height:1.05;letter-spacing:-.025em;margin
 .tilt{position:relative;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .mac.live .tilt{transition:transform .08s linear}
 .mac svg.body{width:100%;height:auto;display:block}
-.screen{position:absolute;left:16.8%;top:5.714%;width:66.4%;height:75.714%;border-radius:1.8%/2.8%;overflow:hidden;container-type:inline-size;color:#fff;text-align:start}
+.float{position:relative}
+.lid{position:relative;transform-origin:50% 100%}
+.base{display:block;width:100%;height:auto;margin-top:-.4%;position:relative;cursor:pointer}
+.shadow{height:24px;margin:4px auto 0;width:80%;border-radius:50%;background:radial-gradient(closest-side,light-dark(rgba(0,0,0,.22),rgba(80,120,255,.22)),transparent)}
+.boot{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+.mac.armed .boot{opacity:1}
+.mac.armed .lid{transform:perspective(1200px) rotateX(-86deg)}
+.mac.armed .win,.mac.armed .dock{opacity:0}
+.mac.on .lid{animation:open 1.7s cubic-bezier(.5,0,.2,1) .15s both}
+.mac.on .boot{animation:boot .9s ease 1.4s both}
+.mac.on .win{animation:pop .8s cubic-bezier(.2,.9,.3,1.2) 1.9s both}
+.mac.on .dock{animation:dockIn .7s cubic-bezier(.2,.9,.3,1.2) 2.2s both}
+.mac.on .float{animation:float 6s ease-in-out 2.9s infinite}
+.mac.on .shadow{animation:shadow 6s ease-in-out 2.9s infinite}
+#doneBtn{animation:nudge 2.6s ease-out 3.2s infinite}
+@keyframes open{from{transform:perspective(1200px) rotateX(-86deg)}to{transform:perspective(1200px) rotateX(0)}}
+@keyframes boot{from{opacity:1}to{opacity:0}}
+@keyframes dockIn{from{opacity:0;transform:translate(-50%,160%)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes shadow{50%{transform:scaleX(.86);opacity:.55}}
+@keyframes nudge{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--blue) 55%,transparent)}70%,100%{box-shadow:0 0 0 1.4cqw transparent}}
+.screen{position:absolute;left:16.8%;top:6.751%;width:66.4%;height:89.451%;border-radius:1.8%/2.8%;overflow:hidden;container-type:inline-size;color:#fff;text-align:start}
 .notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:9cqw;height:2.2cqw;background:var(--bezel);border-radius:0 0 1cqw 1cqw;z-index:2}
 .menubar{position:absolute;top:0;left:0;right:0;height:3.4cqw;padding:0 2cqw;display:flex;justify-content:space-between;align-items:center;font-size:1.8cqw;background:rgba(255,255,255,.16);font-variant-numeric:tabular-nums}
 .mb{display:flex;gap:2cqw;align-items:center;white-space:nowrap}
 .batt{width:3.8cqw;height:1.8cqw;border:1px solid rgba(255,255,255,.85);border-radius:.5cqw;padding:1px;display:flex}
 .batt i{display:block;height:100%;width:0;background:#fff;border-radius:.25cqw;transition:width .5s}
 .batt.full i{background:#30d158}
-.win{position:absolute;left:12%;right:12%;top:11%;bottom:22%;background:var(--win);border-radius:2.4cqw;box-shadow:0 2cqw 5cqw rgba(0,0,0,.3);display:grid;grid-template-rows:auto 1fr auto;padding:1.8cqw 3.2cqw 2.8cqw;color:var(--ink);animation:pop .8s cubic-bezier(.2,.9,.3,1.2) both}
+.win{position:absolute;left:12%;right:12%;top:11%;bottom:22%;background:var(--win);border-radius:2.4cqw;box-shadow:0 2cqw 5cqw rgba(0,0,0,.3);display:grid;grid-template-rows:auto 1fr auto;padding:1.8cqw 3.2cqw 2.8cqw;color:var(--ink)}
 .lights{display:flex;gap:1cqw;direction:ltr}
 .lights i{width:1.5cqw;height:1.5cqw;border-radius:50%;background:#ff5f57}
 .lights i:nth-child(2){background:#febc2e}
@@ -81,7 +102,7 @@ h1{font-size:clamp(40px,7vw,72px);line-height:1.05;letter-spacing:-.025em;margin
 @container (max-width:420px){.bars{display:none}.win{bottom:21%}}
 .swap{animation:swap .45s ease both}
 @keyframes swap{from{opacity:0;transform:translateY(8px)}}
-@keyframes pop{from{opacity:0;transform:scale(.92) translateY(3%)}}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(3%)}to{opacity:1;transform:none}}
 .dock{position:absolute;left:50%;bottom:2cqw;transform:translateX(-50%);display:flex;align-items:flex-end;gap:1.1cqw;padding:.9cqw 1.1cqw;border-radius:2.2cqw;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.3);direction:ltr}
 .dock a{position:relative;display:block;width:6.2cqw;aspect-ratio:1;transform-origin:50% 100%;transition:transform .15s;filter:drop-shadow(0 .4cqw .6cqw rgba(0,0,0,.25))}
 .dock a svg{width:100%;height:100%;display:block}
@@ -178,8 +199,10 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
   <p class="src"><span class="ar">مأخوذ من فيديو Brandon Butch: </span><span class="en">Based on Brandon Butch’s video: </span><a href="https://www.youtube.com/watch?v=GJsHirEbBFs">M4 MacBook Air (2025) – First 24 Things To Do</a></p>
   <div class="mac" id="mac">
+  <div class="float">
    <div class="tilt" id="tilt">
-    <svg class="body" viewBox="0 0 1000 560" aria-hidden="true">
+   <div class="lid">
+    <svg class="body" viewBox="0 0 1000 474" aria-hidden="true">
       <defs>
         <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stop-color="#1b3a8f"/><stop offset=".45" stop-color="#3a6fe0"/><stop offset=".75" stop-color="#7c5ce6"/><stop offset="1" stop-color="#f08a5d"/>
@@ -190,9 +213,6 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <rect x="150" y="14" width="700" height="460" rx="28" fill="var(--bezel)"/>
       <rect x="168" y="32" width="664" height="424" rx="12" fill="url(#wall)"/>
       <rect id="glowR" x="168" y="32" width="664" height="424" rx="12" fill="url(#glow)" opacity=".25" style="transition:opacity .8s"/>
-      <path d="M40 474h920l-14 26a24 24 0 0 1-20 12H74a24 24 0 0 1-20-12z" fill="url(#deck)"/>
-      <path d="M430 474h140v4a8 8 0 0 1-8 8H438a8 8 0 0 1-8-8z" fill="var(--deck2)"/>
-      <rect x="40" y="472" width="920" height="4" rx="2" fill="var(--deck)"/>
     </svg>
     <div class="screen" id="screen">
       <div class="menubar"><div class="mb" id="mbL"></div><div class="mb"><span id="battTxt">0%</span><span class="batt" id="batt"><i id="battFill"></i></span><span id="clock"></span></div></div>
@@ -209,8 +229,17 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="dock" id="dockEl" role="navigation" aria-label="Sections"></div>
       <div class="glare"></div>
       <canvas id="confetti"></canvas>
+      <div class="boot"></div>
     </div>
    </div>
+   <svg class="base" id="base" viewBox="0 470 1000 50" aria-hidden="true">
+      <path d="M40 474h920l-14 26a24 24 0 0 1-20 12H74a24 24 0 0 1-20-12z" fill="url(#deck)"/>
+      <path d="M430 474h140v4a8 8 0 0 1-8 8H438a8 8 0 0 1-8-8z" fill="var(--deck2)"/>
+      <rect x="40" y="472" width="920" height="4" rx="2" fill="var(--deck)"/>
+   </svg>
+   </div>
+  </div>
+  <div class="shadow"></div>
   </div>
   <p class="hint"><span class="ar">جرّب الشاشة: اضغط «تم» لإنجاز الخطوة التالية، أو افتح قسمًا من شريط Dock.</span><span class="en">Try the screen: tap Done to finish the next step, or open a section from the Dock.</span></p>
 </header>
@@ -383,6 +412,12 @@ dk.addEventListener('pointermove',e=>{
 dk.addEventListener('pointerleave',()=>{[...dk.children].forEach(a=>a.style.transform='')});
 function tickClock(){const ar=L()==='ar';$('clock').textContent=new Date().toLocaleTimeString(ar?'ar':'en-US',{hour:'numeric',minute:'2-digit'});$('mbL').innerHTML=(ar?['Finder','ملف','تعديل','عرض']:['Finder','File','Edit','View']).map((m,i)=>i?`<span>${m}</span>`:`<b>${m}</b>`).join('')}
 setInterval(tickClock,20000);
+function playIntro(){mac.classList.remove('on');void mac.offsetWidth;mac.classList.add('on')}
+if(!reduce){
+  mac.classList.add('armed');
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){playIntro();io.disconnect()}},{threshold:.35});io.observe(mac)}else playIntro();
+  $('base').addEventListener('click',playIntro);
+}
 function confetti(){
   if(reduce)return;
   const cv=$('confetti'),r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1,W=r.width,H=r.height;
