@@ -11,7 +11,7 @@
    PICTURE a large drawn laptop whose screen shows your live setup progress
    COLOUR white / #f5f5f7 bands, near-black ink, one blue #0071e3; night is black / #1d1d1f
    TYPE system SF on Macs, Inter + IBM Plex Sans Arabic elsewhere
-   LAYOUT centred headline over a full-width laptop; chapters as alternating bands of 2x2 cards; phone stacks */
+   LAYOUT centred headline over a full-width laptop; chapters as alternating bands of 2-col cards; phone stacks */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#000000);--alt:light-dark(#f5f5f7,#101012);--card:light-dark(#ffffff,#1c1c1e);
 --ink:light-dark(#1d1d1f,#f5f5f7);--sub:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#d2d2d7,#38383a);
@@ -41,10 +41,11 @@ nav .in{display:flex;align-items:center;gap:18px;height:52px;font-size:13px}
 .hero{text-align:center;padding-top:clamp(40px,7vw,88px);background:var(--bg);overflow:hidden}
 h1{font-size:clamp(40px,7vw,72px);line-height:1.05;letter-spacing:-.025em;margin:0 auto 14px;font-weight:700;max-width:14ch}
 #app[data-lang=ar] h1,#app[data-lang=ar] h2{letter-spacing:0;line-height:1.2}
-.lead{font-size:clamp(19px,2.4vw,24px);color:var(--sub);max-width:34ch;margin:0 auto 22px;line-height:1.4}
+.lead{font-size:clamp(19px,2.4vw,24px);color:var(--sub);max-width:36ch;margin:0 auto 22px;line-height:1.4}
 .cta{display:flex;gap:22px;justify-content:center;align-items:center;flex-wrap:wrap;font-size:17px}
 .btn{background:var(--blue);color:#fff;border-radius:99px;padding:11px 22px;font-weight:500}
 .btn:hover{text-decoration:none;filter:brightness(1.08)}
+.src{margin:16px auto 0;font-size:14px;color:var(--sub)}
 .mac{width:min(980px,100%);margin:clamp(28px,5vw,56px) auto 0;display:block}
 .mac svg{width:100%;height:auto;display:block}
 .band{padding-block:clamp(56px,8vw,104px)}
@@ -52,35 +53,53 @@ h1{font-size:clamp(40px,7vw,72px);line-height:1.05;letter-spacing:-.025em;margin
 .head{display:grid;gap:6px;margin-bottom:clamp(28px,4vw,44px)}
 .tag{color:var(--blue);font-weight:600;font-size:17px}
 h2{font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:700}
-.head p{color:var(--sub);font-size:19px;margin:6px 0 0;max-width:46ch}
+.head p{color:var(--sub);font-size:19px;margin:6px 0 0;max-width:48ch}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.card{background:var(--card);border-radius:22px;padding:26px 26px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-content:start;transition:transform .25s}
+.grid>.card:last-child:nth-child(odd){grid-column:1/-1}
+.card{background:var(--card);border-radius:22px;padding:26px 26px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-content:start}
 .band:not(.alt) .card{background:var(--alt)}
 .card h3{font-size:21px;line-height:1.3;margin:4px 0 2px;letter-spacing:-.01em}
 .card p{margin:0;color:var(--sub);font-size:16px;grid-column:2}
-.path{grid-column:2;margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 6px;font-size:13px;color:var(--ink)}
+.card ul{margin:6px 0 0;padding-inline-start:18px;color:var(--sub);font-size:16px;grid-column:2}
+.card li{margin:3px 0}
+.meta{grid-column:2;margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.path{display:flex;flex-wrap:wrap;gap:4px 6px;font-size:13px}
 .path i{font-style:normal;color:var(--sub)}
 .path span{background:color-mix(in srgb,var(--blue) 10%,transparent);color:var(--blue);padding:3px 10px;border-radius:99px;white-space:nowrap}
+.vid{font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .chk{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:transparent;cursor:pointer;display:grid;place-items:center;margin-top:3px;padding:0;color:#fff;transition:background .2s,border-color .2s}
 .chk svg{width:16px;height:16px;opacity:0}
 .card.done .chk{background:var(--ok);border-color:var(--ok)}
 .card.done .chk svg{opacity:1}
 .card.done h3{color:var(--sub)}
 .keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.key{background:var(--alt);border-radius:20px;padding:22px 20px;display:grid;gap:12px;align-content:start}
-.caps{display:flex;gap:6px;flex-wrap:wrap;direction:ltr;justify-content:flex-start}
+.key{background:var(--alt);border-radius:20px;padding:22px 20px;display:grid;gap:10px;align-content:start}
+.caps{display:flex;gap:6px;flex-wrap:wrap;direction:ltr;align-items:center}
 #app[data-lang=ar] .caps{justify-content:flex-end}
+.caps em{font-style:normal;color:var(--sub);font-size:15px}
 kbd{font:500 15px/1 -apple-system,"Inter",system-ui,sans-serif;min-width:38px;height:38px;padding:0 10px;display:inline-grid;place-items:center;border-radius:9px;background:var(--card);border:1px solid var(--line);border-bottom-width:3px;color:var(--ink)}
-.key b{font-size:17px;font-weight:600}
-.key small{color:var(--sub);font-size:14px;display:block;margin-top:-8px}
+.key b{font-size:17px;font-weight:600;line-height:1.35}
+.key small{color:var(--sub);font-size:14px;line-height:1.4}
+.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
+.panel{background:var(--card);border-radius:22px;padding:26px}
+.panel h3{font-size:21px;margin:0 0 14px}
+.apps{display:grid;gap:14px}
+.grp{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 14px;align-items:baseline;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.grp:last-child{border-bottom:0;padding-bottom:0}
+.grp span{color:var(--sub);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips b{font-weight:500;font-size:15px;padding:5px 12px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.storage{display:grid;gap:14px;align-content:start}
+.storage .big{font-size:clamp(44px,6vw,64px);font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.storage p{margin:0;color:var(--sub);font-size:16px}
 .done-band{text-align:center}
 .done-band h2{margin-bottom:12px}
 .done-band p{color:var(--sub);font-size:19px;max-width:40ch;margin:0 auto 22px}
 footer{background:var(--alt);color:var(--sub);font-size:13px;padding-block:22px 28px;border-top:1px solid var(--line)}
 footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:820px){.keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:720px){.links{display:none}nav .in{justify-content:space-between}}
-@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.card{padding:22px 20px 20px}.keys{gap:12px}.key{padding:18px 16px}kbd{min-width:34px;height:34px;font-size:14px}}
+@media(max-width:860px){.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.links{display:none}nav .in{justify-content:space-between}}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.card{padding:22px 20px 20px}.keys{gap:12px}.key{padding:18px 16px}kbd{min-width:32px;height:34px;font-size:14px;padding:0 8px}.grp{grid-template-columns:minmax(0,1fr)}.panel{padding:22px 20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -88,14 +107,15 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <nav class="pad"><div class="in">
   <span class="brand"><span class="ar">ماك بوك جديد</span><span class="en">New MacBook</span></span>
   <div class="links">
-    <a href="#day1"><span class="ar">اليوم الأول</span><span class="en">Day one</span></a>
-    <a href="#security"><span class="ar">الأمان</span><span class="en">Security</span></a>
-    <a href="#yours"><span class="ar">اجعله لك</span><span class="en">Make it yours</span></a>
-    <a href="#faster"><span class="ar">أسرع</span><span class="en">Faster</span></a>
+    <a href="#display"><span class="ar">الشاشة</span><span class="en">Display</span></a>
+    <a href="#trackpad"><span class="ar">لوحة التتبع</span><span class="en">Trackpad</span></a>
+    <a href="#iphone"><span class="ar">آيفون والأمان</span><span class="en">iPhone</span></a>
+    <a href="#finder"><span class="ar">البحث وFinder</span><span class="en">Finder</span></a>
     <a href="#keys"><span class="ar">الاختصارات</span><span class="en">Shortcuts</span></a>
+    <a href="#apps"><span class="ar">التطبيقات</span><span class="en">Apps</span></a>
   </div>
   <div class="tools">
-    <span class="count" id="count">0/16</span>
+    <span class="count" id="count">0/20</span>
     <button class="pill" id="langBtn" type="button" aria-label="Language">English</button>
     <button class="pill" id="themeBtn" type="button" aria-label="Theme"><span class="ar">ليلي</span><span class="en">Dark</span></button>
   </div>
@@ -103,11 +123,12 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <header class="hero pad">
   <h1><span class="ar">ماك بوك جديد. ابدأ بالطريقة الصحيحة.</span><span class="en">New MacBook. Start it right.</span></h1>
-  <p class="lead"><span class="ar">ست عشرة خطوة تجعل جهازك آمنًا وسريعًا ومناسبًا لك من اليوم الأول.</span><span class="en">Sixteen steps that make your Mac safe, fast and truly yours from day one.</span></p>
+  <p class="lead"><span class="ar">عشرون إعدادًا وميزة تجعل جهازك أسرع وأريح، مع أهم الاختصارات والتطبيقات.</span><span class="en">Twenty settings and features that make your Mac faster and easier, plus the shortcuts and apps worth knowing.</span></p>
   <div class="cta">
-    <a class="btn" href="#day1"><span class="ar">ابدأ القائمة</span><span class="en">Start the checklist</span></a>
+    <a class="btn" href="#display"><span class="ar">ابدأ القائمة</span><span class="en">Start the checklist</span></a>
     <a href="#keys"><span class="ar">الاختصارات المهمة ›</span><span class="en">Essential shortcuts ›</span></a>
   </div>
+  <p class="src"><span class="ar">مأخوذ من فيديو Brandon Butch: </span><span class="en">Based on Brandon Butch’s video: </span><a href="https://www.youtube.com/watch?v=GJsHirEbBFs">M4 MacBook Air (2025) – First 24 Things To Do</a></p>
   <div class="mac" aria-hidden="true">
     <svg viewBox="0 0 1000 560">
       <defs>
@@ -140,21 +161,38 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section class="band pad" id="keys"><div class="in">
   <div class="head">
-    <span class="tag"><span class="ar">احفظها مرة واحدة</span><span class="en">Learn them once</span></span>
+    <span class="tag"><span class="ar">اختصارات مفيدة</span><span class="en">Helpful shortcuts</span></span>
     <h2><span class="ar">اختصارات ستستخدمها كل يوم.</span><span class="en">Shortcuts you’ll use every day.</span></h2>
     <p><span class="ar">مفتاح ⌘ هو Command، و⌥ هو Option، و⌃ هو Control، و⇧ هو Shift.</span><span class="en">⌘ is Command, ⌥ is Option, ⌃ is Control and ⇧ is Shift.</span></p>
   </div>
   <div class="keys" id="keyGrid"></div>
 </div></section>
 
-<section class="band alt pad done-band"><div class="in">
+<section class="band alt pad" id="apps"><div class="in">
+  <div class="head">
+    <span class="tag"><span class="ar">تطبيقات وتخزين</span><span class="en">Apps and storage</span></span>
+    <h2><span class="ar">أدوات تستحق التجربة.</span><span class="en">Tools worth a try.</span></h2>
+    <p><span class="ar">تطبيقات من خارج Apple ذُكرت في الفيديو، ونصيحة لمن اشترى سعة 256 جيجابايت.</span><span class="en">Third-party apps mentioned in the video, and advice for base 256GB models.</span></p>
+  </div>
+  <div class="split">
+    <div class="panel"><h3><span class="ar">التطبيقات المذكورة</span><span class="en">Apps mentioned</span></h3><div class="apps" id="appList"></div></div>
+    <div class="panel storage">
+      <div class="big">256GB</div>
+      <h3 style="margin:0"><span class="ar">هل اشتريت السعة الأساسية؟</span><span class="en">On the base storage model?</span></h3>
+      <p><span class="ar">فكّر في قرص SSD خارجي للملفات الكبيرة والنسخ الاحتياطي، وموزّع USB مع قارئ بطاقات SD لتوسيع المنافذ.</span><span class="en">Consider an external SSD for large files and backups, and a USB dock with an SD card reader for more ports.</span></p>
+      <p><span class="ar">لمعرفة المساحة المتبقية: إعدادات النظام ‹ عام ‹ التخزين، أو شريط الحالة في Finder.</span><span class="en">To see free space: System Settings › General › Storage, or the Finder status bar.</span></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band pad done-band"><div class="in">
   <h2><span class="ar">جهازك جاهز.</span><span class="en">Your Mac is ready.</span></h2>
   <p><span class="ar">علامات الإنجاز تُحفظ في متصفحك، فارجع متى شئت وأكمل من حيث توقفت.</span><span class="en">Your ticks are saved in this browser, so come back anytime and pick up where you left off.</span></p>
   <button class="pill" id="reset" type="button"><span class="ar">مسح العلامات</span><span class="en">Clear all ticks</span></button>
 </div></section>
 
 <footer class="pad"><div class="in">
-  <span><span class="ar">دليل مستقل وغير تابع لشركة Apple.</span><span class="en">An independent guide, not affiliated with Apple.</span></span>
+  <span><span class="ar">دليل مستقل وغير تابع لشركة Apple. المحتوى ملخّص من فيديو Brandon Butch.</span><span class="en">An independent guide, not affiliated with Apple. Summarised from Brandon Butch’s video.</span></span>
   <span><span class="ar">أسماء القوائم حسب macOS الحديث وقد تختلف قليلًا بين الإصدارات.</span><span class="en">Menu names follow recent macOS and may vary slightly between versions.</span></span>
 </div></footer>
 </div>
@@ -162,39 +200,61 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <script>
 {
 const app=document.getElementById('app');
+const YT='https://www.youtube.com/watch?v=GJsHirEbBFs&t=';
+const SS=['إعدادات النظام','System Settings'];
 const C=[
-{id:'day1',ar:['اليوم الأول','قبل أي شيء آخر.','أساسيات تُنجز في الساعة الأولى، وتوفر عليك مشاكل كثيرة لاحقًا.'],en:['Day one','Before anything else.','The basics for your first hour, and they save you trouble later.'],s:[
- {ar:['افحص الجهاز وتحقق من الضمان','افحص الهيكل والشاشة بحثًا عن خدوش أو بكسلات معطلة، ثم أدخل الرقم التسلسلي في موقع checkcoverage.apple.com. يمكن عادةً إضافة AppleCare+ خلال 60 يومًا من الشراء.',['قائمة Apple','حول هذا الماك']],en:['Inspect it and check coverage','Look over the body and display for scratches or dead pixels, then enter the serial number at checkcoverage.apple.com. AppleCare+ can usually be added within 60 days of purchase.',['Apple menu','About This Mac']]},
- {ar:['سجّل بحساب Apple وانقل بياناتك','حساب Apple يفعّل iCloud والمتجر وخدمة «تحديد الموقع». ولنقل ملفاتك من ماك قديم أو حاسوب ويندوز استخدم «مساعد الترحيل».',['التطبيقات','الأدوات المساعدة','مساعد الترحيل']],en:['Sign in and bring your data','Your Apple Account turns on iCloud, the App Store and Find My. To move files from an old Mac or a Windows PC, use Migration Assistant.',['Applications','Utilities','Migration Assistant']]},
- {ar:['حدّث نظام macOS','الجهاز الجديد غالبًا يحتاج تحديثًا فور تشغيله. ثبّته وفعّل التحديثات التلقائية لتصلك إصلاحات الأمان أولًا بأول.',['إعدادات النظام','عام','تحديث البرامج']],en:['Update macOS','A new Mac usually has an update waiting. Install it and turn on automatic updates so security fixes arrive on their own.',['System Settings','General','Software Update']]},
- {ar:['اختر ما يُزامَن مع iCloud','حدد ما تريد مزامنته: الصور، كلمات السر، وملفات سطح المكتب والمستندات. هكذا تجد ملفاتك على آيفون وآيباد أيضًا.',['إعدادات النظام','اسمك','iCloud']],en:['Choose what syncs to iCloud','Pick what to sync: Photos, Passwords, and your Desktop & Documents folders, so your files follow you to iPhone and iPad.',['System Settings','Your name','iCloud']]}]},
-{id:'security',ar:['الأمان','احمِ ما بداخله.','أربع خطوات تجعل بياناتك في أمان حتى لو ضاع الجهاز.'],en:['Security','Protect what’s inside.','Four steps that keep your data safe even if the Mac goes missing.'],s:[
- {ar:['فعّل FileVault','يشفّر القرص بالكامل فلا يقرأ أحد ملفاتك دون كلمة السر. احفظ مفتاح الاسترداد في مكان آمن، أو اربطه بحساب iCloud.',['إعدادات النظام','الخصوصية والأمن','FileVault']],en:['Turn on FileVault','It encrypts the whole drive so nobody can read your files without your password. Keep the recovery key somewhere safe, or link it to iCloud.',['System Settings','Privacy & Security','FileVault']]},
- {ar:['شغّل «تحديد موقع الماك»','يتيح لك رؤية الجهاز على الخريطة، وقفله أو مسحه عن بُعد، ويمنع أي شخص من إعادة ضبطه وتشغيله بدونك.',['إعدادات النظام','اسمك','iCloud','تحديد الموقع']],en:['Turn on Find My Mac','See your Mac on a map, lock or erase it remotely, and stop anyone from wiping and reusing it without you.',['System Settings','Your name','iCloud','Find My']]},
- {ar:['Touch ID وقفل الشاشة','سجّل إصبعين على الأقل، واطلب كلمة السر فور إيقاف الشاشة. للقفل السريع اضغط ⌃⌘Q.',['إعدادات النظام','Touch ID وكلمة السر']],en:['Touch ID and screen lock','Enrol at least two fingers and require your password as soon as the display sleeps. Press ⌃⌘Q to lock instantly.',['System Settings','Touch ID & Password']]},
- {ar:['اضبط النسخ الاحتياطي','وصّل قرصًا خارجيًا واختر Time Machine، وسيحفظ نسخًا كل ساعة دون تدخل منك. هو الحل الأسهل لاسترجاع أي ملف.',['إعدادات النظام','عام','Time Machine']],en:['Set up backups','Plug in an external drive and choose Time Machine. It backs up every hour on its own, the easiest way to get any file back.',['System Settings','General','Time Machine']]}]},
-{id:'yours',ar:['اجعله لك','اضبطه على طريقتك.','تعديلات صغيرة يلاحظها كل من استخدم الماك لسنوات.'],en:['Make it yours','Set it up your way.','Small tweaks that long-time Mac users swear by.'],s:[
- {ar:['لوحة التتبع','فعّل «النقر بالضغط الخفيف» بدل الضغط الكامل. وجرّب السحب بثلاثة أصابع من إعدادات تسهيلات الاستخدام.',['إعدادات النظام','لوحة التتبع']],en:['Trackpad','Turn on Tap to click instead of a full press. Also try three-finger drag in Accessibility settings.',['System Settings','Trackpad']]},
- {ar:['أظهر امتدادات الملفات في Finder','لتعرف نوع كل ملف بلمحة. ومن قائمة «عرض» فعّل شريط المسار وشريط الحالة.',['Finder','الإعدادات','متقدم']],en:['Show file extensions in Finder','See every file’s type at a glance. From the View menu, also turn on the Path Bar and Status Bar.',['Finder','Settings','Advanced']]},
- {ar:['رتّب شريط Dock','احذف التطبيقات التي لا تستخدمها بسحبها خارجه، وأوقف «إظهار التطبيقات المقترحة والأخيرة»، وفعّل الإخفاء التلقائي لمساحة أكبر.',['إعدادات النظام','سطح المكتب وDock']],en:['Tidy up the Dock','Drag out apps you don’t use, turn off “Show suggested and recent apps”, and auto-hide it for more screen space.',['System Settings','Desktop & Dock']]},
- {ar:['المظهر والزوايا النشطة','اختر المظهر «تلقائي» ليتبدل بين الفاتح والداكن مع الوقت، واجعل زاوية الشاشة تقفل الجهاز أو تعرض سطح المكتب.',['إعدادات النظام','المظهر']],en:['Appearance and Hot Corners','Choose Auto so the Mac switches between light and dark through the day, and set a screen corner to lock or show the desktop.',['System Settings','Appearance']]}]},
-{id:'faster',ar:['أسرع','اعمل بذكاء.','عادات تجعل الماك يعمل لصالحك.'],en:['Faster','Work smarter.','Habits that make your Mac work for you.'],s:[
- {ar:['اعتمد على Spotlight','اضغط ⌘ مسافة لفتح أي تطبيق أو ملف، أو لإجراء عملية حسابية أو تحويل عملة، دون لمس الفأرة.',['⌘ مسافة']],en:['Live in Spotlight','Press ⌘ Space to open any app or file, do maths or convert currency without touching the trackpad.',['⌘ Space']]},
- {ar:['اربطه بآيفون','بنفس حساب Apple تعمل AirDrop والحافظة المشتركة وHandoff ومحاكاة آيفون. انسخ على الهاتف والصق على الماك.',['إعدادات النظام','عام','AirDrop وHandoff']],en:['Pair it with your iPhone','With the same Apple Account you get AirDrop, Universal Clipboard, Handoff and iPhone Mirroring. Copy on the phone, paste on the Mac.',['System Settings','General','AirDrop & Handoff']]},
- {ar:['ثبّت تطبيقاتك بحذر','ابدأ من App Store أو من مواقع المطورين الرسمية فقط. وللمبرمجين، أداة Homebrew تثبّت الأدوات بأمر واحد.',['إعدادات النظام','الخصوصية والأمن']],en:['Install apps carefully','Start with the App Store or official developer sites only. For developers, Homebrew installs tools with a single command.',['System Settings','Privacy & Security']]},
- {ar:['اعتنِ بالبطارية','اترك «الشحن المحسّن» مفعّلًا، واستخدم وضع الطاقة المنخفضة في السفر، وتجنب الحرارة العالية. راقب «حالة البطارية» من وقت لآخر.',['إعدادات النظام','البطارية']],en:['Look after the battery','Keep Optimized Charging on, use Low Power Mode when travelling and avoid high heat. Check Battery Health now and then.',['System Settings','Battery']]}]}
+{id:'display',ar:['البرامج والشاشة','ابدأ بالنظام والشاشة.','حدّث الجهاز أولًا، ثم اضبط حجم العرض والقفل ونوافذك.'],en:['Software and display','Start with the system and screen.','Update first, then tune scaling, screen lock and your windows.'],s:[
+ {t:18,ar:['تحقق من تحديثات البرامج','افتح التحديثات فور تشغيل الجهاز وثبّت أي تحديث متوفر.',[SS[0],'عام','تحديث البرامج']],en:['Check for software updates','Open Software Update right away and install anything available.',[SS[1],'General','Software Update']]},
+ {t:183,ar:['اضبط حجم العرض والخلفية','«مساحة أكبر» يصغّر العناصر لتحصل على مساحة عمل أوسع، ويفضّله كثيرون على مقاس 13 إنش. و«الافتراضي» يبقي الحجم المعتاد، ويناسب غالبًا مقاس 15 إنش. ومن هنا أيضًا تغيّر الخلفية.',[SS[0],'شاشات العرض']],en:['Adjust display scaling and wallpaper','More Space makes everything smaller for extra room, often preferred on the 13-inch. Default keeps standard sizing, often preferred on the 15-inch. You can change the wallpaper here too.',[SS[1],'Displays']]},
+ {t:240,ar:['أطل مهلة إيقاف الشاشة','خيار «إيقاف الشاشة عند عدم النشاط على البطارية» مضبوط على دقيقتين، وهي قصيرة إذا كنت في البيت. اجعلها 10 دقائق أو أكثر في الأماكن الخاصة، وأبقها قصيرة في المكتب أو الأماكن المشتركة.',[SS[0],'شاشة القفل']],en:['Change the display timeout','“Turn display off on battery when inactive” defaults to 2 minutes, which is quick when you’re at home. Try 10+ minutes in private spaces, and keep it short in offices or shared spaces.',[SS[1],'Lock Screen']]},
+ {t:283,ar:['الزوايا النشطة مع مفتاح تعديل','خصص لكل زاوية إجراء مثل Mission Control أو Launchpad أو سطح المكتب أو الملاحظات السريعة. اضغط Option أو Command أو Control أثناء اختيار الإجراء، فلا تعمل الزاوية إلا وأنت ضاغط على المفتاح، فلا تتفعل بالخطأ.',[SS[0],'سطح المكتب وDock','الزوايا النشطة']],en:['Hot Corners with modifier keys','Assign actions like Mission Control, Launchpad, Desktop or Quick Note. Hold Option, Command or Control while choosing an action so the corner only fires when that key is held, so no more accidental triggers.',[SS[1],'Desktop & Dock','Hot Corners']]},
+ {t:1168,ar:['رتّب النوافذ وأزل الفراغات','رتّب النوافذ أنصافًا أو أرباعًا من قائمة «نافذة ‹ نقل وتغيير الحجم» أو بالاختصارات. أوقف «النوافذ المرتبة لها هوامش» لتستغل الشاشة كاملة. ويمكنك إضافة اختصار خاص من: لوحة المفاتيح ‹ اختصارات لوحة المفاتيح ‹ اختصارات التطبيقات، مثل ربط «أعلى اليسار» بـ ⌥←.',[SS[0],'سطح المكتب وDock']],en:['Tile windows and remove margins','Tile windows into halves or quarters from Window › Move & Resize or with shortcuts. Turn off “Tiled windows have margins” to use every pixel. Add custom shortcuts under Keyboard › Keyboard Shortcuts › App Shortcuts, for example mapping “Top Left” to ⌥←.',[SS[1],'Desktop & Dock']]}]},
+{id:'trackpad',ar:['لوحة التتبع والبطارية وDock','اجعله مريحًا في يدك.','لمسات صغيرة في لوحة التتبع وشريط القوائم وDock تغيّر يومك.'],en:['Trackpad, battery, menu bar and Dock','Make it feel right.','Small changes to the trackpad, menu bar and Dock that change your day.'],s:[
+ {t:34,ar:['خصّص لوحة التتبع','ارفع «سرعة التتبع» ليتحرك المؤشر أسرع، وفعّل «النقر بالضغط الخفيف»، واضبط «التمرير والتكبير» ومنه «التمرير الطبيعي» حسب الاتجاه الذي يريحك.',[SS[0],'لوحة التتبع']],en:['Customise the trackpad','Raise Tracking speed, turn on Tap to click, and set Scroll & Zoom, including Natural scrolling, to the direction that feels right.',[SS[1],'Trackpad']]},
+ {t:110,ar:['فعّل السحب بثلاثة أصابع','فعّل «استخدام لوحة التتبع للسحب» واختر «السحب بثلاثة أصابع» لتحريك النوافذ والملفات والتحديد بثلاثة أصابع.',[SS[0],'تسهيلات الاستخدام','التحكم بالمؤشر','خيارات لوحة التتبع']],en:['Enable three-finger drag','Turn on “Use trackpad for dragging” and choose Three Finger Drag to move windows, files and selections.',[SS[1],'Accessibility','Pointer Control','Trackpad Options']]},
+ {t:664,ar:['أظهر نسبة البطارية ووضع الطاقة','فعّل «إظهار النسبة المئوية»، واجعل «إظهار وضع الطاقة» على «دائمًا» لتشغّل وضع الطاقة المنخفضة من شريط القوائم مباشرة.',[SS[0],'مركز التحكم','البطارية']],en:['Show battery percentage and energy mode','Turn on Show Percentage and set Show Energy Mode to Always, so you can toggle Low Power Mode from the menu bar.',[SS[1],'Control Center','Battery']]},
+ {t:703,ar:['نظّف شريط القوائم','أخفِ ما لا تحتاجه، مثل Spotlight إذا كنت تستخدم ⌘ مسافة، وبسّط الساعة بإخفاء يوم الأسبوع أو صباحًا ومساءً.',[SS[0],'مركز التحكم']],en:['Clean up the menu bar','Hide what you don’t need, like Spotlight if you use ⌘ Space, and simplify the clock by hiding the weekday or AM/PM.',[SS[1],'Control Center']]},
+ {t:1061,ar:['خفّف ازدحام Dock','اسحب التطبيقات غير المهمة خارج Dock، أو انقر بزر الفأرة الأيمن ثم «خيارات ‹ إزالة من Dock». وأوقف «إظهار التطبيقات المقترحة والأخيرة في Dock».',[SS[0],'سطح المكتب وDock']],en:['Declutter the Dock','Drag unneeded apps off the Dock, or right-click › Options › Remove from Dock. Then turn off “Show suggested and recent apps in Dock”.',[SS[1],'Desktop & Dock']]},
+ {t:1131,ar:['أضف أدوات على سطح المكتب','انقر بزر الفأرة الأيمن على سطح المكتب واختر «تعديل الأدوات» لإضافة الساعة أو التقويم أو أدوات آيفون مباشرة على سطح المكتب.',['سطح المكتب','تعديل الأدوات']],en:['Add desktop widgets','Right-click the desktop and choose Edit Widgets to place a clock, calendar or iPhone widgets right on your desktop.',['Desktop','Edit Widgets']]}]},
+{id:'iphone',ar:['آيفون والإشعارات والأمان','أفضل مع آيفون.','اربط الجهازين، وتحكم بما يصلك من إشعارات ورسائل، وافتح الماك أسرع.'],en:['iPhone, notifications and security','Better with iPhone.','Link both devices, control what reaches your Mac, and unlock it faster.'],s:[
+ {t:376,ar:['جهّز محاكاة آيفون','افتح «محاكاة آيفون» من Dock لترى هاتفك وتتحكم فيه وهو مقفل، واسحب الملفات بين الجهازين. الاختصارات: ⌘1 للشاشة الرئيسية، ⌘2 لمبدّل التطبيقات، ⌘3 لـ Spotlight. وفعّل المصادقة التلقائية حتى لا تُطلب منك كل مرة.',['Dock','محاكاة آيفون']],en:['Set up iPhone Mirroring','Open iPhone Mirroring from the Dock to see and control your locked iPhone and drag files between devices. Use ⌘1 for Home Screen, ⌘2 for App Switcher, ⌘3 for Spotlight. Turn on automatic authentication so you don’t sign in every time.',['Dock','iPhone Mirroring']]},
+ {t:485,ar:['صفِّ إشعارات آيفون','من «السماح بالإشعارات من آيفون» أوقف التطبيقات المزعجة على الماك مع إبقائها على هاتفك. وفعّل «تلخيص الإشعارات» إن أردت.',[SS[0],'الإشعارات']],en:['Filter iPhone notifications','Under “Allow notifications from iPhone”, mute noisy apps on the Mac while keeping them on your phone, and turn on Summarise Notifications if you like.',[SS[1],'Notifications']]},
+ {t:1864,ar:['اضبط حسابات الرسائل وFaceTime','اختر الأرقام والبريد الإلكتروني الذي تريده فعّالًا على الماك، أو ألغِ تحديدها إن كنت تفضّل إبقاء المحادثات والمكالمات على آيفون. والأمر نفسه في إعدادات FaceTime.',['الرسائل','الإعدادات','iMessage']],en:['Set up Messages and FaceTime accounts','Choose which numbers and emails are active on your Mac, or deselect them if you’d rather keep chats and calls on your iPhone. Do the same in FaceTime settings.',['Messages','Settings','iMessage']]},
+ {t:1286,ar:['إصبع إضافي وفتح بالساعة','سجّل إصبعًا إضافيًا (أو امسح الإصبع نفسه مرتين لدقة أعلى)، وفعّل الفتح بـ Apple Watch ليُفتح الماك تلقائيًا وأنت ترتدي ساعتك.',[SS[0],'Touch ID وكلمة السر']],en:['Extra Touch ID and Apple Watch unlock','Enrol another finger (or the same one twice), and turn on Apple Watch unlock so your Mac opens when you’re wearing your watch.',[SS[1],'Touch ID & Password']]}]},
+{id:'finder',ar:['الذكاء والبحث وSafari وFinder','اعثر على كل شيء أسرع.','Apple Intelligence وSpotlight وSafari وFinder، مضبوطة على طريقتك.'],en:['Intelligence, Spotlight, Safari and Finder','Find anything, faster.','Apple Intelligence, Spotlight, Safari and Finder, set up your way.'],s:[
+ {t:933,ar:['فعّل Apple Intelligence وChatGPT','شغّل Apple Intelligence، وفعّل Siri و«الكتابة إلى Siri» وغيّر اختصارها (مثلًا ⌥S)، وفعّل امتداد ChatGPT. ويمكنك إيقاف «تأكيد طلبات ChatGPT» حتى لا يظهر لك التأكيد كل مرة.',[SS[0],'Apple Intelligence وSiri']],en:['Turn on Apple Intelligence and ChatGPT','Turn on Apple Intelligence, enable Siri and Type to Siri with a custom shortcut such as ⌥S, and add the ChatGPT extension. Turn off “Confirm ChatGPT requests” to skip the prompt each time.',[SS[1],'Apple Intelligence & Siri']]},
+ {t:1382,ar:['اضبط بحث Spotlight','اضغط ⌘ مسافة أو مفتاح Spotlight (F4) لفتح التطبيقات والحساب والبحث بسرعة. وألغِ تحديد الفئات التي لا تريدها في النتائج.',[SS[0],'Spotlight']],en:['Tune Spotlight','Press ⌘ Space or the Spotlight key (F4) to launch apps, calculate and search. Uncheck categories you don’t want cluttering results.',[SS[1],'Spotlight']]},
+ {t:858,ar:['عارض الفيديو ووضع القراءة في Safari','انقر أو اضغط مطولًا على الأيقونة يسار شريط العنوان. «عارض الفيديو» يتحول إلى صورة داخل صورة عند تغيير التبويب، واضغط ⌘ لتحريكه بحرية. و«إظهار القارئ» لقراءة المقالات بلا إزعاج.',['Safari','شريط العنوان']],en:['Safari Video Viewer and Reader','Click or hold the icon at the left of the address bar. Video Viewer turns into Picture in Picture when you switch tabs; hold ⌘ to move it freely. Show Reader gives you clean articles.',['Safari','Address bar']]},
+ {t:1321,ar:['حوّل مواقعك المفضلة إلى تطبيقات','افتح موقعًا مثل Gmail أو YouTube أو Notion واختر «ملف ‹ إضافة إلى Dock» ليفتح في نافذة مستقلة كأنه تطبيق، مع دعم الامتدادات.',['Safari','ملف','إضافة إلى Dock']],en:['Make web apps from frequent sites','Visit a site like Gmail, YouTube or Notion and choose File › Add to Dock so it opens in its own window, with extensions supported.',['Safari','File','Add to Dock']]},
+ {t:1623,ar:['خصّص Finder','من الإعدادات اختر أين تفتح النوافذ الجديدة (مجلد معين بدل «الأخيرة»)، ونظّف الشريط الجانبي والوسوم، واجعل البحث في المجلد الحالي من «متقدم». ومن قائمة «عرض» أظهر شريط الحالة (للمساحة المتبقية) وشريط المسار، وخصّص شريط الأدوات بإضافة AirDrop، واضغط المسافة للمعاينة السريعة.',['Finder','الإعدادات']],en:['Customise Finder','In Settings, choose where new windows open (a folder instead of Recents), tidy the sidebar and tags, and search the current folder under Advanced. From View, show the Status Bar (free space) and Path Bar, customise the toolbar with AirDrop, and press Space for Quick Look.',['Finder','Settings']]}]}
 ];
-const K=[[['⌘','Space'],'Spotlight','بحث Spotlight'],[['⌘','Tab'],'Switch apps','التنقل بين التطبيقات'],[['⌘','⇧','4'],'Screenshot an area','لقطة لجزء من الشاشة'],[['⌘','⇧','5'],'Screenshot & recording tools','أدوات اللقطة والتسجيل'],[['⌃','⌘','Q'],'Lock screen','قفل الشاشة'],[['⌥','⌘','Esc'],'Force quit an app','إنهاء تطبيق عالق'],[['⌘','Q'],'Quit the app','إغلاق التطبيق كليًا'],[['⌘',','],'Open app settings','إعدادات التطبيق']];
+const K=[
+ [['⌘','A'],'Select all','تحديد الكل'],
+ [['⌘','C','/','V'],'Copy / paste','نسخ ولصق'],
+ [['⌥','⇧','⌘','V'],'Paste and match style','لصق بلا تنسيق'],
+ [['⌥','←','→'],'Move by word','التنقل كلمة بكلمة'],
+ [['⌘','←','→'],'Start / end of line','بداية السطر ونهايته','Add ⇧ to select','أضف ⇧ للتحديد'],
+ [['⌘','↑','↓'],'Top / bottom of document','أعلى المستند وأسفله','Add ⇧ to select','أضف ⇧ للتحديد'],
+ [['⌃','Return'],'Menu for selected text','قائمة النص المحدد'],
+ [['⌘','Tab'],'Switch apps','التنقل بين التطبيقات','Add ⇧ to go back','أضف ⇧ للرجوع'],
+ [['⌘','⇧','3'],'Full screenshot','لقطة للشاشة كاملة'],
+ [['⌘','⇧','4'],'Screenshot an area','لقطة لجزء من الشاشة'],
+ [['⌘','⇧','5'],'Screen recording','تسجيل الشاشة'],
+ [['⌘','Space'],'Spotlight','بحث Spotlight','Or the F4 key','أو مفتاح F4']];
+const A=[['تنظيف وصيانة','Cleanup',['CleanMyMac']],['سجل الحافظة','Clipboard history',['PastePal','Maccy']],['لقطات الشاشة','Screenshots',['CleanShot X']],['مشغّلات سريعة','Launchers',['Raycast','Alfred']],['إنتاجية','Productivity',['Rise']]];
 const total=C.reduce((n,c)=>n+c.s.length,0);
-let done={};try{done=JSON.parse(localStorage.getItem('mbDone')||'{}')}catch(e){}
+let done={};try{done=JSON.parse(localStorage.getItem('mbDone2')||'{}')}catch(e){}
 const bi=(a,e)=>`<span class="ar">${a}</span><span class="en">${e}</span>`;
+const fmt=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
 const tick='<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-document.getElementById('chapters').innerHTML=C.map((c,ci)=>`<section class="band pad${ci%2?'':' alt'}" id="${c.id}"><div class="in"><div class="head"><span class="tag">${bi(c.ar[0],c.en[0])}</span><h2>${bi(c.ar[1],c.en[1])}</h2><p>${bi(c.ar[2],c.en[2])}</p></div><div class="grid">${c.s.map((s,si)=>{const k=c.id+si;return `<article class="card${done[k]?' done':''}" data-k="${k}"><button class="chk" type="button" aria-pressed="${!!done[k]}" aria-label="Done">${tick}</button><h3>${bi(s.ar[0],s.en[0])}</h3><p>${bi(s.ar[1],s.en[1])}</p><div class="path">${bi(s.ar[2].map(x=>`<span>${x}</span>`).join('<i>‹</i>'),s.en[2].map(x=>`<span>${x}</span>`).join('<i>›</i>'))}</div></article>`}).join('')}</div></div></section>`).join('');
-document.querySelectorAll('.path .ar,.path .en').forEach(el=>{el.style.display='contents'});
-document.getElementById('keyGrid').innerHTML=K.map(k=>`<div class="key"><div class="caps">${k[0].map(x=>`<kbd>${x}</kbd>`).join('')}</div><b>${bi(k[2],k[1])}</b></div>`).join('');
+const crumbs=(l,sep)=>l.map(x=>`<span>${x}</span>`).join(`<i>${sep}</i>`);
+document.getElementById('chapters').innerHTML=C.map((c,ci)=>`<section class="band pad${ci%2?'':' alt'}" id="${c.id}"><div class="in"><div class="head"><span class="tag">${bi(c.ar[0],c.en[0])}</span><h2>${bi(c.ar[1],c.en[1])}</h2><p>${bi(c.ar[2],c.en[2])}</p></div><div class="grid">${c.s.map((s,si)=>{const k=c.id+si;return `<article class="card${done[k]?' done':''}" data-k="${k}"><button class="chk" type="button" aria-pressed="${!!done[k]}" aria-label="Done">${tick}</button><h3>${bi(s.ar[0],s.en[0])}</h3><p>${bi(s.ar[1],s.en[1])}</p><div class="meta"><div class="path">${bi(crumbs(s.ar[2],'‹'),crumbs(s.en[2],'›'))}</div><a class="vid" href="${YT}${s.t}s">${bi('في الفيديو '+fmt(s.t),'In video '+fmt(s.t))}</a></div></article>`}).join('')}</div></div></section>`).join('');
+document.querySelectorAll('.path>.ar,.path>.en').forEach(el=>{el.style.display='contents'});
+document.getElementById('keyGrid').innerHTML=K.map(k=>`<div class="key"><div class="caps">${k[0].map(x=>x==='/'?'<em>/</em>':`<kbd>${x}</kbd>`).join('')}</div><b>${bi(k[2],k[1])}</b>${k[3]?`<small>${bi(k[4],k[3])}</small>`:''}</div>`).join('');
+document.getElementById('appList').innerHTML=A.map(g=>`<div class="grp"><span>${bi(g[0],g[1])}</span><div class="chips">${g[2].map(n=>`<b>${n}</b>`).join('')}</div></div>`).join('');
 const rows=document.getElementById('rows');
 rows.innerHTML=[0,1,2,3,4,5].map(i=>`<g transform="translate(505 ${166+i*30})"><circle class="rc" cx="0" cy="0" r="8" fill="none" stroke="var(--winline)" stroke-width="2"/><rect x="18" y="-4" width="${[120,96,132,84,110,70][i]}" height="8" rx="4" fill="var(--winline)"/></g>`).join('');
-document.getElementById('dock').innerHTML=['#ff6b6b','#ffd166','#06d6a0','#4cc9f0','#f4f4f5','#a78bfa','#fb923c'].map((c,i)=>`<rect x="${398+i*30}" y="420" width="22" height="22" rx="6" fill="${c}"/>`).join('')+'<rect x="388" y="414" width="224" height="34" rx="12" fill="#fff" opacity=".22"/>';
+document.getElementById('dock').innerHTML='<rect x="388" y="414" width="224" height="34" rx="12" fill="#fff" opacity=".22"/>'+['#ff6b6b','#ffd166','#06d6a0','#4cc9f0','#f4f4f5','#a78bfa','#fb923c'].map((c,i)=>`<rect x="${398+i*30}" y="420" width="22" height="22" rx="6" fill="${c}"/>`).join('');
 function update(){
   const n=Object.keys(done).filter(k=>done[k]).length;
   document.getElementById('count').textContent=n+'/'+total;
@@ -202,7 +262,7 @@ function update(){
   document.getElementById('ring').setAttribute('stroke-dasharray',(352*p).toFixed(1)+' 352');
   document.getElementById('pct').textContent=Math.round(p*100)+'%';
   rows.querySelectorAll('.rc').forEach((c,i)=>{const on=p>=(i+1)/6;c.setAttribute('fill',on?'var(--ok)':'none');c.setAttribute('stroke',on?'var(--ok)':'var(--winline)')});
-  try{localStorage.setItem('mbDone',JSON.stringify(done))}catch(e){}
+  try{localStorage.setItem('mbDone2',JSON.stringify(done))}catch(e){}
 }
 document.getElementById('chapters').addEventListener('click',e=>{
   const b=e.target.closest('.chk');if(!b)return;
@@ -218,7 +278,7 @@ function setLang(l){
   try{localStorage.setItem('mbLang',l)}catch(e){}
 }
 function isDark(){const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
-function themeLabel(){const d=isDark();document.getElementById('themeBtn').innerHTML=d?bi('نهاري','Light'):bi('ليلي','Dark')}
+function themeLabel(){document.getElementById('themeBtn').innerHTML=isDark()?bi('نهاري','Light'):bi('ليلي','Dark')}
 document.getElementById('langBtn').addEventListener('click',()=>setLang(app.dataset.lang==='ar'?'en':'ar'));
 document.getElementById('themeBtn').addEventListener('click',()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('mbTheme',t)}catch(e){}themeLabel()});
 let sl='ar',st=null;try{sl=localStorage.getItem('mbLang')||'ar';st=localStorage.getItem('mbTheme')}catch(e){}
