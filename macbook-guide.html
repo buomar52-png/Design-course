@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="دليل تفاعلي بالعربية والإنجليزية لأهم الإعدادات والخطوات عند شراء ماك بوك جديد.">
+<meta property="og:title" content="دليل الماك بوك الجديد | New MacBook Guide">
+<meta property="og:description" content="دليل تفاعلي بالعربية والإنجليزية لأهم الإعدادات والخطوات عند شراء ماك بوك جديد.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<title>دليل الماك بوك الجديد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday guide, calm product-page tone as requested (Apple-like)
+   IDEA a product launch page whose product is a finished setup checklist
+   PICTURE a large drawn laptop whose screen shows your live setup progress
+   COLOUR white / #f5f5f7 bands, near-black ink, one blue #0071e3; night is black / #1d1d1f
+   TYPE system SF on Macs, Inter + IBM Plex Sans Arabic elsewhere
+   LAYOUT centred headline over a full-width laptop; chapters as alternating bands of 2-col cards; phone stacks */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#000000);--alt:light-dark(#f5f5f7,#101012);--card:light-dark(#ffffff,#1c1c1e);
+--ink:light-dark(#1d1d1f,#f5f5f7);--sub:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#d2d2d7,#38383a);
+--blue:light-dark(#0071e3,#2997ff);--ok:light-dark(#1d8a3a,#30d158);--nav:light-dark(rgba(255,255,255,.78),rgba(22,22,23,.78));
+--bezel:light-dark(#1d1d1f,#2c2c2e);--deck:light-dark(#d9dadf,#5a5b60);--deck2:light-dark(#b9bac0,#3c3d41);--win:light-dark(rgba(255,255,255,.9),rgba(30,30,32,.9));--winline:light-dark(#d9d9de,#48484a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+#app[data-lang=ar]{font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","IBM Plex Sans Arabic","Inter",system-ui,sans-serif}
+#app[data-lang=ar] .en,#app[data-lang=en] .ar{display:none!important}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:8px}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1024px;margin-inline:auto}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--nav);z-index:30}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+nav .in{display:flex;align-items:center;gap:18px;height:52px;font-size:13px}
+.brand{font-weight:600;font-size:15px;white-space:nowrap}
+.links{display:flex;gap:18px;flex:1;overflow-x:auto;scrollbar-width:none}
+.links a{color:var(--ink);opacity:.8;white-space:nowrap}
+.tools{display:flex;gap:8px;align-items:center}
+.pill{font:inherit;font-size:13px;height:32px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+.pill:hover{border-color:var(--sub)}
+.count{font-variant-numeric:tabular-nums;color:var(--sub);white-space:nowrap}
+.hero{text-align:center;padding-top:clamp(40px,7vw,88px);background:var(--bg);overflow:hidden}
+h1{font-size:clamp(40px,7vw,72px);line-height:1.05;letter-spacing:-.025em;margin:0 auto 14px;font-weight:700;max-width:14ch}
+#app[data-lang=ar] h1,#app[data-lang=ar] h2{letter-spacing:0;line-height:1.2}
+.lead{font-size:clamp(19px,2.4vw,24px);color:var(--sub);max-width:36ch;margin:0 auto 22px;line-height:1.4}
+.cta{display:flex;gap:22px;justify-content:center;align-items:center;flex-wrap:wrap;font-size:17px}
+.btn{background:var(--blue);color:#fff;border-radius:99px;padding:11px 22px;font-weight:500}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.src{margin:16px auto 0;font-size:14px;color:var(--sub)}
+.mac{width:min(980px,100%);margin:clamp(28px,5vw,56px) auto 0;display:block;perspective:1600px}
+.tilt{position:relative;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.mac.live .tilt{transition:transform .08s linear}
+.mac svg.body{width:100%;height:auto;display:block}
+.float{position:relative}
+.lid{position:relative;transform-origin:50% 100%}
+.base{display:block;width:100%;height:auto;margin-top:-.4%;position:relative;cursor:pointer}
+.shadow{height:24px;margin:4px auto 0;width:80%;border-radius:50%;background:radial-gradient(closest-side,light-dark(rgba(0,0,0,.22),rgba(80,120,255,.22)),transparent)}
+.boot{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+.mac.armed .boot{opacity:1}
+.mac.armed .lid{transform:perspective(1200px) rotateX(-86deg)}
+.mac.armed .win,.mac.armed .dock{opacity:0}
+.mac.on .lid{animation:open 1.7s cubic-bezier(.5,0,.2,1) .15s both}
+.mac.on .boot{animation:boot .9s ease 1.4s both}
+.mac.on .win{animation:pop .8s cubic-bezier(.2,.9,.3,1.2) 1.9s both}
+.mac.on .dock{animation:dockIn .7s cubic-bezier(.2,.9,.3,1.2) 2.2s both}
+.mac.on .float{animation:float 6s ease-in-out 2.9s infinite}
+.mac.on .shadow{animation:shadow 6s ease-in-out 2.9s infinite}
+#doneBtn{animation:nudge 2.6s ease-out 3.2s infinite}
+@keyframes open{from{transform:perspective(1200px) rotateX(-86deg)}to{transform:perspective(1200px) rotateX(0)}}
+@keyframes boot{from{opacity:1}to{opacity:0}}
+@keyframes dockIn{from{opacity:0;transform:translate(-50%,160%)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes shadow{50%{transform:scaleX(.86);opacity:.55}}
+@keyframes nudge{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--blue) 55%,transparent)}70%,100%{box-shadow:0 0 0 1.4cqw transparent}}
+.screen{position:absolute;left:16.8%;top:6.751%;width:66.4%;height:89.451%;border-radius:1.8%/2.8%;overflow:hidden;container-type:inline-size;color:#fff;text-align:start}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:9cqw;height:2.2cqw;background:var(--bezel);border-radius:0 0 1cqw 1cqw;z-index:2}
+.menubar{position:absolute;top:0;left:0;right:0;height:3.4cqw;padding:0 2cqw;display:flex;justify-content:space-between;align-items:center;font-size:1.8cqw;background:rgba(255,255,255,.16);font-variant-numeric:tabular-nums}
+.mb{display:flex;gap:2cqw;align-items:center;white-space:nowrap}
+.batt{width:3.8cqw;height:1.8cqw;border:1px solid rgba(255,255,255,.85);border-radius:.5cqw;padding:1px;display:flex}
+.batt i{display:block;height:100%;width:0;background:#fff;border-radius:.25cqw;transition:width .5s}
+.batt.full i{background:#30d158}
+.win{position:absolute;left:12%;right:12%;top:11%;bottom:22%;background:var(--win);border-radius:2.4cqw;box-shadow:0 2cqw 5cqw rgba(0,0,0,.3);display:grid;grid-template-rows:auto 1fr auto;padding:1.8cqw 3.2cqw 2.8cqw;color:var(--ink)}
+.lights{display:flex;gap:1cqw;direction:ltr}
+.lights i{width:1.5cqw;height:1.5cqw;border-radius:50%;background:#ff5f57}
+.lights i:nth-child(2){background:#febc2e}
+.lights i:nth-child(3){background:#28c840}
+.wbody{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3.6cqw;align-items:center}
+.ringw{position:relative;width:19cqw;aspect-ratio:1}
+.ringw svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
+.ringw b{position:absolute;inset:0;display:grid;place-items:center;font-size:4.4cqw;font-weight:700;font-variant-numeric:tabular-nums;direction:ltr}
+.next small{display:block;color:var(--sub);font-size:clamp(9px,2cqw,15px);margin-bottom:.6cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.next strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:clamp(11px,3.5cqw,26px);line-height:1.25;font-weight:700}
+.acts{display:flex;gap:1.4cqw;margin-top:2.2cqw;flex-wrap:wrap}
+.acts button{font:inherit;font-size:clamp(10px,2.2cqw,16px);font-weight:600;border:0;border-radius:99px;padding:.9cqw 2.8cqw;cursor:pointer;background:var(--blue);color:#fff;transition:transform .12s}
+.acts button+button{background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink)}
+.acts button:active{transform:scale(.94)}
+.bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2cqw}
+.bar{cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:start}
+.bar small{display:block;font-size:clamp(8px,1.7cqw,13px);color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar i{display:block;height:.8cqw;border-radius:99px;background:var(--winline);overflow:hidden;margin-top:.5cqw}
+.bar i b{display:block;height:100%;width:0;background:var(--blue);border-radius:inherit;transition:width .5s}
+.bar.full i b{background:var(--ok)}
+@container (max-width:420px){.bars{display:none}.win{bottom:21%}}
+.swap{animation:swap .45s ease both}
+@keyframes swap{from{opacity:0;transform:translateY(8px)}}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(3%)}to{opacity:1;transform:none}}
+.dock{position:absolute;left:50%;bottom:2cqw;transform:translateX(-50%);display:flex;align-items:flex-end;gap:1.1cqw;padding:.9cqw 1.1cqw;border-radius:2.2cqw;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.3);direction:ltr}
+.dock a{position:relative;display:block;width:6.2cqw;aspect-ratio:1;transform-origin:50% 100%;transition:transform .15s;filter:drop-shadow(0 .4cqw .6cqw rgba(0,0,0,.25))}
+.dock a svg{width:100%;height:100%;display:block}
+.dock a em{position:absolute;top:-1cqw;right:-1cqw;min-width:2.6cqw;height:2.6cqw;border-radius:99px;background:#ff3b30;color:#fff;font:700 clamp(8px,1.6cqw,12px)/2.6cqw -apple-system,Inter,sans-serif;text-align:center;font-style:normal;padding:0 .5cqw}
+.dock a::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 1.4cqw);left:50%;transform:translateX(-50%);background:rgba(30,30,32,.88);color:#fff;font-size:clamp(9px,1.8cqw,13px);padding:.4cqw 1.2cqw;border-radius:.8cqw;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.dock a:hover::after,.dock a:focus-visible::after{opacity:1}
+.dock a:hover{text-decoration:none}
+.glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.22),transparent 45%);opacity:0;transition:opacity .3s}
+.mac.live .glare{opacity:1}
+#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hint{margin:14px auto 0;font-size:14px;color:var(--sub);max-width:44ch}
+.card.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,100%{box-shadow:0 0 0 0 transparent}15%,60%{box-shadow:0 0 0 4px var(--blue)}}
+@media(max-width:640px){.mac{width:auto;margin-inline:-15%}}
+.band{padding-block:clamp(56px,8vw,104px)}
+.band.alt{background:var(--alt)}
+.head{display:grid;gap:6px;margin-bottom:clamp(28px,4vw,44px)}
+.tag{color:var(--blue);font-weight:600;font-size:17px}
+h2{font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:700}
+.head p{color:var(--sub);font-size:19px;margin:6px 0 0;max-width:48ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid>.card:last-child:nth-child(odd){grid-column:1/-1}
+.card{background:var(--card);border-radius:22px;padding:26px 26px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-content:start}
+.band:not(.alt) .card{background:var(--alt)}
+.card h3{font-size:21px;line-height:1.3;margin:4px 0 2px;letter-spacing:-.01em}
+.card p{margin:0;color:var(--sub);font-size:16px;grid-column:2}
+.card ul{margin:6px 0 0;padding-inline-start:18px;color:var(--sub);font-size:16px;grid-column:2}
+.card li{margin:3px 0}
+.meta{grid-column:2;margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.path{display:flex;flex-wrap:wrap;gap:4px 6px;font-size:13px}
+.path i{font-style:normal;color:var(--sub)}
+.path span{background:color-mix(in srgb,var(--blue) 10%,transparent);color:var(--blue);padding:3px 10px;border-radius:99px;white-space:nowrap}
+.vid{font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chk{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:transparent;cursor:pointer;display:grid;place-items:center;margin-top:3px;padding:0;color:#fff;transition:background .2s,border-color .2s}
+.chk svg{width:16px;height:16px;opacity:0}
+.card.done .chk{background:var(--ok);border-color:var(--ok)}
+.card.done .chk svg{opacity:1}
+.card.done h3{color:var(--sub)}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.key{background:var(--alt);border-radius:20px;padding:22px 20px;display:grid;gap:10px;align-content:start}
+.caps{display:flex;gap:6px;flex-wrap:wrap;direction:ltr;align-items:center}
+#app[data-lang=ar] .caps{justify-content:flex-end}
+.caps em{font-style:normal;color:var(--sub);font-size:15px}
+kbd{font:500 15px/1 -apple-system,"Inter",system-ui,sans-serif;min-width:38px;height:38px;padding:0 10px;display:inline-grid;place-items:center;border-radius:9px;background:var(--card);border:1px solid var(--line);border-bottom-width:3px;color:var(--ink)}
+.key b{font-size:17px;font-weight:600;line-height:1.35}
+.key small{color:var(--sub);font-size:14px;line-height:1.4}
+.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
+.panel{background:var(--card);border-radius:22px;padding:26px}
+.panel h3{font-size:21px;margin:0 0 14px}
+.apps{display:grid;gap:14px}
+.grp{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 14px;align-items:baseline;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.grp:last-child{border-bottom:0;padding-bottom:0}
+.grp span{color:var(--sub);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips b{font-weight:500;font-size:15px;padding:5px 12px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.storage{display:grid;gap:14px;align-content:start}
+.storage .big{font-size:clamp(44px,6vw,64px);font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.storage p{margin:0;color:var(--sub);font-size:16px}
+.done-band{text-align:center}
+.done-band h2{margin-bottom:12px}
+.done-band p{color:var(--sub);font-size:19px;max-width:40ch;margin:0 auto 22px}
+footer{background:var(--alt);color:var(--sub);font-size:13px;padding-block:22px 28px;border-top:1px solid var(--line)}
+footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:860px){.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.links{display:none}nav .in{justify-content:space-between}}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.card{padding:22px 20px 20px}.keys{gap:12px}.key{padding:18px 16px}kbd{min-width:32px;height:34px;font-size:14px;padding:0 8px}.grp{grid-template-columns:minmax(0,1fr)}.panel{padding:22px 20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body style="margin:0">
+
+<div id="app" dir="rtl" data-lang="ar">
+<nav class="pad"><div class="in">
+  <span class="brand"><span class="ar">ماك بوك جديد</span><span class="en">New MacBook</span></span>
+  <div class="links">
+    <a href="#display"><span class="ar">الشاشة</span><span class="en">Display</span></a>
+    <a href="#trackpad"><span class="ar">لوحة التتبع</span><span class="en">Trackpad</span></a>
+    <a href="#iphone"><span class="ar">آيفون والأمان</span><span class="en">iPhone</span></a>
+    <a href="#finder"><span class="ar">البحث وFinder</span><span class="en">Finder</span></a>
+    <a href="#keys"><span class="ar">الاختصارات</span><span class="en">Shortcuts</span></a>
+    <a href="#apps"><span class="ar">التطبيقات</span><span class="en">Apps</span></a>
+  </div>
+  <div class="tools">
+    <span class="count" id="count">0/20</span>
+    <button class="pill" id="langBtn" type="button" aria-label="Language">English</button>
+    <button class="pill" id="themeBtn" type="button" aria-label="Theme"><span class="ar">ليلي</span><span class="en">Dark</span></button>
+  </div>
+</div></nav>
+
+<header class="hero pad">
+  <h1><span class="ar">ماك بوك جديد. ابدأ بالطريقة الصحيحة.</span><span class="en">New MacBook. Start it right.</span></h1>
+  <p class="lead"><span class="ar">عشرون إعدادًا وميزة تجعل جهازك أسرع وأريح، مع أهم الاختصارات والتطبيقات.</span><span class="en">Twenty settings and features that make your Mac faster and easier, plus the shortcuts and apps worth knowing.</span></p>
+  <div class="cta">
+    <a class="btn" href="#display"><span class="ar">ابدأ القائمة</span><span class="en">Start the checklist</span></a>
+    <a href="#keys"><span class="ar">الاختصارات المهمة ›</span><span class="en">Essential shortcuts ›</span></a>
+  </div>
+  <p class="src"><span class="ar">مأخوذ من فيديو Brandon Butch: </span><span class="en">Based on Brandon Butch’s video: </span><a href="https://www.youtube.com/watch?v=GJsHirEbBFs">M4 MacBook Air (2025) – First 24 Things To Do</a></p>
+  <div class="mac" id="mac">
+  <div class="float">
+   <div class="tilt" id="tilt">
+   <div class="lid">
+    <svg class="body" viewBox="0 0 1000 474" aria-hidden="true">
+      <defs>
+        <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#1b3a8f"/><stop offset=".45" stop-color="#3a6fe0"/><stop offset=".75" stop-color="#7c5ce6"/><stop offset="1" stop-color="#f08a5d"/>
+        </linearGradient>
+        <radialGradient id="glow" cx=".8" cy=".85" r=".6"><stop offset="0" stop-color="#ffc58a" stop-opacity=".8"/><stop offset="1" stop-color="#ffc58a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="deck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--deck)"/><stop offset="1" stop-color="var(--deck2)"/></linearGradient>
+      </defs>
+      <rect x="150" y="14" width="700" height="460" rx="28" fill="var(--bezel)"/>
+      <rect x="168" y="32" width="664" height="424" rx="12" fill="url(#wall)"/>
+      <rect id="glowR" x="168" y="32" width="664" height="424" rx="12" fill="url(#glow)" opacity=".25" style="transition:opacity .8s"/>
+    </svg>
+    <div class="screen" id="screen">
+      <div class="menubar"><div class="mb" id="mbL"></div><div class="mb"><span id="battTxt">0%</span><span class="batt" id="batt"><i id="battFill"></i></span><span id="clock"></span></div></div>
+      <div class="notch"></div>
+      <div class="win">
+        <div class="lights"><i></i><i></i><i></i></div>
+        <div class="wbody">
+          <div class="ringw"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--winline)" stroke-width="11"/><circle id="ring" cx="60" cy="60" r="52" fill="none" stroke="var(--blue)" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 327" style="transition:stroke-dasharray .6s cubic-bezier(.3,.9,.3,1)"/></svg><b id="pct">0%</b></div>
+          <div class="next" id="next"><small id="nextLbl"></small><strong id="nextTitle"></strong>
+            <div class="acts"><button type="button" id="doneBtn"></button><button type="button" id="goBtn"></button></div></div>
+        </div>
+        <div class="bars" id="bars"></div>
+      </div>
+      <div class="dock" id="dockEl" role="navigation" aria-label="Sections"></div>
+      <div class="glare"></div>
+      <canvas id="confetti"></canvas>
+      <div class="boot"></div>
+    </div>
+   </div>
+   <svg class="base" id="base" viewBox="0 470 1000 50" aria-hidden="true">
+      <path d="M40 474h920l-14 26a24 24 0 0 1-20 12H74a24 24 0 0 1-20-12z" fill="url(#deck)"/>
+      <path d="M430 474h140v4a8 8 0 0 1-8 8H438a8 8 0 0 1-8-8z" fill="var(--deck2)"/>
+      <rect x="40" y="472" width="920" height="4" rx="2" fill="var(--deck)"/>
+   </svg>
+   </div>
+  </div>
+  <div class="shadow"></div>
+  </div>
+  <p class="hint"><span class="ar">جرّب الشاشة: اضغط «تم» لإنجاز الخطوة التالية، أو افتح قسمًا من شريط Dock.</span><span class="en">Try the screen: tap Done to finish the next step, or open a section from the Dock.</span></p>
+</header>
+
+<main id="chapters"></main>
+
+<section class="band pad" id="keys"><div class="in">
+  <div class="head">
+    <span class="tag"><span class="ar">اختصارات مفيدة</span><span class="en">Helpful shortcuts</span></span>
+    <h2><span class="ar">اختصارات ستستخدمها كل يوم.</span><span class="en">Shortcuts you’ll use every day.</span></h2>
+    <p><span class="ar">مفتاح ⌘ هو Command، و⌥ هو Option، و⌃ هو Control، و⇧ هو Shift.</span><span class="en">⌘ is Command, ⌥ is Option, ⌃ is Control and ⇧ is Shift.</span></p>
+  </div>
+  <div class="keys" id="keyGrid"></div>
+</div></section>
+
+<section class="band alt pad" id="apps"><div class="in">
+  <div class="head">
+    <span class="tag"><span class="ar">تطبيقات وتخزين</span><span class="en">Apps and storage</span></span>
+    <h2><span class="ar">أدوات تستحق التجربة.</span><span class="en">Tools worth a try.</span></h2>
+    <p><span class="ar">تطبيقات من خارج Apple ذُكرت في الفيديو، ونصيحة لمن اشترى سعة 256 جيجابايت.</span><span class="en">Third-party apps mentioned in the video, and advice for base 256GB models.</span></p>
+  </div>
+  <div class="split">
+    <div class="panel"><h3><span class="ar">التطبيقات المذكورة</span><span class="en">Apps mentioned</span></h3><div class="apps" id="appList"></div></div>
+    <div class="panel storage">
+      <div class="big">256GB</div>
+      <h3 style="margin:0"><span class="ar">هل اشتريت السعة الأساسية؟</span><span class="en">On the base storage model?</span></h3>
+      <p><span class="ar">فكّر في قرص SSD خارجي للملفات الكبيرة والنسخ الاحتياطي، وموزّع USB مع قارئ بطاقات SD لتوسيع المنافذ.</span><span class="en">Consider an external SSD for large files and backups, and a USB dock with an SD card reader for more ports.</span></p>
+      <p><span class="ar">لمعرفة المساحة المتبقية: إعدادات النظام ‹ عام ‹ التخزين، أو شريط الحالة في Finder.</span><span class="en">To see free space: System Settings › General › Storage, or the Finder status bar.</span></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band pad done-band"><div class="in">
+  <h2><span class="ar">جهازك جاهز.</span><span class="en">Your Mac is ready.</span></h2>
+  <p><span class="ar">علامات الإنجاز تُحفظ في متصفحك، فارجع متى شئت وأكمل من حيث توقفت.</span><span class="en">Your ticks are saved in this browser, so come back anytime and pick up where you left off.</span></p>
+  <button class="pill" id="reset" type="button"><span class="ar">مسح العلامات</span><span class="en">Clear all ticks</span></button>
+</div></section>
+
+<footer class="pad"><div class="in">
+  <span><span class="ar">دليل مستقل وغير تابع لشركة Apple. المحتوى ملخّص من فيديو Brandon Butch.</span><span class="en">An independent guide, not affiliated with Apple. Summarised from Brandon Butch’s video.</span></span>
+  <span><span class="ar">أسماء القوائم حسب macOS الحديث وقد تختلف قليلًا بين الإصدارات.</span><span class="en">Menu names follow recent macOS and may vary slightly between versions.</span></span>
+</div></footer>
+</div>
+
+<script>
+{
+const app=document.getElementById('app');
+const YT='https://www.youtube.com/watch?v=GJsHirEbBFs&t=';
+const SS=['إعدادات النظام','System Settings'];
+const C=[
+{id:'display',ar:['البرامج والشاشة','ابدأ بالنظام والشاشة.','حدّث الجهاز أولًا، ثم اضبط حجم العرض والقفل ونوافذك.'],en:['Software and display','Start with the system and screen.','Update first, then tune scaling, screen lock and your windows.'],s:[
+ {t:18,ar:['تحقق من تحديثات البرامج','افتح التحديثات فور تشغيل الجهاز وثبّت أي تحديث متوفر.',[SS[0],'عام','تحديث البرامج']],en:['Check for software updates','Open Software Update right away and install anything available.',[SS[1],'General','Software Update']]},
+ {t:183,ar:['اضبط حجم العرض والخلفية','«مساحة أكبر» يصغّر العناصر لتحصل على مساحة عمل أوسع، ويفضّله كثيرون على مقاس 13 إنش. و«الافتراضي» يبقي الحجم المعتاد، ويناسب غالبًا مقاس 15 إنش. ومن هنا أيضًا تغيّر الخلفية.',[SS[0],'شاشات العرض']],en:['Adjust display scaling and wallpaper','More Space makes everything smaller for extra room, often preferred on the 13-inch. Default keeps standard sizing, often preferred on the 15-inch. You can change the wallpaper here too.',[SS[1],'Displays']]},
+ {t:240,ar:['أطل مهلة إيقاف الشاشة','خيار «إيقاف الشاشة عند عدم النشاط على البطارية» مضبوط على دقيقتين، وهي قصيرة إذا كنت في البيت. اجعلها 10 دقائق أو أكثر في الأماكن الخاصة، وأبقها قصيرة في المكتب أو الأماكن المشتركة.',[SS[0],'شاشة القفل']],en:['Change the display timeout','“Turn display off on battery when inactive” defaults to 2 minutes, which is quick when you’re at home. Try 10+ minutes in private spaces, and keep it short in offices or shared spaces.',[SS[1],'Lock Screen']]},
+ {t:283,ar:['الزوايا النشطة مع مفتاح تعديل','خصص لكل زاوية إجراء مثل Mission Control أو Launchpad أو سطح المكتب أو الملاحظات السريعة. اضغط Option أو Command أو Control أثناء اختيار الإجراء، فلا تعمل الزاوية إلا وأنت ضاغط على المفتاح، فلا تتفعل بالخطأ.',[SS[0],'سطح المكتب وDock','الزوايا النشطة']],en:['Hot Corners with modifier keys','Assign actions like Mission Control, Launchpad, Desktop or Quick Note. Hold Option, Command or Control while choosing an action so the corner only fires when that key is held, so no more accidental triggers.',[SS[1],'Desktop & Dock','Hot Corners']]},
+ {t:1168,ar:['رتّب النوافذ وأزل الفراغات','رتّب النوافذ أنصافًا أو أرباعًا من قائمة «نافذة ‹ نقل وتغيير الحجم» أو بالاختصارات. أوقف «النوافذ المرتبة لها هوامش» لتستغل الشاشة كاملة. ويمكنك إضافة اختصار خاص من: لوحة المفاتيح ‹ اختصارات لوحة المفاتيح ‹ اختصارات التطبيقات، مثل ربط «أعلى اليسار» بـ ⌥←.',[SS[0],'سطح المكتب وDock']],en:['Tile windows and remove margins','Tile windows into halves or quarters from Window › Move & Resize or with shortcuts. Turn off “Tiled windows have margins” to use every pixel. Add custom shortcuts under Keyboard › Keyboard Shortcuts › App Shortcuts, for example mapping “Top Left” to ⌥←.',[SS[1],'Desktop & Dock']]}]},
+{id:'trackpad',ar:['لوحة التتبع والبطارية وDock','اجعله مريحًا في يدك.','لمسات صغيرة في لوحة التتبع وشريط القوائم وDock تغيّر يومك.'],en:['Trackpad, battery, menu bar and Dock','Make it feel right.','Small changes to the trackpad, menu bar and Dock that change your day.'],s:[
+ {t:34,ar:['خصّص لوحة التتبع','ارفع «سرعة التتبع» ليتحرك المؤشر أسرع، وفعّل «النقر بالضغط الخفيف»، واضبط «التمرير والتكبير» ومنه «التمرير الطبيعي» حسب الاتجاه الذي يريحك.',[SS[0],'لوحة التتبع']],en:['Customise the trackpad','Raise Tracking speed, turn on Tap to click, and set Scroll & Zoom, including Natural scrolling, to the direction that feels right.',[SS[1],'Trackpad']]},
+ {t:110,ar:['فعّل السحب بثلاثة أصابع','فعّل «استخدام لوحة التتبع للسحب» واختر «السحب بثلاثة أصابع» لتحريك النوافذ والملفات والتحديد بثلاثة أصابع.',[SS[0],'تسهيلات الاستخدام','التحكم بالمؤشر','خيارات لوحة التتبع']],en:['Enable three-finger drag','Turn on “Use trackpad for dragging” and choose Three Finger Drag to move windows, files and selections.',[SS[1],'Accessibility','Pointer Control','Trackpad Options']]},
+ {t:664,ar:['أظهر نسبة البطارية ووضع الطاقة','فعّل «إظهار النسبة المئوية»، واجعل «إظهار وضع الطاقة» على «دائمًا» لتشغّل وضع الطاقة المنخفضة من شريط القوائم مباشرة.',[SS[0],'مركز التحكم','البطارية']],en:['Show battery percentage and energy mode','Turn on Show Percentage and set Show Energy Mode to Always, so you can toggle Low Power Mode from the menu bar.',[SS[1],'Control Center','Battery']]},
+ {t:703,ar:['نظّف شريط القوائم','أخفِ ما لا تحتاجه، مثل Spotlight إذا كنت تستخدم ⌘ مسافة، وبسّط الساعة بإخفاء يوم الأسبوع أو صباحًا ومساءً.',[SS[0],'مركز التحكم']],en:['Clean up the menu bar','Hide what you don’t need, like Spotlight if you use ⌘ Space, and simplify the clock by hiding the weekday or AM/PM.',[SS[1],'Control Center']]},
+ {t:1061,ar:['خفّف ازدحام Dock','اسحب التطبيقات غير المهمة خارج Dock، أو انقر بزر الفأرة الأيمن ثم «خيارات ‹ إزالة من Dock». وأوقف «إظهار التطبيقات المقترحة والأخيرة في Dock».',[SS[0],'سطح المكتب وDock']],en:['Declutter the Dock','Drag unneeded apps off the Dock, or right-click › Options › Remove from Dock. Then turn off “Show suggested and recent apps in Dock”.',[SS[1],'Desktop & Dock']]},
+ {t:1131,ar:['أضف أدوات على سطح المكتب','انقر بزر الفأرة الأيمن على سطح المكتب واختر «تعديل الأدوات» لإضافة الساعة أو التقويم أو أدوات آيفون مباشرة على سطح المكتب.',['سطح المكتب','تعديل الأدوات']],en:['Add desktop widgets','Right-click the desktop and choose Edit Widgets to place a clock, calendar or iPhone widgets right on your desktop.',['Desktop','Edit Widgets']]}]},
+{id:'iphone',ar:['آيفون والإشعارات والأمان','أفضل مع آيفون.','اربط الجهازين، وتحكم بما يصلك من إشعارات ورسائل، وافتح الماك أسرع.'],en:['iPhone, notifications and security','Better with iPhone.','Link both devices, control what reaches your Mac, and unlock it faster.'],s:[
+ {t:376,ar:['جهّز محاكاة آيفون','افتح «محاكاة آيفون» من Dock لترى هاتفك وتتحكم فيه وهو مقفل، واسحب الملفات بين الجهازين. الاختصارات: ⌘1 للشاشة الرئيسية، ⌘2 لمبدّل التطبيقات، ⌘3 لـ Spotlight. وفعّل المصادقة التلقائية حتى لا تُطلب منك كل مرة.',['Dock','محاكاة آيفون']],en:['Set up iPhone Mirroring','Open iPhone Mirroring from the Dock to see and control your locked iPhone and drag files between devices. Use ⌘1 for Home Screen, ⌘2 for App Switcher, ⌘3 for Spotlight. Turn on automatic authentication so you don’t sign in every time.',['Dock','iPhone Mirroring']]},
+ {t:485,ar:['صفِّ إشعارات آيفون','من «السماح بالإشعارات من آيفون» أوقف التطبيقات المزعجة على الماك مع إبقائها على هاتفك. وفعّل «تلخيص الإشعارات» إن أردت.',[SS[0],'الإشعارات']],en:['Filter iPhone notifications','Under “Allow notifications from iPhone”, mute noisy apps on the Mac while keeping them on your phone, and turn on Summarise Notifications if you like.',[SS[1],'Notifications']]},
+ {t:1864,ar:['اضبط حسابات الرسائل وFaceTime','اختر الأرقام والبريد الإلكتروني الذي تريده فعّالًا على الماك، أو ألغِ تحديدها إن كنت تفضّل إبقاء المحادثات والمكالمات على آيفون. والأمر نفسه في إعدادات FaceTime.',['الرسائل','الإعدادات','iMessage']],en:['Set up Messages and FaceTime accounts','Choose which numbers and emails are active on your Mac, or deselect them if you’d rather keep chats and calls on your iPhone. Do the same in FaceTime settings.',['Messages','Settings','iMessage']]},
+ {t:1286,ar:['إصبع إضافي وفتح بالساعة','سجّل إصبعًا إضافيًا (أو امسح الإصبع نفسه مرتين لدقة أعلى)، وفعّل الفتح بـ Apple Watch ليُفتح الماك تلقائيًا وأنت ترتدي ساعتك.',[SS[0],'Touch ID وكلمة السر']],en:['Extra Touch ID and Apple Watch unlock','Enrol another finger (or the same one twice), and turn on Apple Watch unlock so your Mac opens when you’re wearing your watch.',[SS[1],'Touch ID & Password']]}]},
+{id:'finder',ar:['الذكاء والبحث وSafari وFinder','اعثر على كل شيء أسرع.','Apple Intelligence وSpotlight وSafari وFinder، مضبوطة على طريقتك.'],en:['Intelligence, Spotlight, Safari and Finder','Find anything, faster.','Apple Intelligence, Spotlight, Safari and Finder, set up your way.'],s:[
+ {t:933,ar:['فعّل Apple Intelligence وChatGPT','شغّل Apple Intelligence، وفعّل Siri و«الكتابة إلى Siri» وغيّر اختصارها (مثلًا ⌥S)، وفعّل امتداد ChatGPT. ويمكنك إيقاف «تأكيد طلبات ChatGPT» حتى لا يظهر لك التأكيد كل مرة.',[SS[0],'Apple Intelligence وSiri']],en:['Turn on Apple Intelligence and ChatGPT','Turn on Apple Intelligence, enable Siri and Type to Siri with a custom shortcut such as ⌥S, and add the ChatGPT extension. Turn off “Confirm ChatGPT requests” to skip the prompt each time.',[SS[1],'Apple Intelligence & Siri']]},
+ {t:1382,ar:['اضبط بحث Spotlight','اضغط ⌘ مسافة أو مفتاح Spotlight (F4) لفتح التطبيقات والحساب والبحث بسرعة. وألغِ تحديد الفئات التي لا تريدها في النتائج.',[SS[0],'Spotlight']],en:['Tune Spotlight','Press ⌘ Space or the Spotlight key (F4) to launch apps, calculate and search. Uncheck categories you don’t want cluttering results.',[SS[1],'Spotlight']]},
+ {t:858,ar:['عارض الفيديو ووضع القراءة في Safari','انقر أو اضغط مطولًا على الأيقونة يسار شريط العنوان. «عارض الفيديو» يتحول إلى صورة داخل صورة عند تغيير التبويب، واضغط ⌘ لتحريكه بحرية. و«إظهار القارئ» لقراءة المقالات بلا إزعاج.',['Safari','شريط العنوان']],en:['Safari Video Viewer and Reader','Click or hold the icon at the left of the address bar. Video Viewer turns into Picture in Picture when you switch tabs; hold ⌘ to move it freely. Show Reader gives you clean articles.',['Safari','Address bar']]},
+ {t:1321,ar:['حوّل مواقعك المفضلة إلى تطبيقات','افتح موقعًا مثل Gmail أو YouTube أو Notion واختر «ملف ‹ إضافة إلى Dock» ليفتح في نافذة مستقلة كأنه تطبيق، مع دعم الامتدادات.',['Safari','ملف','إضافة إلى Dock']],en:['Make web apps from frequent sites','Visit a site like Gmail, YouTube or Notion and choose File › Add to Dock so it opens in its own window, with extensions supported.',['Safari','File','Add to Dock']]},
+ {t:1623,ar:['خصّص Finder','من الإعدادات اختر أين تفتح النوافذ الجديدة (مجلد معين بدل «الأخيرة»)، ونظّف الشريط الجانبي والوسوم، واجعل البحث في المجلد الحالي من «متقدم». ومن قائمة «عرض» أظهر شريط الحالة (للمساحة المتبقية) وشريط المسار، وخصّص شريط الأدوات بإضافة AirDrop، واضغط المسافة للمعاينة السريعة.',['Finder','الإعدادات']],en:['Customise Finder','In Settings, choose where new windows open (a folder instead of Recents), tidy the sidebar and tags, and search the current folder under Advanced. From View, show the Status Bar (free space) and Path Bar, customise the toolbar with AirDrop, and press Space for Quick Look.',['Finder','Settings']]}]}
+];
+const K=[
+ [['⌘','A'],'Select all','تحديد الكل'],
+ [['⌘','C','/','V'],'Copy / paste','نسخ ولصق'],
+ [['⌥','⇧','⌘','V'],'Paste and match style','لصق بلا تنسيق'],
+ [['⌥','←','→'],'Move by word','التنقل كلمة بكلمة'],
+ [['⌘','←','→'],'Start / end of line','بداية السطر ونهايته','Add ⇧ to select','أضف ⇧ للتحديد'],
+ [['⌘','↑','↓'],'Top / bottom of document','أعلى المستند وأسفله','Add ⇧ to select','أضف ⇧ للتحديد'],
+ [['⌃','Return'],'Menu for selected text','قائمة النص المحدد'],
+ [['⌘','Tab'],'Switch apps','التنقل بين التطبيقات','Add ⇧ to go back','أضف ⇧ للرجوع'],
+ [['⌘','⇧','3'],'Full screenshot','لقطة للشاشة كاملة'],
+ [['⌘','⇧','4'],'Screenshot an area','لقطة لجزء من الشاشة'],
+ [['⌘','⇧','5'],'Screen recording','تسجيل الشاشة'],
+ [['⌘','Space'],'Spotlight','بحث Spotlight','Or the F4 key','أو مفتاح F4']];
+const A=[['تنظيف وصيانة','Cleanup',['CleanMyMac']],['سجل الحافظة','Clipboard history',['PastePal','Maccy']],['لقطات الشاشة','Screenshots',['CleanShot X']],['مشغّلات سريعة','Launchers',['Raycast','Alfred']],['إنتاجية','Productivity',['Rise']]];
+const total=C.reduce((n,c)=>n+c.s.length,0);
+let done={};try{done=JSON.parse(localStorage.getItem('mbDone2')||'{}')}catch(e){}
+const bi=(a,e)=>`<span class="ar">${a}</span><span class="en">${e}</span>`;
+const fmt=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+const tick='<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const crumbs=(l,sep)=>l.map(x=>`<span>${x}</span>`).join(`<i>${sep}</i>`);
+document.getElementById('chapters').innerHTML=C.map((c,ci)=>`<section class="band pad${ci%2?'':' alt'}" id="${c.id}"><div class="in"><div class="head"><span class="tag">${bi(c.ar[0],c.en[0])}</span><h2>${bi(c.ar[1],c.en[1])}</h2><p>${bi(c.ar[2],c.en[2])}</p></div><div class="grid">${c.s.map((s,si)=>{const k=c.id+si;return `<article class="card${done[k]?' done':''}" data-k="${k}"><button class="chk" type="button" aria-pressed="${!!done[k]}" aria-label="Done">${tick}</button><h3>${bi(s.ar[0],s.en[0])}</h3><p>${bi(s.ar[1],s.en[1])}</p><div class="meta"><div class="path">${bi(crumbs(s.ar[2],'‹'),crumbs(s.en[2],'›'))}</div><a class="vid" href="${YT}${s.t}s">${bi('في الفيديو '+fmt(s.t),'In video '+fmt(s.t))}</a></div></article>`}).join('')}</div></div></section>`).join('');
+document.querySelectorAll('.path>.ar,.path>.en').forEach(el=>{el.style.display='contents'});
+document.getElementById('keyGrid').innerHTML=K.map(k=>`<div class="key"><div class="caps">${k[0].map(x=>x==='/'?'<em>/</em>':`<kbd>${x}</kbd>`).join('')}</div><b>${bi(k[2],k[1])}</b>${k[3]?`<small>${bi(k[4],k[3])}</small>`:''}</div>`).join('');
+document.getElementById('appList').innerHTML=A.map(g=>`<div class="grp"><span>${bi(g[0],g[1])}</span><div class="chips">${g[2].map(n=>`<b>${n}</b>`).join('')}</div></div>`).join('');
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const steps=C.flatMap(c=>c.s.map((s,si)=>({k:c.id+si,c,s})));
+const SHORT=[['الشاشة','Display'],['لوحة التتبع','Trackpad'],['آيفون','iPhone'],['البحث وFinder','Finder']];
+const ICON=[
+ ['#0a84ff','<rect x="9" y="11" width="22" height="15" rx="2"/><path d="M16 30h8M20 26v4"/>'],
+ ['#30d158','<rect x="10" y="10" width="20" height="20" rx="4"/><path d="M10 24h20M20 24v6"/>'],
+ ['#ff9f0a','<rect x="14" y="8" width="12" height="24" rx="3"/><path d="M18 28h4"/>'],
+ ['#bf5af2','<circle cx="18" cy="18" r="7"/><path d="M23 23l6 6"/>'],
+ ['#636366','<path d="M16 16h8v8h-8zM16 16a3 3 0 1 1-3-3 3 3 0 0 1 3 3v-3M24 16a3 3 0 1 0 3-3 3 3 0 0 0-3 3v-3M16 24a3 3 0 1 0-3 3 3 3 0 0 0 3-3v3M24 24a3 3 0 1 1 3 3 3 3 0 0 1-3-3v3"/>'],
+ ['#ff375f','<rect x="11" y="11" width="7" height="7" rx="2"/><rect x="22" y="11" width="7" height="7" rx="2"/><rect x="11" y="22" width="7" height="7" rx="2"/><rect x="22" y="22" width="7" height="7" rx="2"/>']];
+const DOCK=[...C.map((c,i)=>({h:'#'+c.id,t:SHORT[i],c})),{h:'#keys',t:['الاختصارات','Shortcuts']},{h:'#apps',t:['التطبيقات','Apps']}];
+const L=()=>app.dataset.lang;
+const nextStep=()=>steps.find(x=>!done[x.k]);
+function renderDock(){
+  const l=L()==='ar'?0:1;
+  $('dockEl').innerHTML=DOCK.map((d,i)=>{const left=d.c?d.c.s.filter((_,si)=>!done[d.c.id+si]).length:0;return `<a href="${d.h}" data-tip="${d.t[l]}" aria-label="${d.t[l]}"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="${ICON[i][0]}"/><rect width="40" height="20" rx="9" fill="#fff" opacity=".12"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${ICON[i][1]}</g></svg>${left?`<em>${left}</em>`:''}</a>`}).join('');
+}
+function renderNext(anim){
+  const x=nextStep(),ar=L()==='ar';
+  if(x){
+    $('nextLbl').textContent=(ar?'الخطوة التالية · ':'Up next · ')+SHORT[C.indexOf(x.c)][ar?0:1];
+    $('nextTitle').textContent=x.s[ar?'ar':'en'][0];
+    $('doneBtn').textContent=ar?'تم ✓':'Done ✓';
+    $('goBtn').textContent=ar?'اعرضها':'Show me';$('goBtn').hidden=false;
+  }else{
+    $('nextLbl').textContent=ar?'اكتملت كل الخطوات':'All steps complete';
+    $('nextTitle').textContent=ar?'جهازك جاهز.':'Your Mac is ready.';
+    $('doneBtn').textContent=ar?'ابدأ من جديد':'Start over';$('goBtn').hidden=true;
+  }
+  if(anim&&!reduce){const n=$('next');n.classList.remove('swap');void n.offsetWidth;n.classList.add('swap')}
+}
+function update(anim){
+  const n=steps.filter(x=>done[x.k]).length,p=n/total,ar=L()==='ar';
+  $('count').textContent=n+'/'+total;
+  $('ring').setAttribute('stroke-dasharray',(326.7*p).toFixed(1)+' 327');
+  $('ring').setAttribute('stroke',p===1?'var(--ok)':'var(--blue)');
+  $('pct').textContent=Math.round(p*100)+'%';
+  $('glowR').setAttribute('opacity',(.25+.75*p).toFixed(2));
+  $('battFill').style.width=Math.max(4,p*100)+'%';$('batt').classList.toggle('full',p===1);
+  $('battTxt').textContent=Math.round(p*100)+'%';
+  $('bars').innerHTML=C.map((c,i)=>{const d=c.s.filter((_,si)=>done[c.id+si]).length;return `<button type="button" class="bar${d===c.s.length?' full':''}" data-h="${c.id}"><small>${SHORT[i][ar?0:1]} ${d}/${c.s.length}</small><i><b style="width:${d/c.s.length*100}%"></b></i></button>`}).join('');
+  renderNext(anim);renderDock();
+  try{localStorage.setItem('mbDone2',JSON.stringify(done))}catch(e){}
+  if(anim&&p===1)confetti();
+}
+function setDone(k,v){done[k]=v;const card=document.querySelector(`[data-k="${k}"]`);if(card){card.classList.toggle('done',v);card.querySelector('.chk').setAttribute('aria-pressed',v)}}
+function resetAll(){Object.keys(done).forEach(k=>setDone(k,false));done={};update(true)}
+function show(el){el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
+$('chapters').addEventListener('click',e=>{
+  const b=e.target.closest('.chk');if(!b)return;
+  const k=b.closest('.card').dataset.k;setDone(k,!done[k]);update(true);
+});
+$('reset').addEventListener('click',resetAll);
+$('doneBtn').addEventListener('click',()=>{const x=nextStep();if(!x){resetAll();return}setDone(x.k,true);update(true)});
+$('goBtn').addEventListener('click',()=>{const x=nextStep();if(x)show(document.querySelector(`[data-k="${x.k}"]`))});
+$('bars').addEventListener('click',e=>{const b=e.target.closest('.bar');if(b)$(b.dataset.h).scrollIntoView({behavior:reduce?'auto':'smooth'})});
+const mac=$('mac'),tilt=$('tilt'),scr=$('screen'),dk=$('dockEl');
+mac.addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse'||reduce)return;
+  const r=mac.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5,s=scr.getBoundingClientRect();
+  mac.classList.add('live');
+  tilt.style.setProperty('--ry',(x*10).toFixed(2)+'deg');tilt.style.setProperty('--rx',(-y*7).toFixed(2)+'deg');
+  scr.style.setProperty('--gx',((e.clientX-s.left)/s.width*100).toFixed(1)+'%');scr.style.setProperty('--gy',((e.clientY-s.top)/s.height*100).toFixed(1)+'%');
+});
+mac.addEventListener('pointerleave',()=>{mac.classList.remove('live');tilt.style.setProperty('--ry','0deg');tilt.style.setProperty('--rx','0deg')});
+dk.addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse'||reduce)return;
+  [...dk.children].forEach(a=>{const r=a.getBoundingClientRect(),w=a.offsetWidth,d=Math.abs(e.clientX-(r.left+r.width/2)),s=1+.6*Math.max(0,1-d/(w*2.4));a.style.transform=`scale(${s.toFixed(3)})`});
+});
+dk.addEventListener('pointerleave',()=>{[...dk.children].forEach(a=>a.style.transform='')});
+function tickClock(){const ar=L()==='ar';$('clock').textContent=new Date().toLocaleTimeString(ar?'ar':'en-US',{hour:'numeric',minute:'2-digit'});$('mbL').innerHTML=(ar?['Finder','ملف','تعديل','عرض']:['Finder','File','Edit','View']).map((m,i)=>i?`<span>${m}</span>`:`<b>${m}</b>`).join('')}
+setInterval(tickClock,20000);
+function playIntro(){mac.classList.remove('on');void mac.offsetWidth;mac.classList.add('on')}
+if(!reduce){
+  mac.classList.add('armed');
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){playIntro();io.disconnect()}},{threshold:.35});io.observe(mac)}else playIntro();
+  $('base').addEventListener('click',playIntro);
+}
+function confetti(){
+  if(reduce)return;
+  const cv=$('confetti'),r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1,W=r.width,H=r.height;
+  cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext('2d');g.scale(dpr,dpr);
+  const cols=['#0a84ff','#30d158','#ff9f0a','#bf5af2','#ff375f','#ffd60a'];
+  const P=Array.from({length:120},()=>({x:W/2+(Math.random()-.5)*W*.2,y:H*.4,vx:(Math.random()-.5)*W*.028,vy:-(Math.random()*H*.03+2),s:3+Math.random()*5,c:cols[Math.random()*6|0],a:Math.random()*6}));
+  const t0=performance.now();
+  (function f(t){g.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.16;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=.18;g.save();g.translate(p.x,p.y);g.rotate(p.a);g.fillStyle=p.c;g.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);g.restore()});if(t-t0<2400)requestAnimationFrame(f);else g.clearRect(0,0,W,H)})(t0);
+}
+function setLang(l){
+  app.dataset.lang=l;app.dir=l==='ar'?'rtl':'ltr';
+  document.documentElement.lang=l;document.documentElement.dir=app.dir;
+  document.title=l==='ar'?'دليل الماك بوك الجديد':'New MacBook Guide';
+  document.getElementById('langBtn').textContent=l==='ar'?'English':'العربية';
+  try{localStorage.setItem('mbLang',l)}catch(e){}
+  tickClock();update(false);
+}
+function isDark(){const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+function themeLabel(){document.getElementById('themeBtn').innerHTML=isDark()?bi('نهاري','Light'):bi('ليلي','Dark')}
+document.getElementById('langBtn').addEventListener('click',()=>setLang(app.dataset.lang==='ar'?'en':'ar'));
+document.getElementById('themeBtn').addEventListener('click',()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('mbTheme',t)}catch(e){}themeLabel()});
+let sl='ar',st=null;try{sl=localStorage.getItem('mbLang')||'ar';st=localStorage.getItem('mbTheme')}catch(e){}
+if(st)document.documentElement.dataset.theme=st;
+setLang(sl);themeLabel();
+}
+</script>
+
+</body>
+</html>
