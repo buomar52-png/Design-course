@@ -1,0 +1,230 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"></head><body style="margin:0">
+<title>دليل الماك بوك الجديد</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday guide, calm product-page tone as requested (Apple-like)
+   IDEA a product launch page whose product is a finished setup checklist
+   PICTURE a large drawn laptop whose screen shows your live setup progress
+   COLOUR white / #f5f5f7 bands, near-black ink, one blue #0071e3; night is black / #1d1d1f
+   TYPE system SF on Macs, Inter + IBM Plex Sans Arabic elsewhere
+   LAYOUT centred headline over a full-width laptop; chapters as alternating bands of 2x2 cards; phone stacks */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#000000);--alt:light-dark(#f5f5f7,#101012);--card:light-dark(#ffffff,#1c1c1e);
+--ink:light-dark(#1d1d1f,#f5f5f7);--sub:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#d2d2d7,#38383a);
+--blue:light-dark(#0071e3,#2997ff);--ok:light-dark(#1d8a3a,#30d158);--nav:light-dark(rgba(255,255,255,.78),rgba(22,22,23,.78));
+--bezel:light-dark(#1d1d1f,#2c2c2e);--deck:light-dark(#d9dadf,#5a5b60);--deck2:light-dark(#b9bac0,#3c3d41);--win:light-dark(rgba(255,255,255,.9),rgba(30,30,32,.9));--winline:light-dark(#d9d9de,#48484a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+#app[data-lang=ar]{font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","IBM Plex Sans Arabic","Inter",system-ui,sans-serif}
+#app[data-lang=ar] .en,#app[data-lang=en] .ar{display:none!important}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:8px}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1024px;margin-inline:auto}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--nav);z-index:30}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+nav .in{display:flex;align-items:center;gap:18px;height:52px;font-size:13px}
+.brand{font-weight:600;font-size:15px;white-space:nowrap}
+.links{display:flex;gap:18px;flex:1;overflow-x:auto;scrollbar-width:none}
+.links a{color:var(--ink);opacity:.8;white-space:nowrap}
+.tools{display:flex;gap:8px;align-items:center}
+.pill{font:inherit;font-size:13px;height:32px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+.pill:hover{border-color:var(--sub)}
+.count{font-variant-numeric:tabular-nums;color:var(--sub);white-space:nowrap}
+.hero{text-align:center;padding-top:clamp(40px,7vw,88px);background:var(--bg);overflow:hidden}
+h1{font-size:clamp(40px,7vw,72px);line-height:1.05;letter-spacing:-.025em;margin:0 auto 14px;font-weight:700;max-width:14ch}
+#app[data-lang=ar] h1,#app[data-lang=ar] h2{letter-spacing:0;line-height:1.2}
+.lead{font-size:clamp(19px,2.4vw,24px);color:var(--sub);max-width:34ch;margin:0 auto 22px;line-height:1.4}
+.cta{display:flex;gap:22px;justify-content:center;align-items:center;flex-wrap:wrap;font-size:17px}
+.btn{background:var(--blue);color:#fff;border-radius:99px;padding:11px 22px;font-weight:500}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.mac{width:min(980px,100%);margin:clamp(28px,5vw,56px) auto 0;display:block}
+.mac svg{width:100%;height:auto;display:block}
+.band{padding-block:clamp(56px,8vw,104px)}
+.band.alt{background:var(--alt)}
+.head{display:grid;gap:6px;margin-bottom:clamp(28px,4vw,44px)}
+.tag{color:var(--blue);font-weight:600;font-size:17px}
+h2{font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:700}
+.head p{color:var(--sub);font-size:19px;margin:6px 0 0;max-width:46ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--card);border-radius:22px;padding:26px 26px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-content:start;transition:transform .25s}
+.band:not(.alt) .card{background:var(--alt)}
+.card h3{font-size:21px;line-height:1.3;margin:4px 0 2px;letter-spacing:-.01em}
+.card p{margin:0;color:var(--sub);font-size:16px;grid-column:2}
+.path{grid-column:2;margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 6px;font-size:13px;color:var(--ink)}
+.path i{font-style:normal;color:var(--sub)}
+.path span{background:color-mix(in srgb,var(--blue) 10%,transparent);color:var(--blue);padding:3px 10px;border-radius:99px;white-space:nowrap}
+.chk{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:transparent;cursor:pointer;display:grid;place-items:center;margin-top:3px;padding:0;color:#fff;transition:background .2s,border-color .2s}
+.chk svg{width:16px;height:16px;opacity:0}
+.card.done .chk{background:var(--ok);border-color:var(--ok)}
+.card.done .chk svg{opacity:1}
+.card.done h3{color:var(--sub)}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.key{background:var(--alt);border-radius:20px;padding:22px 20px;display:grid;gap:12px;align-content:start}
+.caps{display:flex;gap:6px;flex-wrap:wrap;direction:ltr;justify-content:flex-start}
+#app[data-lang=ar] .caps{justify-content:flex-end}
+kbd{font:500 15px/1 -apple-system,"Inter",system-ui,sans-serif;min-width:38px;height:38px;padding:0 10px;display:inline-grid;place-items:center;border-radius:9px;background:var(--card);border:1px solid var(--line);border-bottom-width:3px;color:var(--ink)}
+.key b{font-size:17px;font-weight:600}
+.key small{color:var(--sub);font-size:14px;display:block;margin-top:-8px}
+.done-band{text-align:center}
+.done-band h2{margin-bottom:12px}
+.done-band p{color:var(--sub);font-size:19px;max-width:40ch;margin:0 auto 22px}
+footer{background:var(--alt);color:var(--sub);font-size:13px;padding-block:22px 28px;border-top:1px solid var(--line)}
+footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:820px){.keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.links{display:none}nav .in{justify-content:space-between}}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.card{padding:22px 20px 20px}.keys{gap:12px}.key{padding:18px 16px}kbd{min-width:34px;height:34px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div id="app" dir="rtl" data-lang="ar">
+<nav class="pad"><div class="in">
+  <span class="brand"><span class="ar">ماك بوك جديد</span><span class="en">New MacBook</span></span>
+  <div class="links">
+    <a href="#day1"><span class="ar">اليوم الأول</span><span class="en">Day one</span></a>
+    <a href="#security"><span class="ar">الأمان</span><span class="en">Security</span></a>
+    <a href="#yours"><span class="ar">اجعله لك</span><span class="en">Make it yours</span></a>
+    <a href="#faster"><span class="ar">أسرع</span><span class="en">Faster</span></a>
+    <a href="#keys"><span class="ar">الاختصارات</span><span class="en">Shortcuts</span></a>
+  </div>
+  <div class="tools">
+    <span class="count" id="count">0/16</span>
+    <button class="pill" id="langBtn" type="button" aria-label="Language">English</button>
+    <button class="pill" id="themeBtn" type="button" aria-label="Theme"><span class="ar">ليلي</span><span class="en">Dark</span></button>
+  </div>
+</div></nav>
+
+<header class="hero pad">
+  <h1><span class="ar">ماك بوك جديد. ابدأ بالطريقة الصحيحة.</span><span class="en">New MacBook. Start it right.</span></h1>
+  <p class="lead"><span class="ar">ست عشرة خطوة تجعل جهازك آمنًا وسريعًا ومناسبًا لك من اليوم الأول.</span><span class="en">Sixteen steps that make your Mac safe, fast and truly yours from day one.</span></p>
+  <div class="cta">
+    <a class="btn" href="#day1"><span class="ar">ابدأ القائمة</span><span class="en">Start the checklist</span></a>
+    <a href="#keys"><span class="ar">الاختصارات المهمة ›</span><span class="en">Essential shortcuts ›</span></a>
+  </div>
+  <div class="mac" aria-hidden="true">
+    <svg viewBox="0 0 1000 560">
+      <defs>
+        <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#1b3a8f"/><stop offset=".45" stop-color="#3a6fe0"/><stop offset=".75" stop-color="#7c5ce6"/><stop offset="1" stop-color="#f08a5d"/>
+        </linearGradient>
+        <radialGradient id="glow" cx=".8" cy=".85" r=".6"><stop offset="0" stop-color="#ffc58a" stop-opacity=".8"/><stop offset="1" stop-color="#ffc58a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="deck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--deck)"/><stop offset="1" stop-color="var(--deck2)"/></linearGradient>
+      </defs>
+      <rect x="150" y="14" width="700" height="460" rx="28" fill="var(--bezel)"/>
+      <rect x="168" y="32" width="664" height="424" rx="12" fill="url(#wall)"/>
+      <rect x="168" y="32" width="664" height="424" rx="12" fill="url(#glow)"/>
+      <path d="M168 44a12 12 0 0 1 12-12h640a12 12 0 0 1 12 12v8H168z" fill="#fff" opacity=".18"/>
+      <rect x="470" y="32" width="60" height="14" rx="6" fill="var(--bezel)"/>
+      <g id="dock"></g>
+      <rect x="318" y="98" width="364" height="270" rx="16" fill="var(--win)"/>
+      <circle cx="340" cy="118" r="5" fill="#ff5f57"/><circle cx="357" cy="118" r="5" fill="#febc2e"/><circle cx="374" cy="118" r="5" fill="#28c840"/>
+      <circle cx="420" cy="240" r="56" fill="none" stroke="var(--winline)" stroke-width="12"/>
+      <circle id="ring" cx="420" cy="240" r="56" fill="none" stroke="var(--blue)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 352" transform="rotate(-90 420 240)" style="transition:stroke-dasharray .5s"/>
+      <text id="pct" x="420" y="250" text-anchor="middle" font-size="28" font-weight="700" fill="var(--ink)" font-family="-apple-system,Inter,sans-serif">0%</text>
+      <g id="rows"></g>
+      <path d="M40 474h920l-14 26a24 24 0 0 1-20 12H74a24 24 0 0 1-20-12z" fill="url(#deck)"/>
+      <path d="M430 474h140v4a8 8 0 0 1-8 8H438a8 8 0 0 1-8-8z" fill="var(--deck2)"/>
+      <rect x="40" y="472" width="920" height="4" rx="2" fill="var(--deck)"/>
+    </svg>
+  </div>
+</header>
+
+<main id="chapters"></main>
+
+<section class="band pad" id="keys"><div class="in">
+  <div class="head">
+    <span class="tag"><span class="ar">احفظها مرة واحدة</span><span class="en">Learn them once</span></span>
+    <h2><span class="ar">اختصارات ستستخدمها كل يوم.</span><span class="en">Shortcuts you’ll use every day.</span></h2>
+    <p><span class="ar">مفتاح ⌘ هو Command، و⌥ هو Option، و⌃ هو Control، و⇧ هو Shift.</span><span class="en">⌘ is Command, ⌥ is Option, ⌃ is Control and ⇧ is Shift.</span></p>
+  </div>
+  <div class="keys" id="keyGrid"></div>
+</div></section>
+
+<section class="band alt pad done-band"><div class="in">
+  <h2><span class="ar">جهازك جاهز.</span><span class="en">Your Mac is ready.</span></h2>
+  <p><span class="ar">علامات الإنجاز تُحفظ في متصفحك، فارجع متى شئت وأكمل من حيث توقفت.</span><span class="en">Your ticks are saved in this browser, so come back anytime and pick up where you left off.</span></p>
+  <button class="pill" id="reset" type="button"><span class="ar">مسح العلامات</span><span class="en">Clear all ticks</span></button>
+</div></section>
+
+<footer class="pad"><div class="in">
+  <span><span class="ar">دليل مستقل وغير تابع لشركة Apple.</span><span class="en">An independent guide, not affiliated with Apple.</span></span>
+  <span><span class="ar">أسماء القوائم حسب macOS الحديث وقد تختلف قليلًا بين الإصدارات.</span><span class="en">Menu names follow recent macOS and may vary slightly between versions.</span></span>
+</div></footer>
+</div>
+
+<script>
+{
+const app=document.getElementById('app');
+const C=[
+{id:'day1',ar:['اليوم الأول','قبل أي شيء آخر.','أساسيات تُنجز في الساعة الأولى، وتوفر عليك مشاكل كثيرة لاحقًا.'],en:['Day one','Before anything else.','The basics for your first hour, and they save you trouble later.'],s:[
+ {ar:['افحص الجهاز وتحقق من الضمان','افحص الهيكل والشاشة بحثًا عن خدوش أو بكسلات معطلة، ثم أدخل الرقم التسلسلي في موقع checkcoverage.apple.com. يمكن عادةً إضافة AppleCare+ خلال 60 يومًا من الشراء.',['قائمة Apple','حول هذا الماك']],en:['Inspect it and check coverage','Look over the body and display for scratches or dead pixels, then enter the serial number at checkcoverage.apple.com. AppleCare+ can usually be added within 60 days of purchase.',['Apple menu','About This Mac']]},
+ {ar:['سجّل بحساب Apple وانقل بياناتك','حساب Apple يفعّل iCloud والمتجر وخدمة «تحديد الموقع». ولنقل ملفاتك من ماك قديم أو حاسوب ويندوز استخدم «مساعد الترحيل».',['التطبيقات','الأدوات المساعدة','مساعد الترحيل']],en:['Sign in and bring your data','Your Apple Account turns on iCloud, the App Store and Find My. To move files from an old Mac or a Windows PC, use Migration Assistant.',['Applications','Utilities','Migration Assistant']]},
+ {ar:['حدّث نظام macOS','الجهاز الجديد غالبًا يحتاج تحديثًا فور تشغيله. ثبّته وفعّل التحديثات التلقائية لتصلك إصلاحات الأمان أولًا بأول.',['إعدادات النظام','عام','تحديث البرامج']],en:['Update macOS','A new Mac usually has an update waiting. Install it and turn on automatic updates so security fixes arrive on their own.',['System Settings','General','Software Update']]},
+ {ar:['اختر ما يُزامَن مع iCloud','حدد ما تريد مزامنته: الصور، كلمات السر، وملفات سطح المكتب والمستندات. هكذا تجد ملفاتك على آيفون وآيباد أيضًا.',['إعدادات النظام','اسمك','iCloud']],en:['Choose what syncs to iCloud','Pick what to sync: Photos, Passwords, and your Desktop & Documents folders, so your files follow you to iPhone and iPad.',['System Settings','Your name','iCloud']]}]},
+{id:'security',ar:['الأمان','احمِ ما بداخله.','أربع خطوات تجعل بياناتك في أمان حتى لو ضاع الجهاز.'],en:['Security','Protect what’s inside.','Four steps that keep your data safe even if the Mac goes missing.'],s:[
+ {ar:['فعّل FileVault','يشفّر القرص بالكامل فلا يقرأ أحد ملفاتك دون كلمة السر. احفظ مفتاح الاسترداد في مكان آمن، أو اربطه بحساب iCloud.',['إعدادات النظام','الخصوصية والأمن','FileVault']],en:['Turn on FileVault','It encrypts the whole drive so nobody can read your files without your password. Keep the recovery key somewhere safe, or link it to iCloud.',['System Settings','Privacy & Security','FileVault']]},
+ {ar:['شغّل «تحديد موقع الماك»','يتيح لك رؤية الجهاز على الخريطة، وقفله أو مسحه عن بُعد، ويمنع أي شخص من إعادة ضبطه وتشغيله بدونك.',['إعدادات النظام','اسمك','iCloud','تحديد الموقع']],en:['Turn on Find My Mac','See your Mac on a map, lock or erase it remotely, and stop anyone from wiping and reusing it without you.',['System Settings','Your name','iCloud','Find My']]},
+ {ar:['Touch ID وقفل الشاشة','سجّل إصبعين على الأقل، واطلب كلمة السر فور إيقاف الشاشة. للقفل السريع اضغط ⌃⌘Q.',['إعدادات النظام','Touch ID وكلمة السر']],en:['Touch ID and screen lock','Enrol at least two fingers and require your password as soon as the display sleeps. Press ⌃⌘Q to lock instantly.',['System Settings','Touch ID & Password']]},
+ {ar:['اضبط النسخ الاحتياطي','وصّل قرصًا خارجيًا واختر Time Machine، وسيحفظ نسخًا كل ساعة دون تدخل منك. هو الحل الأسهل لاسترجاع أي ملف.',['إعدادات النظام','عام','Time Machine']],en:['Set up backups','Plug in an external drive and choose Time Machine. It backs up every hour on its own, the easiest way to get any file back.',['System Settings','General','Time Machine']]}]},
+{id:'yours',ar:['اجعله لك','اضبطه على طريقتك.','تعديلات صغيرة يلاحظها كل من استخدم الماك لسنوات.'],en:['Make it yours','Set it up your way.','Small tweaks that long-time Mac users swear by.'],s:[
+ {ar:['لوحة التتبع','فعّل «النقر بالضغط الخفيف» بدل الضغط الكامل. وجرّب السحب بثلاثة أصابع من إعدادات تسهيلات الاستخدام.',['إعدادات النظام','لوحة التتبع']],en:['Trackpad','Turn on Tap to click instead of a full press. Also try three-finger drag in Accessibility settings.',['System Settings','Trackpad']]},
+ {ar:['أظهر امتدادات الملفات في Finder','لتعرف نوع كل ملف بلمحة. ومن قائمة «عرض» فعّل شريط المسار وشريط الحالة.',['Finder','الإعدادات','متقدم']],en:['Show file extensions in Finder','See every file’s type at a glance. From the View menu, also turn on the Path Bar and Status Bar.',['Finder','Settings','Advanced']]},
+ {ar:['رتّب شريط Dock','احذف التطبيقات التي لا تستخدمها بسحبها خارجه، وأوقف «إظهار التطبيقات المقترحة والأخيرة»، وفعّل الإخفاء التلقائي لمساحة أكبر.',['إعدادات النظام','سطح المكتب وDock']],en:['Tidy up the Dock','Drag out apps you don’t use, turn off “Show suggested and recent apps”, and auto-hide it for more screen space.',['System Settings','Desktop & Dock']]},
+ {ar:['المظهر والزوايا النشطة','اختر المظهر «تلقائي» ليتبدل بين الفاتح والداكن مع الوقت، واجعل زاوية الشاشة تقفل الجهاز أو تعرض سطح المكتب.',['إعدادات النظام','المظهر']],en:['Appearance and Hot Corners','Choose Auto so the Mac switches between light and dark through the day, and set a screen corner to lock or show the desktop.',['System Settings','Appearance']]}]},
+{id:'faster',ar:['أسرع','اعمل بذكاء.','عادات تجعل الماك يعمل لصالحك.'],en:['Faster','Work smarter.','Habits that make your Mac work for you.'],s:[
+ {ar:['اعتمد على Spotlight','اضغط ⌘ مسافة لفتح أي تطبيق أو ملف، أو لإجراء عملية حسابية أو تحويل عملة، دون لمس الفأرة.',['⌘ مسافة']],en:['Live in Spotlight','Press ⌘ Space to open any app or file, do maths or convert currency without touching the trackpad.',['⌘ Space']]},
+ {ar:['اربطه بآيفون','بنفس حساب Apple تعمل AirDrop والحافظة المشتركة وHandoff ومحاكاة آيفون. انسخ على الهاتف والصق على الماك.',['إعدادات النظام','عام','AirDrop وHandoff']],en:['Pair it with your iPhone','With the same Apple Account you get AirDrop, Universal Clipboard, Handoff and iPhone Mirroring. Copy on the phone, paste on the Mac.',['System Settings','General','AirDrop & Handoff']]},
+ {ar:['ثبّت تطبيقاتك بحذر','ابدأ من App Store أو من مواقع المطورين الرسمية فقط. وللمبرمجين، أداة Homebrew تثبّت الأدوات بأمر واحد.',['إعدادات النظام','الخصوصية والأمن']],en:['Install apps carefully','Start with the App Store or official developer sites only. For developers, Homebrew installs tools with a single command.',['System Settings','Privacy & Security']]},
+ {ar:['اعتنِ بالبطارية','اترك «الشحن المحسّن» مفعّلًا، واستخدم وضع الطاقة المنخفضة في السفر، وتجنب الحرارة العالية. راقب «حالة البطارية» من وقت لآخر.',['إعدادات النظام','البطارية']],en:['Look after the battery','Keep Optimized Charging on, use Low Power Mode when travelling and avoid high heat. Check Battery Health now and then.',['System Settings','Battery']]}]}
+];
+const K=[[['⌘','Space'],'Spotlight','بحث Spotlight'],[['⌘','Tab'],'Switch apps','التنقل بين التطبيقات'],[['⌘','⇧','4'],'Screenshot an area','لقطة لجزء من الشاشة'],[['⌘','⇧','5'],'Screenshot & recording tools','أدوات اللقطة والتسجيل'],[['⌃','⌘','Q'],'Lock screen','قفل الشاشة'],[['⌥','⌘','Esc'],'Force quit an app','إنهاء تطبيق عالق'],[['⌘','Q'],'Quit the app','إغلاق التطبيق كليًا'],[['⌘',','],'Open app settings','إعدادات التطبيق']];
+const total=C.reduce((n,c)=>n+c.s.length,0);
+let done={};try{done=JSON.parse(localStorage.getItem('mbDone')||'{}')}catch(e){}
+const bi=(a,e)=>`<span class="ar">${a}</span><span class="en">${e}</span>`;
+const tick='<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+document.getElementById('chapters').innerHTML=C.map((c,ci)=>`<section class="band pad${ci%2?'':' alt'}" id="${c.id}"><div class="in"><div class="head"><span class="tag">${bi(c.ar[0],c.en[0])}</span><h2>${bi(c.ar[1],c.en[1])}</h2><p>${bi(c.ar[2],c.en[2])}</p></div><div class="grid">${c.s.map((s,si)=>{const k=c.id+si;return `<article class="card${done[k]?' done':''}" data-k="${k}"><button class="chk" type="button" aria-pressed="${!!done[k]}" aria-label="Done">${tick}</button><h3>${bi(s.ar[0],s.en[0])}</h3><p>${bi(s.ar[1],s.en[1])}</p><div class="path">${bi(s.ar[2].map(x=>`<span>${x}</span>`).join('<i>‹</i>'),s.en[2].map(x=>`<span>${x}</span>`).join('<i>›</i>'))}</div></article>`}).join('')}</div></div></section>`).join('');
+document.querySelectorAll('.path .ar,.path .en').forEach(el=>{el.style.display='contents'});
+document.getElementById('keyGrid').innerHTML=K.map(k=>`<div class="key"><div class="caps">${k[0].map(x=>`<kbd>${x}</kbd>`).join('')}</div><b>${bi(k[2],k[1])}</b></div>`).join('');
+const rows=document.getElementById('rows');
+rows.innerHTML=[0,1,2,3,4,5].map(i=>`<g transform="translate(505 ${166+i*30})"><circle class="rc" cx="0" cy="0" r="8" fill="none" stroke="var(--winline)" stroke-width="2"/><rect x="18" y="-4" width="${[120,96,132,84,110,70][i]}" height="8" rx="4" fill="var(--winline)"/></g>`).join('');
+document.getElementById('dock').innerHTML=['#ff6b6b','#ffd166','#06d6a0','#4cc9f0','#f4f4f5','#a78bfa','#fb923c'].map((c,i)=>`<rect x="${398+i*30}" y="420" width="22" height="22" rx="6" fill="${c}"/>`).join('')+'<rect x="388" y="414" width="224" height="34" rx="12" fill="#fff" opacity=".22"/>';
+function update(){
+  const n=Object.keys(done).filter(k=>done[k]).length;
+  document.getElementById('count').textContent=n+'/'+total;
+  const p=n/total;
+  document.getElementById('ring').setAttribute('stroke-dasharray',(352*p).toFixed(1)+' 352');
+  document.getElementById('pct').textContent=Math.round(p*100)+'%';
+  rows.querySelectorAll('.rc').forEach((c,i)=>{const on=p>=(i+1)/6;c.setAttribute('fill',on?'var(--ok)':'none');c.setAttribute('stroke',on?'var(--ok)':'var(--winline)')});
+  try{localStorage.setItem('mbDone',JSON.stringify(done))}catch(e){}
+}
+document.getElementById('chapters').addEventListener('click',e=>{
+  const b=e.target.closest('.chk');if(!b)return;
+  const card=b.closest('.card'),k=card.dataset.k;
+  done[k]=!done[k];card.classList.toggle('done',done[k]);b.setAttribute('aria-pressed',done[k]);update();
+});
+document.getElementById('reset').addEventListener('click',()=>{done={};document.querySelectorAll('.card').forEach(c=>{c.classList.remove('done');c.querySelector('.chk').setAttribute('aria-pressed','false')});update()});
+function setLang(l){
+  app.dataset.lang=l;app.dir=l==='ar'?'rtl':'ltr';
+  document.documentElement.lang=l;document.documentElement.dir=app.dir;
+  document.title=l==='ar'?'دليل الماك بوك الجديد':'New MacBook Guide';
+  document.getElementById('langBtn').textContent=l==='ar'?'English':'العربية';
+  try{localStorage.setItem('mbLang',l)}catch(e){}
+}
+function isDark(){const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+function themeLabel(){const d=isDark();document.getElementById('themeBtn').innerHTML=d?bi('نهاري','Light'):bi('ليلي','Dark')}
+document.getElementById('langBtn').addEventListener('click',()=>setLang(app.dataset.lang==='ar'?'en':'ar'));
+document.getElementById('themeBtn').addEventListener('click',()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('mbTheme',t)}catch(e){}themeLabel()});
+let sl='ar',st=null;try{sl=localStorage.getItem('mbLang')||'ar';st=localStorage.getItem('mbTheme')}catch(e){}
+if(st)document.documentElement.dataset.theme=st;
+setLang(sl);themeLabel();update();
+}
+</script>
+
+</body></html>
