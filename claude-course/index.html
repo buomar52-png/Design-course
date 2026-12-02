@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="دورة أساسيات Claude مع عبدالله حمدان — الأحد ١٣ ديسمبر ٢٠٢٦، مركز شباب المحرق النموذجي">
+<meta property="og:title" content="دورة أساسيات Claude">
+<meta property="og:image" content="deck-cover.webp">
+</head>
+<body>
+<title>دورة أساسيات Claude</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE occasion: the course's own deck, staged as a cinematic scroll story
+   IDEA the printed carousel come alive: grid paper, teal ink, lime highlighter, every slide a framed scene
+   PICTURE a deep-teal hero with the presenter, a giant shimmering "Claude" and the four products floating round him
+   COLOUR night-teal hero, grid-paper ground, teal #18799A leads, lime #C3E66E marks what matters
+   TYPE IBM Plex Sans Arabic throughout, as in the deck
+   LAYOUT laptop: text right, presenter left; below, full-width slide scenes chapter by chapter; phone: stacked */
+:root{color-scheme:light;--bg:#F3F5F5;--grid:#E3E9EB;--ink:#121619;--soft:#46525C;--muted:#66717A;--teal:#18799A;--teal-d:#0E5470;--night:#082A37;--lime:#C3E66E;--lime-d:#8DB833;--line:#E1E8EB;--ez:cubic-bezier(.22,.61,.36,1);--s:.5}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;overflow-x:clip}
+main{overflow-x:clip}
+body{margin:0;direction:rtl;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1.5px,transparent 1.5px),linear-gradient(90deg,var(--grid) 1.5px,transparent 1.5px);background-size:64px 64px;color:var(--ink);font:17px/1.65 'IBM Plex Sans Arabic',Tahoma,sans-serif;overflow-x:clip}
+.lat{direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:1280px;margin-inline:auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+/* progress + nav */
+.prog{position:fixed;top:0;right:0;height:3px;width:0;background:linear-gradient(270deg,var(--lime),#5EC3E0);z-index:60}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top,0px);transition:background .4s,box-shadow .4s,backdrop-filter .4s}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:68px}
+.nav.solid{background:rgba(243,245,245,.86);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.brand{font-weight:700;font-size:18px;text-decoration:none;white-space:nowrap;color:#F4F8F9;transition:color .4s;display:flex;gap:10px;align-items:center}
+.brand i{width:30px;height:30px;border-radius:9px;background:var(--lime);display:grid;place-items:center}
+.brand i svg{width:18px;height:18px}
+.nav.solid .brand{color:var(--ink)}
+.links{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;font-size:15px;font-weight:500;color:rgba(244,248,249,.72);padding:8px 12px;border-radius:10px;transition:color .3s,background .3s}
+.links a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav.solid .links a{color:var(--soft)}
+.nav.solid .links a:hover{color:var(--ink);background:#E2F0F5}
+.nav.solid .links a.on{color:var(--teal-d);background:#E2F0F5}
+.btn{font:inherit;font-weight:600;font-size:16px;text-decoration:none;display:inline-flex;align-items:center;gap:10px;border-radius:14px;padding:12px 22px;min-height:48px;border:0;cursor:pointer;transition:transform .25s var(--ez),background .25s,box-shadow .25s;white-space:nowrap}
+.btn svg{width:18px;height:18px}
+.btn-lime{background:var(--lime);color:#121619;box-shadow:0 8px 24px -8px rgba(195,230,110,.7)}
+.btn-lime:hover{transform:translateY(-2px);background:#CDEC7F}
+.btn-ghost{background:rgba(255,255,255,.08);color:#F4F8F9;border:1px solid rgba(255,255,255,.18)}
+.btn-ghost:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+.nav .btn{padding:8px 16px;min-height:40px;font-size:15px}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+/* hero */
+.hero{position:relative;min-height:max(720px,100svh);background:radial-gradient(1200px 700px at 85% 0%,#1C7FA0 0%,transparent 60%),radial-gradient(900px 600px at 0% 100%,rgba(195,230,110,.22) 0%,transparent 60%),var(--night);color:#F4F8F9;overflow:hidden;display:flex;align-items:center;padding-top:calc(env(safe-area-inset-top,0px) + 96px);padding-bottom:72px}
+.hero::before{content:"";position:absolute;inset:-96px;background-image:linear-gradient(rgba(255,255,255,.06) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(255,255,255,.06) 1.5px,transparent 1.5px);background-size:96px 96px;animation:pan 30s linear infinite;-webkit-mask-image:radial-gradient(ellipse at 60% 40%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse at 60% 40%,#000 30%,transparent 75%)}
+@keyframes pan{to{transform:translate(-96px,96px)}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;width:100%}
+.w-pill{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border-radius:99px;font-weight:600;font-size:15px;background:rgba(195,230,110,.14);color:var(--lime);border:1px solid rgba(195,230,110,.35)}
+.w-pill b{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(195,230,110,.6);animation:ping 2.4s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(195,230,110,0)}100%{box-shadow:0 0 0 0 rgba(195,230,110,0)}}
+.hero h1{font-size:clamp(40px,5.4vw,76px);line-height:1.15;font-weight:700;margin:22px 0 0}
+.claude{display:block;direction:ltr;text-align:right;font-size:clamp(88px,12.5vw,196px);line-height:.92;letter-spacing:-.03em;font-weight:700;background:linear-gradient(100deg,#C3E66E 0%,#F4F8F9 30%,#5EC3E0 55%,#C3E66E 80%,#F4F8F9 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s linear infinite;padding-bottom:.06em}
+@keyframes sheen{to{background-position:-220% 0}}
+.hero .sub{font-size:clamp(18px,1.9vw,23px);color:#BFD8E0;margin-top:14px;max-width:560px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px;max-width:620px}
+.stat{border-inline-start:2px solid rgba(195,230,110,.45);padding-inline-start:14px}
+.stat b{display:block;font-size:clamp(30px,3.4vw,44px);line-height:1.1;color:#F4F8F9;font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:#9FC3CF}
+.art{position:relative;aspect-ratio:1/1.05;width:100%;max-width:560px;justify-self:start}
+.art .blk{position:absolute;inset:30% 4% 0 8%;border-radius:40px 40px 0 0;background:linear-gradient(160deg,#1E8EB3,#0E5470 85%);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.art .ring{position:absolute;width:62%;aspect-ratio:1;border-radius:50%;border:2px dashed rgba(195,230,110,.4);left:18%;top:6%;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.art img{position:absolute;left:2%;bottom:0;width:96%;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
+.chip{position:absolute;display:flex;align-items:center;gap:10px;background:rgba(252,253,253,.96);color:var(--ink);border-radius:18px;padding:10px 16px 10px 12px;font-weight:700;font-size:15px;box-shadow:0 18px 40px -12px rgba(0,0,0,.45);animation:float 6s ease-in-out infinite alternate;translate:calc(var(--mx,0)*var(--p,10px)) calc(var(--my,0)*var(--p,10px));transition:translate .6s var(--ez);white-space:nowrap}
+.chip svg{width:34px;height:34px;flex:none}
+.chip.c1{top:22%;right:-2%;--p:18px}
+.chip.c2{top:44%;left:-6%;--p:-14px;animation-delay:-2s}
+.chip.c3{top:68%;right:-6%;--p:12px;animation-delay:-4s}
+.chip.c4{top:6%;left:6%;--p:-20px;animation-delay:-1s;background:var(--lime)}
+@keyframes float{from{transform:translateY(-8px)}to{transform:translateY(8px)}}
+.cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:#9FC3CF;font-size:13px;text-decoration:none}
+.cue i{width:22px;height:34px;border-radius:12px;border:2px solid rgba(255,255,255,.35);position:relative}
+.cue i::after{content:"";position:absolute;top:6px;left:50%;width:4px;height:7px;border-radius:2px;background:var(--lime);transform:translateX(-50%);animation:wheel 1.8s var(--ez) infinite}
+@keyframes wheel{to{transform:translate(-50%,12px);opacity:0}}
+[data-in]{opacity:0;transform:translateY(26px);filter:blur(8px);animation:heroIn 1s var(--ez) forwards;animation-delay:calc(var(--d,0)*120ms + 150ms)}
+@keyframes heroIn{to{opacity:1;transform:none;filter:none}}
+/* marquee */
+.marq{background:var(--lime);color:#121619;overflow:hidden;border-block:1px solid var(--lime-d);direction:ltr}
+.marq .track{display:flex;gap:48px;width:max-content;padding-block:18px;animation:marq 38s linear infinite}
+.marq span{font-size:clamp(20px,2.4vw,30px);font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:48px}
+.marq span::after{content:"";width:10px;height:10px;border-radius:50%;background:#121619}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* chapters */
+.ch{padding-block:clamp(64px,9vw,128px) 0}
+.ch-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-bottom:clamp(36px,5vw,64px);border-bottom:1.5px solid var(--line);padding-bottom:28px}
+.ch-head .k{display:inline-flex;gap:10px;align-items:center;font-weight:600;color:var(--teal-d);background:#E2F0F5;border-radius:99px;padding:6px 16px;font-size:15px}
+.ch-head h2{font-size:clamp(36px,5.6vw,78px);line-height:1.12;margin:16px 0 0;font-weight:700}
+.ch-head h2 em{font-style:normal;color:var(--teal)}
+.ch-head p{color:var(--soft);font-size:clamp(17px,1.6vw,21px);margin:12px 0 0;max-width:720px}
+.ch-head .out{display:inline-block;margin-top:16px;background:var(--lime);color:#121619;font-weight:600;font-size:15px;padding:6px 16px;border-radius:99px}
+.ch-head .big{font-size:clamp(96px,14vw,210px);line-height:.85;font-weight:700;color:transparent;-webkit-text-stroke:2px var(--teal);direction:ltr;opacity:.9}
+.ch-head.rv .txt{opacity:0;transform:translateX(60px);transition:opacity 1s var(--ez),transform 1.1s var(--ez)}
+.ch-head.rv .big{opacity:0;transform:translateX(-60px) scale(.9);transition:opacity 1s var(--ez) .15s,transform 1.2s var(--ez) .15s}
+.ch-head.rv.in .txt,.ch-head.rv.in .big{opacity:1;transform:none}
+.ch-head.rv.in .big{opacity:.9}
+/* slide scenes */
+.slides{display:flex;flex-direction:column;gap:clamp(48px,7vw,110px)}
+.item{display:flex;flex-direction:column;gap:14px}
+.cap{display:flex;align-items:center;gap:14px}
+.cap .n{font-weight:700;color:var(--teal);font-size:15px;background:#E2F0F5;border-radius:10px;padding:3px 10px;font-variant-numeric:tabular-nums}
+.cap .t{font-weight:600;font-size:clamp(16px,1.5vw,19px);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cap a{font-size:14px;font-weight:600;color:var(--teal);text-decoration:none;display:inline-flex;gap:6px;align-items:center;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(252,253,253,.8);white-space:nowrap}
+.cap a:hover{border-color:var(--teal)}
+.cap a svg{width:14px;height:14px}
+.frame{position:relative;aspect-ratio:16/9;border-radius:clamp(12px,1.8vw,26px);overflow:hidden;background:#F3F5F5;box-shadow:0 40px 80px -40px rgba(8,42,55,.45),0 0 0 1px rgba(14,84,112,.08)}
+.frame>.scene{position:absolute;inset:0;direction:rtl}
+/* reveal styles, one per group of four slides */
+.item .frame{transition:transform 1.15s var(--ez),opacity .95s var(--ez),filter 1s var(--ez),clip-path 1.25s var(--ez)}
+.fx-up .frame{opacity:0;transform:translateY(90px)}
+.fx-right .frame{opacity:0;transform:translateX(140px) rotate(1.5deg)}
+.fx-zoom .frame{opacity:0;transform:scale(.84);filter:blur(10px)}
+.fx-tilt .frame{opacity:0;transform:perspective(1600px) rotateX(22deg) translateY(70px);transform-origin:50% 0}
+.fx-clip .frame{clip-path:inset(0 0 0 100% round 26px)}
+.fx-flip .frame{opacity:0;transform:perspective(1800px) rotateY(-26deg) translateX(80px);transform-origin:100% 50%}
+.fx-blur .frame{opacity:0;filter:blur(22px) saturate(.3);transform:scale(1.05)}
+.fx-stack .frame{opacity:0;transform:translateY(80px) scale(.96)}
+.item.in .frame{opacity:1;transform:none;filter:none;clip-path:inset(0 0 0 0 round 26px)}
+.item .cap{opacity:0;transform:translateY(12px);transition:opacity .8s var(--ez),transform .8s var(--ez)}
+.item.in .cap{opacity:1;transform:none}
+.stack{display:flex;flex-direction:column;gap:clamp(48px,7vw,110px);padding-bottom:40px}
+.stack .item{position:sticky;top:calc(90px + var(--k)*16px)}
+.stack .item .frame{box-shadow:0 -20px 60px -30px rgba(8,42,55,.5),0 0 0 1px rgba(14,84,112,.1)}
+/* deck */
+.scene>section{position:absolute;top:0;left:0;width:1920px!important;height:1080px!important;transform:scale(var(--s));transform-origin:0 0;box-sizing:border-box;overflow:hidden;isolation:isolate}
+.scene *{margin:0}
+.scene h1{font-size:96px;font-weight:600}.scene h2{font-size:64px;font-weight:600}.scene h3{font-size:44px;font-weight:600}
+.scene p,.scene h1,.scene h2,.scene h3{overflow-wrap:break-word}
+.scene x-shape,.scene x-icon{display:block}
+.scene x-icon svg,.scene x-shape svg{display:block}
+.scene aside{display:none!important}
+.scene>section:not(.play) .rise,.scene>section:not(.play) .fade,.scene>section:not(.play) .pop{opacity:0}
+
+.blk{margin-top:clamp(56px,8vw,112px)}
+.blk:first-child{margin-top:0}
+.bh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 24px;margin-bottom:28px}
+.bh h3{font-size:clamp(28px,3.8vw,52px);line-height:1.2;margin:0;font-weight:700}
+.bh h3 em,.hl{font-style:normal;color:var(--teal)}
+.bh p{margin:0;color:var(--soft);max-width:560px}
+.card{background:#FCFDFD;border:1.5px solid var(--line);border-radius:26px;box-shadow:0 6px 0 #D9E1E5;padding:clamp(18px,2.4vw,30px);transition:transform .35s var(--ez),box-shadow .35s var(--ez),border-color .35s}
+.card.hov:hover{transform:translateY(-6px);box-shadow:0 14px 0 #D3DDE2;border-color:var(--teal)}
+.dk{background:#111518;border-color:#111518;color:#F2F5F6;box-shadow:0 6px 0 #2A3036}
+.dk .mut{color:#C4CDD2}
+.lm{background:var(--lime);border-color:var(--lime-d);color:#121619;box-shadow:0 6px 0 var(--lime-d)}
+.mut{color:var(--soft)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.ic{width:56px;height:56px;border-radius:16px;background:#E2F0F5;color:var(--teal);display:grid;place-items:center;flex:none}
+.ic svg{width:28px;height:28px}
+.ic.solid{background:var(--teal);color:#F4F8F9}
+.ic.ink{background:#121619;color:var(--lime)}
+.ic.lime{background:var(--lime);color:#121619}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:99px;font-weight:600;font-size:14px;background:#E2F0F5;color:var(--teal-d);white-space:nowrap}
+.tag.l{background:var(--lime);color:#121619}
+.tag.d{background:#121619;color:var(--lime)}
+.strip{display:flex;gap:14px;align-items:center;background:var(--lime);color:#121619;border-radius:22px;padding:18px 24px;font-weight:600;font-size:clamp(16px,1.8vw,21px);box-shadow:0 6px 0 var(--lime-d);margin-top:20px}
+.strip svg{width:28px;height:28px;flex:none}
+.st{opacity:0;transform:translateX(26px);filter:blur(4px);transition:opacity .8s var(--ez),transform .9s var(--ez),filter .8s var(--ez);transition-delay:calc(var(--i,0)*85ms + 260ms)}
+.item.in .st{opacity:1;transform:none;filter:none}
+.blk.item .bh{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ez),transform .8s var(--ez)}
+.blk.item.in .bh{opacity:1;transform:none}
+.blk.item>.body{transition:transform 1.1s var(--ez),opacity .95s var(--ez),filter 1s var(--ez),clip-path 1.2s var(--ez)}
+.fx-up>.body{opacity:0;transform:translateY(80px)}
+.fx-right>.body{opacity:0;transform:translateX(120px)}
+.fx-zoom>.body{opacity:0;transform:scale(.88);filter:blur(10px)}
+.fx-tilt>.body{opacity:0;transform:perspective(1600px) rotateX(18deg) translateY(60px);transform-origin:50% 0}
+.fx-clip>.body{clip-path:inset(0 0 0 100%)}
+.fx-flip>.body{opacity:0;transform:perspective(1800px) rotateY(-20deg) translateX(60px);transform-origin:100% 50%}
+.fx-blur>.body{opacity:0;filter:blur(18px);transform:scale(1.04)}
+.blk.item.in>.body{opacity:1;transform:none;filter:none;clip-path:inset(0 0 0 0)}
+/* made */
+.made{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.made h3{font-size:clamp(30px,4vw,54px);line-height:1.25;margin:16px 0 0}
+.show{position:relative;aspect-ratio:16/10.5}
+.show .tv{position:absolute;left:0;top:8%;width:62%;aspect-ratio:16/9;border-radius:18px;background:#121619;padding:2.2%;box-shadow:0 30px 60px -30px rgba(8,42,55,.5)}
+.show .tv img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}
+.show .tv::after{content:"";position:absolute;left:42%;bottom:-6%;width:16%;height:5%;border-radius:6px;background:#121619}
+.show .pg{position:absolute;width:26%;aspect-ratio:900/1126;border-radius:14px;border:4px solid #FCFDFD;overflow:hidden;box-shadow:0 20px 40px -20px rgba(8,42,55,.45);transition:transform .6s var(--ez)}
+.show .pg img{width:100%;height:100%;object-fit:cover;display:block}
+.show .p1{right:16%;top:16%;transform:rotate(-8deg)}
+.show .p2{right:0;top:16%;transform:rotate(8deg)}
+.show .p3{right:8%;top:4%;z-index:2}
+.show:hover .p1{transform:rotate(-14deg) translateX(-18%)}
+.show:hover .p2{transform:rotate(14deg) translateX(14%)}
+.show:hover .p3{transform:translateY(-6%)}
+.show .lb{position:absolute;font-weight:700;font-size:14px;border-radius:99px;padding:5px 14px;white-space:nowrap}
+/* goals */
+.goals{display:grid;grid-template-columns:minmax(0,1fr) 2px minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.goals .rl{background:var(--line);align-self:stretch}
+.goal .n{color:var(--teal);font-weight:700;font-size:20px}
+.goal h4{font-size:clamp(24px,3vw,38px);line-height:1.4;margin:8px 0 20px}
+.wall{width:100%;height:auto;display:block;max-height:220px;overflow:visible}
+.wall .br{transform-box:fill-box;transform-origin:center}
+.wall .bob{transform-box:fill-box;transform-origin:center}
+.item.in .wall .bob{animation:bob 3.2s ease-in-out 2.6s infinite alternate}
+.item.in .wall .bob.o{animation-duration:3.8s;animation-delay:2.9s}
+@keyframes bob{to{transform:translateY(-7px) rotate(4deg)}}
+.item.in .wall .b1{animation:fly1 1.3s cubic-bezier(.2,.8,.2,1) 1.15s both}
+@keyframes fly1{from{transform:none;opacity:1}to{transform:translate(-46px,64px) rotate(-32deg);opacity:1}}
+.item.in .wall .b2{animation:fly2 1.3s cubic-bezier(.2,.8,.2,1) 1.15s both}
+@keyframes fly2{from{transform:none;opacity:1}to{transform:translate(40px,76px) rotate(28deg);opacity:1}}
+.item.in .wall .b3{animation:fly3 1.3s cubic-bezier(.2,.8,.2,1) 1.15s both}
+@keyframes fly3{from{transform:none;opacity:1}to{transform:translate(-62px,-34px) rotate(-42deg);opacity:0.55}}
+.item.in .wall .b4{animation:fly4 1.3s cubic-bezier(.2,.8,.2,1) 1.15s both}
+@keyframes fly4{from{transform:none;opacity:1}to{transform:translate(58px,-28px) rotate(38deg);opacity:0.55}}
+.item.in .wall .b5{animation:fly5 1.3s cubic-bezier(.2,.8,.2,1) 1.15s both}
+@keyframes fly5{from{transform:none;opacity:1}to{transform:translate(-80px,20px) rotate(-60deg);opacity:0.75}}
+.item.in .wall .b6{animation:fly6 1.3s cubic-bezier(.2,.8,.2,1) 1.15s both}
+@keyframes fly6{from{transform:none;opacity:1}to{transform:translate(74px,26px) rotate(52deg);opacity:0.75}}
+.wall .wallg{transform-box:view-box;transform-origin:354px 112px}
+.item.in .wall .wallg{animation:shake .16s ease-in-out .95s 3}
+@keyframes shake{25%{transform:translateX(-4px) rotate(-.7deg)}75%{transform:translateX(4px) rotate(.7deg)}}
+.wall .shot{opacity:0}
+.item.in .wall .shot{animation:shot .62s cubic-bezier(.55,0,.8,.2) .35s forwards}
+@keyframes shot{0%{opacity:1;transform:translateX(0)}88%{opacity:1}100%{opacity:0;transform:translateX(-118px)}}
+.wall .sparks{opacity:0;transform-box:view-box;transform-origin:412px 112px}
+.item.in .wall .sparks{animation:spark .7s ease-out 1.05s forwards}
+@keyframes spark{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.7)}}
+.wall .arw{opacity:0;stroke-dasharray:2 16}
+.item.in .wall .arw{animation:fin .6s ease 1.8s forwards,flow .9s linear 1.8s infinite}
+@keyframes flow{to{stroke-dashoffset:-18}}
+@keyframes fin{to{opacity:1}}
+.wall .head{opacity:0}
+.item.in .wall .head{animation:fin .5s ease 2s forwards}
+.wall .pt{opacity:0}
+.item.in .wall .pt{animation:travel 2.4s cubic-bezier(.45,0,.55,1) infinite;animation-delay:calc(2.1s + var(--d))}
+@keyframes travel{0%{opacity:0;transform:translateX(0)}12%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateX(-322px)}}
+.wall .star{transform-box:fill-box;transform-origin:center}
+.item.in .wall .star{animation:twinkle 2.4s cubic-bezier(.45,0,.55,1) 4.2s infinite}
+@keyframes twinkle{0%,70%,100%{transform:rotate(0) scale(1)}85%{transform:rotate(90deg) scale(1.2)}}
+.wall .cring,.wall .pring{transform-box:fill-box;transform-origin:center;opacity:0}
+.item.in .wall .cring{animation:ring 2.4s ease-out 4.25s infinite}
+.wall .pring{animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.45)}}
+@media(prefers-reduced-motion:reduce){.wall *{animation:none!important}.wall .arw,.wall .head{opacity:1!important}}
+.res{display:flex;gap:16px;flex-wrap:wrap}
+.res span{display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:700}
+.res i{width:86px;height:86px;border-radius:50%;background:#111518;border:3px solid var(--lime);display:grid;place-items:center;color:var(--lime);transition:transform .4s var(--ez)}
+.res i:hover{transform:scale(1.08) rotate(-6deg)}
+.res i svg{width:40px;height:40px}
+/* stairs */
+.stairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto minmax(0,1.05fr);gap:14px;align-items:end}
+.step{border-radius:24px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;background:#FCFDFD;border:1.5px solid var(--line);box-shadow:0 6px 0 #D9E1E5;transform-origin:bottom}
+.step .n{font-size:44px;font-weight:700;color:#D3DCE0;line-height:1;direction:ltr;text-align:right}
+.step b{font-size:20px;line-height:1.4}
+.step.s1{height:170px}.step.s2{height:230px;border-color:var(--teal)}.step.s3{height:290px;background:#111518;border-color:#111518;color:#F2F5F6}
+.step.s3 .n{color:#2E363D}
+.eq{font-size:44px;font-weight:700;color:var(--teal);align-self:center}
+.result{height:290px;border-radius:24px;padding:24px;background:var(--lime);color:#121619;display:flex;flex-direction:column;justify-content:center;gap:8px;box-shadow:0 6px 0 var(--lime-d)}
+.result strong{font-size:clamp(40px,4.4vw,58px);line-height:1.1}
+.stairs .grow{transform:scaleY(.2);opacity:0;transition:transform 1s var(--ez),opacity .8s;transition-delay:calc(var(--i)*180ms + 300ms)}
+.item.in .stairs .grow{transform:none;opacity:1}
+/* who / outcomes */
+.who .card{display:flex;flex-direction:column;gap:16px;cursor:pointer;text-align:right;font:inherit;color:inherit}
+.who .card b{font-size:22px;line-height:1.35}
+.who .card small{color:var(--muted);font-size:14px}
+.who .card[aria-pressed=true]{border-color:var(--teal);background:#E2F0F5}
+.who .card[aria-pressed=true] small{color:var(--teal-d);font-weight:600}
+.prod .card{display:flex;flex-direction:column;gap:10px}
+.prod svg.pi{width:64px;height:64px}
+.prod b{font-size:21px}
+.prod small{color:var(--soft);font-size:15px}
+.rules .card{display:flex;flex-direction:column;gap:14px;min-height:240px}
+.rules .card b{font-size:23px;line-height:1.35}
+.rules .card .big{font-size:72px;font-weight:700;line-height:1;margin-top:auto;color:#E1E8EB;direction:ltr;text-align:left}
+/* agenda */
+.ag{position:relative;display:flex;flex-direction:column;gap:10px;padding-right:26px}
+.ag::before{content:"";position:absolute;right:6px;top:12px;bottom:12px;width:3px;border-radius:2px;background:linear-gradient(var(--teal),var(--lime));transform:scaleY(0);transform-origin:top;transition:transform 1.6s var(--ez) .3s}
+.item.in .ag::before{transform:none}
+.arow{position:relative;display:grid;grid-template-columns:80px minmax(0,1fr) minmax(0,.9fr) 60px;gap:16px;align-items:center;padding:14px 20px;border-radius:18px;background:#FCFDFD;border:1.5px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .3s var(--ez),border-color .3s}
+.arow::before{content:"";position:absolute;right:-26px;top:50%;width:14px;height:14px;border-radius:50%;background:#FCFDFD;border:3px solid var(--teal);transform:translateY(-50%)}
+a.arow:hover{transform:translateX(-6px);border-color:var(--teal)}
+.arow time{font-weight:700;color:var(--teal);white-space:nowrap}
+.arow b{font-weight:600}
+.arow .o{color:var(--soft);font-size:15px}
+.arow .d{color:var(--teal-d);font-weight:600;white-space:nowrap;text-align:left}
+.arow.q{background:transparent;border-style:dashed}
+.arow.br{background:#EEF7D6;border-color:transparent}
+.arow.br::before{border-color:var(--lime-d)}
+/* claude vs code */
+.cc .card h4{font-size:30px;direction:ltr;text-align:right;margin:14px 0 6px}
+.cc .dk{border:2px solid var(--lime);box-shadow:0 6px 0 var(--lime-d)}
+.flow{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.flow .card{flex:1;min-width:220px}
+.flow .arr{font-size:34px;color:var(--teal);font-weight:700}
+/* tour */
+.tour{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:center}
+.tl{display:flex;flex-direction:column;gap:12px}
+.tl button{font:inherit;text-align:right;display:flex;gap:16px;align-items:center;background:#FCFDFD;border:1.5px solid var(--line);border-radius:18px;padding:14px 18px;cursor:pointer;color:var(--ink);transition:border-color .3s,background .3s,transform .3s var(--ez)}
+.tl button i{font-style:normal;width:40px;height:40px;border-radius:12px;background:var(--lime);display:grid;place-items:center;font-weight:700;flex:none}
+.tl button b{font-weight:600;font-size:18px}
+.tl button small{display:block;color:var(--muted);font-size:14px;font-weight:500}
+.tl button.on{border-color:var(--teal);background:#E2F0F5;transform:translateX(-6px)}
+.phone{position:relative;width:min(320px,100%);aspect-ratio:9/18;justify-self:center;border:7px solid #121619;border-radius:44px;background:#FCFDFD;padding:56px 18px 18px;display:flex;flex-direction:column;gap:12px}
+.phone::before{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:90px;height:22px;border-radius:11px;background:#121619}
+.phone .top{display:flex;justify-content:space-between;align-items:center}
+.phone .mdl{background:#E2F0F5;color:var(--teal-d);border-radius:99px;padding:4px 14px;font-weight:600;font-size:14px;direction:ltr}
+.phone .menu{display:flex;flex-direction:column;gap:4px}.phone .menu i{width:22px;height:3px;border-radius:2px;background:#121619;display:block}
+.phone .bub{align-self:flex-start;background:#E2F0F5;border-radius:16px;width:60%;height:38px}
+.phone .ln{height:10px;border-radius:5px;background:#E1E8EB}
+.phone .inp{margin-top:auto;border:2px solid #C9D2D7;border-radius:22px;padding:12px;display:flex;justify-content:space-between;align-items:flex-end;height:96px}
+.phone .plus{width:34px;height:34px;border-radius:50%;border:2px solid var(--soft);display:grid;place-items:center;font-weight:700;color:var(--soft)}
+.phone .mic{width:36px;height:36px;border-radius:50%;background:var(--teal);display:grid;place-items:center;color:#fff}
+.phone .mic svg{width:18px;height:18px}
+.hs{position:absolute;width:32px;height:32px;border-radius:50%;background:var(--lime);border:3px solid #121619;display:grid;place-items:center;font-weight:700;font-size:14px;transition:transform .3s var(--ez),box-shadow .3s}
+.hs.on{transform:scale(1.35);box-shadow:0 0 0 10px rgba(195,230,110,.45)}
+/* models */
+.mdls .card{display:flex;flex-direction:column;gap:10px}
+.mdls .nm{font-size:38px;font-weight:700;direction:ltr;text-align:right;line-height:1.1}
+.meter{display:flex;gap:8px;margin-top:6px}
+.meter i{flex:1;height:10px;border-radius:5px;background:#E1E8EB;position:relative;overflow:hidden}
+.meter i::after{content:"";position:absolute;inset:0;background:var(--teal);transform:scaleX(0);transform-origin:right;transition:transform .8s var(--ez);transition-delay:calc(var(--j)*200ms + 500ms)}
+.item.in .meter i.f::after{transform:none}
+/* tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{font:inherit;font-weight:600;font-size:16px;padding:10px 18px;border-radius:14px;border:1.5px solid var(--line);background:#FCFDFD;color:var(--soft);cursor:pointer;min-height:44px;transition:background .3s,color .3s,border-color .3s}
+.tab[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#F4F8F9}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;animation:pIn .6s var(--ez)}
+@keyframes pIn{from{opacity:0;transform:translateX(30px)}}
+.panel h4{font-size:clamp(24px,2.8vw,34px);line-height:1.3;margin:0}
+.panel p{color:var(--soft);margin:10px 0 0}
+.pts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.pts div{display:flex;gap:12px;align-items:flex-start}
+.pts i{width:24px;height:24px;border-radius:8px;background:var(--lime);flex:none;margin-top:3px;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700}
+.viz{background:#E2F0F5;border-radius:24px;padding:22px;min-height:280px;display:flex;align-items:center;justify-content:center}
+.chain{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.node{background:#FCFDFD;border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;text-align:center;min-width:104px}
+.node b{display:block;font-size:17px}
+.node small{color:var(--muted);font-size:13px;display:block}
+.node.d{background:#111518;border-color:var(--lime);color:#F2F5F6}.node.d small{color:var(--lime)}
+.node.t{background:var(--teal);border-color:var(--teal);color:#F4F8F9}.node.t small{color:#D6EEF6}
+.node.l{background:var(--lime);border-color:var(--lime-d)}.node.l small{color:#2E3A12}
+.arr{color:var(--teal);font-size:24px;font-weight:700}
+.hub{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;width:100%}
+.hub .core{width:124px;height:124px;border-radius:50%;background:var(--teal);color:#F4F8F9;display:grid;place-items:center;text-align:center;font-weight:700;box-shadow:0 0 0 10px rgba(24,121,154,.18);animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 18px rgba(24,121,154,.08)}}
+.hub .core small{display:block;color:var(--lime);font-size:13px}
+.hub .col{display:flex;flex-direction:column;gap:12px}
+.tool{display:flex;gap:12px;align-items:center;background:#FCFDFD;border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;transition:transform .3s var(--ez)}
+.tool:hover{transform:scale(1.04)}
+.tool svg{width:36px;height:36px;flex:none}
+.tool b{display:block;font-size:16px;line-height:1.3}
+.tool small{color:var(--soft);font-size:13px;line-height:1.4;display:block}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;width:100%}
+.box{border-radius:20px;padding:18px;background:#FCFDFD;border:1.5px solid var(--line)}
+.box.d{background:#111518;border-color:var(--lime);color:#F2F5F6}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.mini span{background:#232A30;border-radius:12px;padding:8px 10px;font-size:14px;color:#DDE3E6}
+.mini span b{color:var(--lime);display:block;direction:ltr;text-align:right}
+/* app checklists */
+.app{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:24px;align-items:start;background:#FCFDFD;border:1.5px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,36px);box-shadow:0 6px 0 #D9E1E5}
+.app .hd{display:flex;flex-direction:column;gap:14px}
+.app .hd h4{font-size:clamp(26px,3vw,38px);line-height:1.25;margin:0}
+.app .row{display:flex;gap:10px;flex-wrap:wrap}
+.chk{display:flex;flex-direction:column;gap:10px}
+.chk label{display:flex;gap:14px;align-items:flex-start;background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;transition:background .3s,border-color .3s}
+.chk input{width:22px;height:22px;accent-color:#8DB833;margin-top:3px;flex:none}
+.chk b{display:block;font-weight:600;line-height:1.5}
+.chk small{color:var(--soft);font-size:14px}
+.chk label.done{background:#EEF7D6;border-color:var(--lime-d)}
+.chk label.done b{text-decoration:line-through;text-decoration-color:var(--lime-d)}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(270deg,var(--lime),var(--teal));transition:width .5s var(--ez)}
+.note{font-size:15px;color:var(--soft);display:flex;gap:10px;align-items:center}
+/* statement + builder */
+.stmt{font-size:clamp(34px,5.4vw,76px);line-height:1.3;font-weight:700;margin:0}
+.ask{margin-top:24px;display:flex;gap:16px;align-items:center;max-width:860px}
+.builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.fields{display:flex;flex-direction:column;gap:10px}
+.fld{display:grid;grid-template-columns:100px minmax(0,1fr);gap:12px;align-items:start;border-radius:18px;padding:12px 14px;border:1.5px solid transparent}
+.fld:nth-child(1){background:#D7ECF3}.fld:nth-child(2){background:#DCEEEA}.fld:nth-child(3){background:#E3F1DF}.fld:nth-child(4){background:#EAF4D5}.fld:nth-child(5){background:#EEF6C8}
+.fld label{font-weight:700;padding-top:8px;display:flex;gap:8px;align-items:center}
+.fld label i{font-style:normal;width:26px;height:26px;border-radius:8px;background:#FCFDFD;color:var(--teal);display:grid;place-items:center;font-size:14px}
+.fld textarea{font:inherit;font-size:16px;width:100%;resize:vertical;min-height:46px;border:1.5px solid rgba(0,0,0,.08);border-radius:12px;padding:8px 12px;background:#FCFDFD;color:var(--ink)}
+.fld small{grid-column:2;color:#46525C;font-size:13px;margin-top:-4px}
+.pout{position:sticky;top:96px;background:#111518;color:#F2F5F6;border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 8px 0 #2A3036}
+.pout .lab{color:var(--lime);font-weight:600;font-size:15px}
+.pout p{font-size:19px;line-height:1.85;white-space:pre-wrap;margin:0}
+.pout .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.score{display:flex;gap:6px}.score span{width:28px;height:8px;border-radius:4px;background:#2E363D;transition:background .3s}.score span.on{background:var(--lime)}
+.btn2{font:inherit;font-weight:600;font-size:15px;border:0;border-radius:12px;padding:10px 16px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:8px;transition:transform .2s}
+.btn2:active{transform:scale(.97)}
+.btn2.l{background:var(--lime);color:#121619}
+.btn2.g{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn2.ok{background:#8DB833;color:#fff}
+/* compare */
+.seg{display:inline-flex;background:#E2F0F5;border-radius:14px;padding:4px;gap:4px;margin-bottom:18px}
+.seg button{font:inherit;font-weight:600;border:0;background:transparent;border-radius:10px;padding:8px 18px;cursor:pointer;color:var(--teal-d);min-height:40px}
+.seg button[aria-pressed=true]{background:#FCFDFD;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.cmp{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:20px;align-items:stretch}
+.cmp .card p{font-size:clamp(17px,1.8vw,21px);line-height:1.9;margin:0}
+.cmp .res2{display:flex;flex-direction:column;gap:10px;justify-content:center}
+.cmp .res2 b{font-size:24px}
+.cmp .weak .card{border-style:dashed}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{background:#E2F0F5;color:var(--teal-d);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600}
+/* refine */
+.bubs{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.bubs p{background:var(--teal);color:#F4F8F9;border-radius:22px 22px 6px 22px;padding:12px 20px;margin:0;font-size:17px}
+.bubs p:nth-child(2){margin-right:40px}.bubs p:nth-child(3){margin-right:80px}
+.mist .card{display:flex;gap:14px;align-items:flex-start}
+.mist b{font-size:19px;line-height:1.4}
+/* break */
+.brk{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:var(--lime);border-radius:32px;padding:clamp(24px,4vw,48px);box-shadow:0 8px 0 var(--lime-d)}
+.brk b{font-size:clamp(48px,7vw,96px);line-height:1;color:#121619}
+.brk .clk{width:120px;height:120px;border-radius:50%;background:#121619;display:grid;place-items:center}
+.brk .clk svg{width:64px;height:64px;color:var(--lime)}
+.brk .clk .hand{transform-origin:12px 12px;animation:spin 12s linear infinite}
+/* product tabs */
+.prodp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;animation:pIn .6s var(--ez)}
+.steps{display:flex;flex-direction:column;gap:10px}
+.sp{display:flex;gap:14px;align-items:flex-start;background:#FCFDFD;border:1.5px solid var(--line);border-radius:18px;padding:14px 16px}
+.sp i{font-style:normal;width:38px;height:38px;border-radius:12px;background:var(--teal);color:#F4F8F9;display:grid;place-items:center;font-weight:700;flex:none;direction:ltr}
+.sp b{display:block;line-height:1.45}
+.sp small{color:var(--soft);font-size:14px}
+.prompt{background:#111518;color:#F2F5F6;border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 8px 0 #2A3036}
+.prompt .lab{color:var(--lime);font-weight:600;font-size:15px}
+.prompt p{font-size:18px;line-height:1.85;margin:0}
+.prompt em{font-style:normal;color:var(--lime)}
+.prompt .tip{font-size:14px;color:#AEB8BE}
+.vis{margin-top:14px;background:#E2F0F5;border-radius:22px;min-height:220px;display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden}
+.fan{position:relative;width:300px;height:220px}
+.fan img{position:absolute;width:132px;height:165px;object-fit:cover;border-radius:12px;border:4px solid #FCFDFD;top:24px;transition:transform .6s var(--ez)}
+.fan img:nth-child(1){left:10px;transform:rotate(-10deg)}.fan img:nth-child(2){left:150px;transform:rotate(10deg)}.fan img:nth-child(3){left:80px;top:10px;z-index:2}
+.fan:hover img:nth-child(1){transform:rotate(-18deg) translateX(-20px)}.fan:hover img:nth-child(2){transform:rotate(18deg) translateX(20px)}
+.mphone{width:150px;height:270px;border-radius:26px;background:#111518;border:5px solid #2A3036;padding:30px 12px 12px;display:flex;flex-direction:column;gap:10px}
+.mphone span{border-radius:12px;padding:8px 10px;font-weight:700;font-size:13px;color:#F4F8F9;background:#1D6683;opacity:0;transform:translateY(10px);animation:mline 4.5s var(--ez) infinite}
+.mphone span:first-child{background:none;color:var(--lime);padding:0}
+.mphone span:nth-child(2){animation-delay:.4s}.mphone span:nth-child(3){animation-delay:.8s}.mphone span:nth-child(4){animation-delay:1.2s;background:var(--lime);color:#121619}
+@keyframes mline{10%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
+.browser{width:100%;max-width:420px;background:#FCFDFD;border-radius:16px;overflow:hidden;border:1.5px solid var(--line)}
+.browser .bt{height:30px;background:#E9EEF0;display:flex;gap:6px;align-items:center;padding:0 12px;justify-content:flex-end}
+.browser .bt i{width:9px;height:9px;border-radius:50%;background:#C9D2D7}
+.browser .bc{padding:14px;display:flex;flex-direction:column;gap:8px}
+.browser .bc b{font-size:17px}
+.browser .acc{background:#E2F0F5;border-radius:10px;padding:7px 12px;font-size:14px;font-weight:600;color:var(--teal-d);cursor:pointer}
+.browser .acc[open]{background:#D3E9F1}
+.browser .acc p{margin:6px 0 0;font-weight:400;color:var(--soft)}
+.browser .qz{background:#111518;color:var(--lime);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600}
+/* template toggle */
+.tt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.sq{display:flex;gap:14px;justify-content:center;padding:30px;background:#FCFDFD;border:1.5px solid var(--line);border-radius:26px;min-height:220px;align-items:center}
+.sq i{width:clamp(60px,9vw,110px);aspect-ratio:1;display:block;transition:all .8s var(--ez)}
+.sq i:nth-child(1){background:#E9A23B;border-radius:12px;transform:rotate(-8deg)}
+.sq i:nth-child(2){background:#8E6CC9;border-radius:50%}
+.sq i:nth-child(3){background:#D9534F;border-radius:4px;transform:rotate(10deg) scale(.85)}
+.tt.on .sq i{background:var(--teal)!important;border-radius:22px!important;transform:none!important;box-shadow:inset 0 -14px 0 var(--lime)}
+.tt .say{font-size:clamp(22px,2.6vw,32px);font-weight:700;line-height:1.45}
+.ids .card{display:flex;flex-direction:column;gap:8px}
+.ids b{font-size:20px}
+.ids p{color:var(--soft);font-size:15px;margin:0}
+.sw{display:flex;gap:6px;height:48px;align-items:center}
+.sw i{width:32px;height:32px;border-radius:50%;display:block}
+/* closing */
+.gal{text-align:center;padding:clamp(32px,5vw,64px);background:#FCFDFD;border:1.5px solid var(--line);border-radius:32px}
+.gal h4{font-size:clamp(36px,5.6vw,80px);line-height:1.2;margin:0}
+.gal .chips{justify-content:center;margin-top:20px}
+.gal .chips span{font-size:16px;padding:8px 18px;background:#E2F0F5}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px;align-items:center}
+.ba .c{display:flex;flex-direction:column;gap:10px}
+.ba h4{font-size:28px;margin:0 0 4px}
+.ba .it{padding:14px 18px;border-radius:16px;background:#FCFDFD;border:1.5px solid var(--line);font-weight:600}
+.ba .af .it{background:var(--lime);border-color:var(--lime-d)}
+.ba .mid{width:56px;height:56px;border-radius:50%;background:var(--teal);color:#F4F8F9;display:grid;place-items:center;font-size:26px}
+.nx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:end}
+.nx .card{display:flex;flex-direction:column;gap:8px}
+.nx .n1{min-height:170px}.nx .n2{min-height:220px;border-color:var(--teal)}.nx .n3{min-height:270px}
+.nx h4{font-size:22px;line-height:1.4;margin:0}
+@media(max-width:900px){.made,.tour,.panel,.builder,.prodp,.app,.tt,.cmp{grid-template-columns:minmax(0,1fr)}.pout{position:static}.g4,.g5{grid-template-columns:repeat(2,minmax(0,1fr))}.stairs{grid-template-columns:repeat(3,minmax(0,1fr))}.stairs .eq{grid-column:1/-1;justify-self:center;transform:rotate(90deg)}.stairs .result{grid-column:1/-1;height:auto}.phone{order:-1}}
+@media(max-width:640px){.g2,.g3,.goals,.ba,.nx,.vs,.cc{grid-template-columns:minmax(0,1fr)}.goals .rl{height:2px}.g5{grid-template-columns:repeat(2,minmax(0,1fr))}.arow{grid-template-columns:58px minmax(0,1fr) 46px}.arow .o{display:none}.fld{grid-template-columns:minmax(0,1fr)}.fld small{grid-column:1}.hub{grid-template-columns:minmax(0,1fr)}.hub .core{justify-self:center;order:-1}.ba .mid{justify-self:center;transform:rotate(-90deg)}.stairs{grid-template-columns:minmax(0,1fr)}.step{height:auto!important}.nx .card{min-height:0!important}.bubs p:nth-child(n){margin-right:0}.rules .card{min-height:0}}
+
+@media(prefers-reduced-motion:reduce){.blk.item>.body,.st,.blk.item .bh,.stairs .grow{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}.ag::before{transform:none!important}}
+
+.btn-pdf{background:rgba(255,255,255,.1);color:#F4F8F9;border:1px solid rgba(255,255,255,.2)}
+.nav.solid .btn-pdf{background:#FCFDFD;color:var(--ink);border-color:var(--line)}
+.btn-pdf:hover{transform:translateY(-2px)}
+@media(max-width:640px){.nav .btn-pdf span{display:none}.nav .btn{padding:8px 12px}.brand{font-size:16px}}
+
+/* end */
+.end{margin-top:clamp(80px,10vw,140px);background:radial-gradient(900px 500px at 85% 0%,#1C7FA0 0%,transparent 60%),var(--night);color:#F4F8F9;padding-block:clamp(64px,9vw,120px) calc(48px + env(safe-area-inset-bottom,0px));position:relative;overflow:hidden}
+.end h2{font-size:clamp(40px,6vw,88px);line-height:1.1;margin:0;font-weight:700}
+.end h2 em{font-style:normal;color:var(--lime)}
+.end p{color:#BFD8E0;font-size:clamp(17px,1.8vw,22px);margin:16px 0 0}
+.end .w-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.end .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:64px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);color:#9FC3CF;font-size:14px}
+.end .foot b{color:var(--lime);font-size:18px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{max-width:420px;justify-self:center;order:2}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}.ch-head{grid-template-columns:minmax(0,1fr)}.ch-head .big{order:-1;font-size:96px}}
+@media(max-width:560px){.cap .t{display:none}.cap{justify-content:space-between}.chip{font-size:13px;padding:8px 12px 8px 10px}.chip svg{width:26px;height:26px}.stack .item{position:static}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}[data-in],.item .frame,.item .cap,.ch-head.rv .txt,.ch-head.rv .big{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}.scene>section .rise,.scene>section .fade,.scene>section .pop{opacity:1!important}}
+</style>
+
+<div class="prog" id="w-prog"></div>
+<nav class="nav" id="w-nav" aria-label="الأقسام">
+<div class="wrap">
+<a class="brand" href="#top"><i><svg viewBox="0 0 24 24" fill="#121619" aria-hidden="true"><path d="M12 2c.6 5 2 6.4 7 7-5 .6-6.4 2-7 7-.6-5-2-6.4-7-7 5-.6 6.4-2 7-7z"/></svg></i>أساسيات <span class="lat">Claude</span></a>
+<div class="links" id="w-links"><a href="#ch0">الافتتاح</a><a href="#ch1">الواجهة</a><a href="#ch2">كيف تخاطبه</a><a href="#ch3">الإنتاج</a><a href="#ch4">قوالبك</a><a href="#ch5">الختام</a></div>
+<a class="btn btn-pdf" href="training.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg><span>ملف التدريب PDF</span></a>
+<a class="btn btn-lime" href="https://claude.ai/artifact/23DvTuojJU3VnQY4CoQChb" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>شاهد العرض</a>
+</div>
+</nav>
+
+<header class="hero" id="top">
+<div class="wrap">
+<div>
+<span class="w-pill" data-in style="--d:0"><b></b>دورة تدريبية · الأحد ١٣ ديسمبر ٢٠٢٦</span>
+<h1 data-in style="--d:1">دورة أساسيات</h1>
+<span class="claude" data-in style="--d:2">Claude</span>
+<p class="sub" data-in style="--d:3">من الفكرة إلى المنتج.. في ثلاث ساعات. تصميم، وعروض، ومواقع، وفيديو، بلا برامج تصميم ولا مونتاج. مع عبدالله حمدان، في مركز شباب المحرق النموذجي.</p>
+<div class="acts" data-in style="--d:4">
+<a class="btn btn-lime" href="#ch0">ابدأ الرحلة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+<a class="btn btn-ghost" href="https://claude.ai/artifact/23DvTuojJU3VnQY4CoQChb" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>شاهد العرض</a>
+<a class="btn btn-ghost" href="training.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>ملف التدريب PDF</a>
+</div>
+<div class="stats" data-in style="--d:5">
+<div class="stat"><b data-count="3">٣</b><span>ساعات تطبيقية</span></div>
+<div class="stat"><b data-count="4">٤</b><span>محاور</span></div>
+<div class="stat"><b data-count="4">٤</b><span>منتجات تصنعها</span></div>
+<div class="stat"><b data-count="6">٦</b><span>تطبيقات عملية</span></div>
+</div>
+</div>
+<div class="art" id="w-art" data-in style="--d:2">
+<div class="ring"></div>
+<div class="blk"></div>
+<img src="presenter.webp" alt="المدرّب عبدالله حمدان" width="800" height="759">
+<div class="chip c1"><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="30" y="14" width="36" height="56" rx="8" fill="#E2F0F5" stroke="#18799A" stroke-width="6"/><path d="M18 24V60M78 24V60" stroke="#18799A" stroke-width="6" stroke-linecap="round"/><circle cx="38" cy="82" r="5" fill="#8DB833"/><circle cx="48" cy="82" r="5" fill="#C3E66E"/><circle cx="58" cy="82" r="5" fill="#C3E66E"/></svg>كاروسيل</div>
+<div class="chip c2"><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="12" y="16" width="72" height="50" rx="6" fill="#E2F0F5" stroke="#18799A" stroke-width="6"/><path d="M26 52L40 38L50 46L70 28" fill="none" stroke="#8DB833" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 66V80M34 82H62" stroke="#18799A" stroke-width="6" stroke-linecap="round"/></svg>عرض تقديمي</div>
+<div class="chip c3"><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="10" y="16" width="76" height="62" rx="8" fill="#E2F0F5" stroke="#18799A" stroke-width="6"/><path d="M10 32H86" stroke="#18799A" stroke-width="6"/><path d="M60 62L82 70L72 74L68 84Z" fill="#C3E66E" stroke="#121619" stroke-width="3" stroke-linejoin="round"/></svg>موقع تفاعلي</div>
+<div class="chip c4"><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="28" y="10" width="40" height="76" rx="9" fill="#FCFDFD" stroke="#121619" stroke-width="6"/><path d="M42 36L58 48L42 60Z" fill="#18799A" stroke="#121619" stroke-width="3" stroke-linejoin="round"/></svg>موشن جرافيك</div>
+</div>
+</div>
+<a class="cue" href="#ch0"><i></i>مرّر للأسفل</a>
+</header>
+
+<div class="marq" aria-hidden="true"><div class="track"><span>Projects</span><span>Memory</span><span>Model</span><span>Claude Code</span><span>GitHub</span><span>MCP</span><span>Skills</span><span>Plugins</span><span>Artifacts</span><span>Prompt</span><span>Connectors</span><span>Projects</span><span>Memory</span><span>Model</span><span>Claude Code</span><span>GitHub</span><span>MCP</span><span>Skills</span><span>Plugins</span><span>Artifacts</span><span>Prompt</span><span>Connectors</span></div></div>
+
+<main>
+
+<section class="ch" id="ch0"><div class="wrap">
+<div class="ch-head rv"><div class="txt"><span class="k">قبل أن نبدأ</span><h2>الافتتاح</h2><p>لماذا هذه الدورة؟ وكيف نتعامل مع Claude؟ وما خطة اليوم؟</p></div><div class="big">00</div></div>
+
+<div class="blk item fx-up"><div class="body made">
+<div><span class="tag l st">صُمّم بالكامل عن طريق Claude</span><h3 class="st" style="--i:1">تمّ تصميم إعلان الدورة والعرض التقديمي <span class="hl">بالمهارات التي ستتعلّمها اليوم.</span></h3><p class="mut st" style="--i:2;margin-top:14px">مرّر الفأرة على الصفحات.. كل ما تراه هنا صُنع بلا برنامج تصميم واحد.</p></div>
+<div class="show st" style="--i:2">
+<div class="tv"><img src="deck-cover.webp" alt="غلاف العرض التقديمي" loading="lazy"></div>
+<span class="lb" style="left:4%;top:0;background:var(--lime)">العرض التقديمي</span>
+<div class="pg p1"><img src="ad-2.webp" alt="صفحة من إعلان الدورة" loading="lazy"></div>
+<div class="pg p2"><img src="ad-6.webp" alt="صفحة من إعلان الدورة" loading="lazy"></div>
+<div class="pg p3"><img src="ad-1.webp" alt="غلاف إعلان الدورة" loading="lazy"></div>
+<span class="lb" style="right:10%;bottom:6%;background:#FCFDFD;border:1.5px solid var(--line);z-index:3">إعلان الدورة</span>
+</div>
+</div></div>
+
+<div class="blk item fx-up"><div class="bh"><h3>هدف الدورة <em>الأساسي</em></h3></div><div class="body goals">
+<div class="goal st"><span class="n lat">01</span><h4>كسر الحاجز بينك وبين الذكاء الاصطناعي، <span class="hl">وخصوصًا Claude</span></h4>
+<svg class="wall" viewBox="0 0 716 230" role="img" aria-label="ضوء ينطلق منك فيكسر الجدار، ثم يتدفق مسار متواصل بينك وبين Claude">
+<circle class="pring" cx="616" cy="112" r="70" fill="none" stroke="#18799A" stroke-width="3"/>
+<circle class="cring" cx="100" cy="112" r="70" fill="none" stroke="#C3E66E" stroke-width="4"/>
+<g class="wallg" fill="#D6DEE2">
+<rect x="300" y="12" width="52" height="30" rx="5"/><rect x="356" y="12" width="52" height="30" rx="5"/>
+<g class="br b3"><rect class="bob o" x="300" y="46" width="52" height="30" rx="5"/></g><g class="br b4"><rect class="bob" x="356" y="46" width="52" height="30" rx="5"/></g>
+<g class="br b1"><rect class="bob" x="300" y="80" width="52" height="30" rx="5"/></g><g class="br b2"><rect class="bob o" x="356" y="80" width="52" height="30" rx="5"/></g>
+<g class="br b5"><rect class="bob" x="300" y="114" width="52" height="30" rx="5"/></g><g class="br b6"><rect class="bob o" x="356" y="114" width="52" height="30" rx="5"/></g>
+<rect x="300" y="148" width="52" height="30" rx="5"/><rect x="356" y="148" width="52" height="30" rx="5"/>
+<rect x="300" y="182" width="52" height="30" rx="5"/><rect x="356" y="182" width="52" height="30" rx="5"/>
+</g>
+<g class="sparks" stroke="#8DB833" stroke-width="5" stroke-linecap="round"><path d="M412 82V66"/><path d="M412 142V158"/><path d="M432 92L444 80"/><path d="M432 132L444 144"/><path d="M392 92L380 80"/><path d="M392 132L380 144"/><path d="M442 112H458"/></g>
+<path class="arw" d="M534 112H190" fill="none" stroke="#18799A" stroke-width="7" stroke-linecap="round"/>
+<path class="head" d="M168 112L196 94V130Z" fill="#18799A"/>
+<circle class="pt" style="--d:0s" cx="534" cy="112" r="7" fill="#C3E66E" stroke="#121619" stroke-width="2"/>
+<circle class="pt" style="--d:.8s" cx="534" cy="112" r="7" fill="#C3E66E" stroke="#121619" stroke-width="2"/>
+<circle class="pt" style="--d:1.6s" cx="534" cy="112" r="7" fill="#C3E66E" stroke="#121619" stroke-width="2"/>
+<circle cx="100" cy="112" r="70" fill="#18799A"/>
+<path class="star" d="M100 70C104 100 112 108 142 112C112 116 104 126 100 156C96 126 88 116 58 112C88 108 96 100 100 70Z" fill="#C3E66E"/>
+<circle cx="616" cy="112" r="70" fill="#E2F0F5" stroke="#18799A" stroke-width="5"/><circle cx="616" cy="94" r="20" fill="#18799A"/><path d="M580 150C580 126 598 118 616 118C634 118 652 126 652 150Z" fill="#18799A"/>
+<circle class="shot" cx="534" cy="112" r="10" fill="#C3E66E" stroke="#121619" stroke-width="2"/>
+</svg></div>
+<div class="rl"></div>
+<div class="goal st" style="--i:2"><span class="n lat">02</span><h4>توفير الوقت والجهد والمال، <span class="hl">باستخدام الأداة الأنسب في عملك</span></h4>
+<div class="res"><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></i>الوقت</span><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></i>الجهد</span><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="5.5" rx="7" ry="3"/><path d="M5 5.5v4c0 1.66 3.13 3 7 3s7-1.34 7-3v-4M5 9.5v4c0 1.66 3.13 3 7 3s7-1.34 7-3v-4M5 13.5v4c0 1.66 3.13 3 7 3s7-1.34 7-3v-4"/></svg></i>المال</span></div></div>
+</div></div>
+
+<div class="blk item fx-up"><div class="bh"><h3>معادلة التعامل مع <em class="lat">Claude</em></h3><p>ثلاث درجات.. تصعد بك إلى النتيجة.</p></div><div class="body stairs">
+<div class="step s1 grow" style="--i:0"><span class="n">01</span><b>معرفة الأساسيات</b></div>
+<div class="step s2 grow" style="--i:1"><span class="n">02</span><b>معرفة إمكانيات <span class="hl">Claude</span></b></div>
+<div class="step s3 grow" style="--i:2"><span class="n">03</span><b>التجربة.. ثم التجربة.. <span style="color:var(--lime)">ثم التجربة</span></b></div>
+<div class="eq">=</div>
+<div class="result grow" style="--i:3"><span class="tag d" style="align-self:flex-start">النتيجة</span><b style="font-size:21px">مهارات وقوالب احترافية</b><strong>تمثّلك</strong></div>
+</div></div>
+
+<div class="blk item fx-up"><div class="bh"><h3>من <em>المستفيد</em> من الدورة؟</h3><p>اضغط على فئتك.</p></div><div class="body g4 who">
+<button class="card hov st" type="button" aria-pressed="false"><span class="ic solid"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><b>صنّاع المحتوى الهادف</b><small>أنا منهم؟</small></button>
+<button class="card hov st" style="--i:1" type="button" aria-pressed="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/></svg></span><b>المعلّمون</b><small>أنا منهم؟</small></button>
+<button class="card hov st" style="--i:2" type="button" aria-pressed="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="7" r="4"/><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><b>مقدّمو الدورات</b><small>أنا منهم؟</small></button>
+<button class="card hov st" style="--i:3" type="button" aria-pressed="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span><b>طلاب الجامعة</b><small>أنا منهم؟</small></button>
+</div></div>
+
+<div class="blk item fx-right"><div class="bh"><h3>ماذا ستخرج به <em>اليوم؟</em></h3></div><div class="body"><div class="g4 prod">
+<div class="card hov st"><svg class="pi" viewBox="0 0 96 96" aria-hidden="true"><rect x="30" y="14" width="36" height="56" rx="8" fill="#E2F0F5" stroke="#18799A" stroke-width="5"/><path d="M18 24V60M78 24V60" stroke="#18799A" stroke-width="5" stroke-linecap="round"/><circle cx="38" cy="82" r="4" fill="#8DB833"/><circle cx="48" cy="82" r="4" fill="#C3E66E"/><circle cx="58" cy="82" r="4" fill="#C3E66E"/></svg><b>كاروسيل إنستقرام</b><small>لصنّاع المحتوى</small></div>
+<div class="card hov st" style="--i:1"><svg class="pi" viewBox="0 0 96 96" aria-hidden="true"><rect x="12" y="16" width="72" height="50" rx="6" fill="#E2F0F5" stroke="#18799A" stroke-width="5"/><path d="M26 52L40 38L50 46L70 28" fill="none" stroke="#8DB833" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 66V80M34 82H62" stroke="#18799A" stroke-width="5" stroke-linecap="round"/></svg><b>عرض تقديمي</b><small>للمعلّمين ومقدّمي الدورات</small></div>
+<div class="card hov st" style="--i:2"><svg class="pi" viewBox="0 0 96 96" aria-hidden="true"><rect x="10" y="16" width="76" height="62" rx="8" fill="#E2F0F5" stroke="#18799A" stroke-width="5"/><path d="M10 32H86" stroke="#18799A" stroke-width="5"/><rect x="22" y="42" width="22" height="22" rx="4" fill="none" stroke="#18799A" stroke-width="4"/><path d="M54 46H74M54 56H68" stroke="#18799A" stroke-width="4" stroke-linecap="round"/><path d="M60 62L82 70L72 74L68 84Z" fill="#C3E66E" stroke="#121619" stroke-width="3" stroke-linejoin="round"/></svg><b>موقع تفاعلي</b><small>لدروسك وطلابك</small></div>
+<div class="card hov st" style="--i:3"><svg class="pi" viewBox="0 0 96 96" aria-hidden="true"><rect x="28" y="10" width="40" height="76" rx="9" fill="#E2F0F5" stroke="#18799A" stroke-width="5"/><path d="M42 36L58 48L42 60Z" fill="#C3E66E" stroke="#121619" stroke-width="3" stroke-linejoin="round"/></svg><b>فيديو موشن جرافيك</b><small>للستوري والريلز</small></div>
+</div><div class="strip st" style="--i:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>+ قالبك الاحترافي الخاص: هوية واحدة تجمع كل ما تصنعه.. بطلب من سطر واحد.</div></div></div>
+
+<div class="blk item fx-right"><div class="bh"><h3>قبل <em>الدورة</em></h3></div><div class="body g3 rules">
+<div class="card hov st"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><b>لا تتردّد في السؤال</b><span class="mut">جميعنا أتينا لنتعلّم.</span><span class="big">01</span></div>
+<div class="card hov st" style="--i:1;border-color:var(--teal)"><span class="ic solid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg></span><b>طبّق الخطوات أولًا بأول</b><span class="mut">نتعلّم بأيدينا.. لا بأعيننا فقط.</span><span class="big" style="color:#CFE6EE">02</span></div>
+<div class="card lm st" style="--i:2"><span class="ic ink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span><b>شاركنا إبداعك</b><span>أثناء الدورة.. وبعدها.</span><span class="big" style="color:#A9CF55">03</span></div>
+</div></div>
+
+<div class="blk item fx-right"><div class="bh"><h3>خطة <em>اليوم</em></h3><span class="tag l">شرح قليل.. إنتاج كثير</span></div><div class="body ag">
+<div class="arow q st"><time>٥:٣٠</time><b>الافتتاح وكسر الحاجز</b><span class="o"></span><span class="d">١٠ د</span></div>
+<a class="arow st" style="--i:1" href="#ch1"><time>٥:٤٠</time><b>المحور ١: التعرف على الواجهة</b><span class="o">مشروع شخصي على Claude</span><span class="d">٢٠ د</span></a>
+<a class="arow st" style="--i:2" href="#ch2"><time>٦:٠٠</time><b>المحور ٢: كيف تخاطب Claude؟</b><span class="o">ملخص مادة</span><span class="d">٣٥ د</span></a>
+<div class="arow br st" style="--i:3"><time>٦:٣٥</time><b>استراحة</b><span class="o"></span><span class="d">١٥ د</span></div>
+<a class="arow st" style="--i:4" href="#ch3"><time>٦:٥٠</time><b>المحور ٣: الإمكانيات عمليًا</b><span class="o">كاروسيل + عرض + موقع + فيديو</span><span class="d">٦٥ د</span></a>
+<a class="arow st" style="--i:5" href="#ch4"><time>٧:٥٥</time><b>المحور ٤: قوالبك الاحترافية</b><span class="o">دليل هوية شخصي</span><span class="d">٢٠ د</span></a>
+<a class="arow q st" style="--i:6" href="#ch5"><time>٨:١٥</time><b>الختام ومعرض الأعمال</b><span class="o"></span><span class="d">١٥ د</span></a>
+</div></div>
+</div></section>
+
+<section class="ch" id="ch1"><div class="wrap">
+<div class="ch-head rv"><div class="txt"><span class="k">المحور الأول · ٢٠ دقيقة</span><h2>التعرف على الواجهة</h2><p>الهدف: أن تعرف أين تضغط.. ولماذا.</p><span class="out">المخرَج: مشروع Project شخصي على Claude</span></div><div class="big">01</div></div>
+
+<div class="blk item fx-right"><div class="bh"><h3>ما هو <em class="lat">Claude</em>؟</h3><p>مساعد ذكي من شركة Anthropic.. لا يكتب فقط، بل يُنتج: ملفات، تصاميم، مواقع، عروض.</p></div><div class="body flow">
+<div class="card st" style="border-style:dashed"><small class="mut">أغلب الناس يستخدمونه لـ</small><h4 style="font-size:28px;margin:6px 0 0;color:var(--soft)">السؤال والجواب</h4></div>
+<span class="arr st" style="--i:1">←</span>
+<div class="card st" style="--i:2;border-color:var(--teal)"><small class="hl" style="font-weight:600">اليوم سنستخدمه لـ</small><h4 style="font-size:28px;margin:6px 0 0" class="hl">الإنتاج</h4></div>
+</div></div>
+
+<div class="blk item fx-zoom"><div class="bh"><h3><em class="lat">Claude</em> أم <em class="lat">Claude Code</em>؟</h3></div><div class="body"><div class="g2 cc">
+<div class="card hov st"><span class="tag">للمهام السريعة</span><h4 class="hl">Claude</h4><p class="mut" style="margin:0">الناتج: ملف.. أو صفحة واحدة.</p></div>
+<div class="card dk hov st" style="--i:1"><span class="tag l">غالب استخدامنا في الدورة</span><h4>Claude Code</h4><p class="mut" style="margin:0">الناتج: مستودع <span class="lat" style="color:var(--lime)">Repository</span> ستعدّل عليه مرارًا.</p></div>
+</div><div class="strip st" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 22h4M15.1 14c.2-1 .7-1.7 1.4-2.5A4.7 4.7 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.8 1.2 1.5 1.4 2.5"/></svg>الحلقة المفقودة التي تجعلك تستفيد أكبر استفادة من Claude.. هي Claude Code</div></div></div>
+
+<div class="blk item fx-zoom"><div class="bh"><h3>جولة في <em>الواجهة</em></h3><p>اضغط على أي عنصر ليظهر مكانه.</p></div><div class="body tour">
+<div class="tl" id="w-tour">
+<button type="button" class="st" data-h="1"><i>١</i><span><b>خانة الكتابة</b></span></button>
+<button type="button" class="st" style="--i:1" data-h="2"><i>٢</i><span><b>زر (+) لرفع الملفات والصور</b><small class="lat">Upload</small></span></button>
+<button type="button" class="st" style="--i:2" data-h="3"><i>٣</i><span><b>اختيار النموذج</b><small class="lat">Model</small></span></button>
+<button type="button" class="st" style="--i:3" data-h="4"><i>٤</i><span><b>القائمة الجانبية: المحادثات والمشاريع</b><small class="lat">Chats · Projects</small></span></button>
+<button type="button" class="st" style="--i:4" data-h="5"><i>٥</i><span><b>الميكروفون: الكتابة بالصوت.. وتعمل بالعربية</b><small class="lat">Voice</small></span></button>
+</div>
+<div class="phone st" style="--i:2">
+<div class="top"><div class="menu"><i></i><i></i><i></i></div><span class="mdl">Sonnet</span><span style="width:22px"></span></div>
+<div class="bub"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:92%"></div><div class="ln" style="width:66%"></div>
+<div class="inp"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="plus">+</span></div>
+<span class="hs" data-h="1" style="left:46%;bottom:86px">١</span>
+<span class="hs" data-h="2" style="left:4px;bottom:18px">٢</span>
+<span class="hs" data-h="3" style="left:50%;top:44px;transform:translateX(-50%)">٣</span>
+<span class="hs" data-h="4" style="right:4px;top:40px">٤</span>
+<span class="hs" data-h="5" style="right:4px;bottom:18px">٥</span>
+</div>
+</div></div>
+
+<div class="blk item fx-zoom"><div class="bh"><h3>أي نموذج <em class="lat">Model</em> أختار؟</h3></div><div class="body"><div class="g3 mdls">
+<div class="card hov st"><span class="nm">Haiku</span><b>سريع وخفيف</b><div class="meter"><i class="f" style="--j:0"></i><i style="--j:1"></i><i style="--j:2"></i></div><small class="mut">للمهام البسيطة والسريعة</small></div>
+<div class="card hov st" style="--i:1;border-color:var(--teal)"><span class="nm hl">Sonnet</span><b>التوازن اليومي <span class="tag l">اليومي</span></b><div class="meter"><i class="f" style="--j:0"></i><i class="f" style="--j:1"></i><i style="--j:2"></i></div><small class="mut">لأغلب ما ستصنعه اليوم</small></div>
+<div class="card hov st" style="--i:2"><span class="nm">Opus</span><b>الأقوى للمهام المعقدة</b><div class="meter"><i class="f" style="--j:0"></i><i class="f" style="--j:1"></i><i class="f" style="--j:2"></i></div><small class="mut">للمواقع والتصاميم الكبيرة</small></div>
+</div><div class="strip st" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 22h4M15.1 14c.2-1 .7-1.7 1.4-2.5A4.7 4.7 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.8 1.2 1.5 1.4 2.5"/></svg>القاعدة: الافتراضي يكفي غالبًا.. والأقوى للمواقع والتصاميم الكبيرة.</div></div></div>
+
+<div class="blk item fx-zoom"><div class="bh"><h3>أدوات <em class="lat">Claude</em> الأساسية</h3><p>تنقّل بين المفاهيم الخمسة.</p></div><div class="body">
+<div class="tabs st" role="tablist" aria-label="مفاهيم Claude" data-tabs>
+<button class="tab" role="tab" aria-selected="true" aria-controls="f1" id="tf1">المشاريع <span class="lat">Projects</span></button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="f2" id="tf2">الذاكرة <span class="lat">Memory</span></button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="f3" id="tf3">GitHub</button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="f4" id="tf4">MCP</button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="f5" id="tf5">Skill أم Plugin</button>
+</div>
+<div class="card st" style="--i:1">
+<div class="panel" role="tabpanel" id="f1" aria-labelledby="tf1"><div><h4>المشاريع <span class="hl lat">Projects</span>.. مكتبك الخاص</h4><p>نظّم أعمالك = يسهل بحثك عليها مستقبلًا. اشرح مرة في تعليمات المشروع، وكل محادثة داخله تبدأ وهي تعرفك.</p><div class="pts"><div><i>✓</i><span>مثال: معلّم يرفع منهجه، ويكتب في تعليمات المشروع: «طلابي في الصف الثاني الإعدادي، أسلوبي بسيط وقريب».</span></div></div></div>
+<div class="viz"><div class="chain"><div class="node"><b>ملفات</b><small class="lat">Files</small></div><span class="arr">+</span><div class="node"><b>تعليمات المشروع</b><small class="lat">Project Instructions</small></div><span class="arr">+</span><div class="node"><b>محادثات</b><small class="lat">Chats</small></div><span class="arr">=</span><div class="node d"><b>مشروع</b><small class="lat">Project</small></div></div></div></div>
+<div class="panel" role="tabpanel" id="f2" aria-labelledby="tf2" hidden><div><h4>الذاكرة <span class="hl lat">Memory</span></h4><p>Claude يتذكّر من أنت، وأسلوبك، ومشاريعك.. وأنت المتحكّم من الإعدادات <span class="lat">Settings</span>.</p><div class="pts"><div><i>✓</i><span>الذاكرة اختيارية ويمكن إيقافها.</span></div><div><i>✓</i><span>المحادثة المتخفية <span class="lat">Incognito</span> لا تُحفظ.</span></div></div></div>
+<div class="viz"><div class="chain"><div class="node t"><b>من أنت</b></div><div class="node t"><b>وأسلوبك</b></div><div class="node t"><b>ومشاريعك</b></div></div></div></div>
+<div class="panel" role="tabpanel" id="f3" aria-labelledby="tf3" hidden><div><h4><span class="hl">GitHub</span>.. بيت مشاريعك</h4><p>منصة تحفظ مشاريعك في «مستودعات» <span class="lat">Repositories</span>، مع سجلّ كامل لكل تعديل.</p><div class="pts"><div><i>✓</i><span>ذاكرة دائمة لمشروعك: يقرأ Claude Code ملفاتك في كل مرة.</span></div><div><i>✓</i><span>كل تعديل محفوظ: ارجع لأي نسخة سابقة بضغطة.</span></div><div><i>✓</i><span>من أي جهاز.. وانشر موقعك برابط.</span></div></div></div>
+<div class="viz"><div class="chain"><div class="node"><b>أنت</b><small>تطلب بالعربية</small></div><span class="arr">←</span><div class="node t"><b class="lat">Claude Code</b><small>يكتب ويعدّل</small></div><span class="arr">⇄</span><div class="node d"><b class="lat">GitHub</b><small>مستودعك</small></div><span class="arr">←</span><div class="node l"><b>موقعك</b><small>منشور برابط</small></div></div></div></div>
+<div class="panel" role="tabpanel" id="f4" aria-labelledby="tf4" hidden><div><h4><span class="hl">MCP</span>.. وصلات Claude بتطبيقاتك</h4><p>«منفذ موحّد» يربط Claude بأدواتك، فيقرأ منها ويعمل فيها. تجده باسم: الموصّلات <span class="lat">Connectors</span>.</p></div>
+<div class="viz"><div class="hub"><div class="col">
+<div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="16" fill="#14523F"/><path d="M32 20C26 16 18 15 12 16V46C18 45 26 46 32 50C38 46 46 45 52 46V16C46 15 38 16 32 20Z" fill="#F6EFD9"/><path d="M32 20V50" stroke="#C9A24A" stroke-width="3"/></svg><div><b>تراث</b><small>يربط Claude بالمكتبة الشاملة الشرعية</small></div></div>
+<div class="tool"><svg viewBox="0 0 87.3 78" aria-hidden="true"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg><div><b class="lat">Google Drive</b><small>يقرأ ملفاتك، ويحفظ فيها</small></div></div></div>
+<div class="core"><div><span class="lat">Claude</span><small>+ أدواتك</small></div></div>
+<div class="col">
+<div class="tool"><svg viewBox="0 0 256 193" aria-hidden="true"><path fill="#4285F4" d="M58.182 192.05V93.14L27.507 65.077 0 49.504v125.091c0 9.658 7.825 17.455 17.455 17.455h40.727Z"/><path fill="#34A853" d="M197.818 192.05h40.727c9.659 0 17.455-7.826 17.455-17.455V49.505l-31.156 17.837-27.026 25.798v52.91Z"/><path fill="#EA4335" d="m58.182 93.14-4.174-38.647 4.174-36.989L128 69.868l69.818-52.364 4.669 34.992-4.669 40.644L128 145.504z"/><path fill="#FBBC04" d="M197.818 17.504V93.14L256 49.504V26.231c0-21.585-24.64-33.89-41.89-20.945l-16.292 12.218Z"/><path fill="#C5221F" d="M0 49.504l26.759 20.07L58.182 93.14V17.504L41.89 5.286C24.61-7.66 0 4.646 0 26.23v23.273Z"/></svg><div><b class="lat">Gmail</b><small>يلخّص بريدك، ويكتب الردود</small></div></div>
+<div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="cvg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7D2AE8"/><stop offset=".55" stop-color="#3D8BE8"/><stop offset="1" stop-color="#00C4CC"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="url(#cvg)"/><path d="M42 23C39 19 35 18 31 18C23 18 18 24 18 32C18 40 23 46 31 46C36 46 40 44 43 40" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg><div><b class="lat">Canva</b><small>يصمّم ويعدّل داخل Canva</small></div></div></div>
+</div></div></div>
+<div class="panel" role="tabpanel" id="f5" aria-labelledby="tf5" hidden><div><h4><span class="hl">Skill</span> أم <span class="hl">Plugin</span>؟</h4><p>تريد أن يتقن Claude مهمة واحدة؟ ← <b>Skill</b>. تريد حزمة جاهزة كاملة تثبّتها وتشاركها مع فريقك؟ ← <b>Plugin</b>. والمهارة يمكن أن تكون جزءًا من الإضافة.</p></div>
+<div class="viz"><div class="vs"><div class="box"><b class="hl lat" style="font-size:24px">Skill</b><p style="margin:6px 0 0">مهارة = مهمة واحدة. ملف تعليمات <span class="lat">SKILL.md</span> يعلّم Claude مهمة محدّدة بطريقتك.</p></div>
+<div class="box d"><b class="lat" style="font-size:24px">Plugin</b> <span style="color:var(--lime)">إضافة = حزمة كاملة</span><div class="mini"><span><b>Skills</b>عدّة مهارات</span><span><b>Commands</b>أوامر جاهزة</span><span><b>MCP</b>وصلات بالتطبيقات</span><span><b>Agents</b>وكلاء وأتمتة</span></div></div></div></div></div>
+</div></div></div>
+
+<div class="blk item fx-tilt"><div class="body app" data-app="a1">
+<div class="hd"><div class="row"><span class="tag l">✓ تطبيق ١</span><span class="tag">٥ دقائق</span></div><h4>ابدأ <span class="hl">مشروعك الأول</span></h4><div class="bar"><i></i></div><p class="note">إن كنت تستخدم الهاتف أو الآيباد، فادخل على محادثة مباشرة من Claude Code.</p></div>
+<div class="chk">
+<label class="st"><input type="checkbox"><span><b>أنشئ مشروعًا <span class="hl">Project</span> باسمك.</b></span></label>
+<label class="st" style="--i:1"><input type="checkbox"><span><b>اكتب في تعليمات المشروع ٣ أسطر:</b><small>من أنت؟ · من جمهورك؟ · ما أسلوبك؟</small></span></label>
+<label class="st" style="--i:2"><input type="checkbox"><span><b>ارفع ملفاتك:</b><small>محتوى سابق · ملف تدريبي · تصميمك المرجعي · هويتك · الخطوط والألوان التي تستخدمها</small></span></label>
+<label class="st" style="--i:3"><input type="checkbox"><span><b>اطلب منه أن يصنع لك ملف هوية خاصًّا بك.</b><small>تعتمد عليه في تصميم الكاروسيل والعروض التقديمية.</small></span></label>
+</div></div></div>
+</div></section>
+
+<section class="ch" id="ch2"><div class="wrap">
+<div class="ch-head rv"><div class="txt"><span class="k">المحور الثاني · ٣٥ دقيقة</span><h2>كيف تخاطب Claude؟</h2><p>لتحصل على أفضل نتيجة.</p><span class="out">أهم محور في الدورة</span></div><div class="big">02</div></div>
+
+<div class="blk item fx-tilt"><div class="body">
+<span class="tag st">لماذا تأتي النتائج عادية؟</span>
+<p class="stmt st" style="--i:1;margin-top:14px">المشكلة ليست في Claude… <span class="hl">بل في الطلب Prompt.</span></p>
+<div class="card ask st" style="--i:2"><span class="ic lime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 22h4M15.1 14c.2-1 .7-1.7 1.4-2.5A4.7 4.7 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.8 1.2 1.5 1.4 2.5"/></svg></span><span style="font-size:clamp(17px,1.8vw,21px)">لو قلت لمصمم محترف: «صمّم لي تصميمًا جميلًا».. <b>ماذا تتوقع أن تكون النتيجة؟</b></span></div>
+</div></div>
+
+<div class="blk item fx-tilt"><div class="bh"><h3>معادلة الطلب الناجح <em class="lat">Prompt</em></h3><p>جرّبها بنفسك: عدّل أي عنصر، وشاهد طلبك يُبنى أمامك.</p></div><div class="body builder">
+<div class="fields">
+<div class="fld st"><label for="p1"><i>1</i>الدور</label><textarea id="p1" rows="1">أنت مربٍّ خبير في تعليم الشباب.</textarea><small>من يكون Claude؟ مصمم، معلّم خبير، محرّر…</small></div>
+<div class="fld st" style="--i:1"><label for="p2"><i>2</i>السياق</label><textarea id="p2" rows="1">الجمهور طلاب بعمر ١٥–١٨ في مخيم شبابي.</textarea><small>من الجمهور؟ وما المناسبة؟</small></div>
+<div class="fld st" style="--i:2"><label for="p3"><i>3</i>المهمة</label><textarea id="p3" rows="1">أعدّ لي عرضًا تقديميًا عن الخشوع في الصلاة.</textarea><small>ماذا تريد بالضبط؟</small></div>
+<div class="fld st" style="--i:3"><label for="p4"><i>4</i>الشكل</label><textarea id="p4" rows="1">٨ شرائح، تبدأ بسؤال يشدّ الانتباه، وتختم بتحدٍّ عملي لأسبوع.</textarea><small>عرض؟ موقع؟ جدول؟ كم شريحة؟</small></div>
+<div class="fld st" style="--i:4"><label for="p5"><i>5</i>القيود</label><textarea id="p5" rows="1">نص قليل في كل شريحة، بالعربية الفصحى البسيطة، وألوان هادئة.</textarea><small>الألوان، اللغة، الطول.. وما لا تريده</small></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn2 g" type="button" id="pClear">ابدأ من الصفر</button><button class="btn2 g" type="button" id="pReset">أعد المثال</button></div>
+</div>
+<div class="pout st" style="--i:2" aria-live="polite"><div class="row"><span class="lab">طلبك الجاهز</span><div class="score" id="pScore"><span></span><span></span><span></span><span></span><span></span></div></div><p id="pOut"></p><div class="row"><button class="btn2 l" type="button" data-copy="pOut">انسخ الطلب</button><span id="pHint" style="color:#AEB8BE;font-size:14px"></span></div></div>
+</div></div>
+
+<div class="blk item fx-tilt"><div class="bh"><h3>مقارنة.. <em>والفرق في النتيجة</em></h3></div><div class="body">
+<div class="seg st" role="group" aria-label="نوع الطلب"><button type="button" aria-pressed="false" data-v="weak">طلب ضعيف</button><button type="button" aria-pressed="true" data-v="strong">طلب قوي</button></div>
+<div class="cmp st" style="--i:1" id="w-cmp">
+<div class="card" data-show="strong" style="border-color:var(--teal)"><span class="tag" style="margin-bottom:12px">طلب قوي</span><p>«<b class="hl">أنت مربٍّ خبير في تعليم الشباب.</b> <b>أعدّ لي عرضًا تقديميًا من ٨ شرائح عن الخشوع في الصلاة،</b> <b class="hl">لطلاب بعمر ١٥–١٨ في مخيم شبابي.</b> <b>ابدأ بسؤال يشدّ الانتباه، واختم بتحدٍّ عملي لأسبوع.</b> <b class="hl">نص قليل في كل شريحة، بالعربية الفصحى البسيطة، وألوان هادئة.</b>»</p><div class="chips"><span>الدور</span><span>المهمة</span><span>السياق</span><span>الشكل</span><span>القيود</span></div></div>
+<div class="card" data-show="weak" hidden style="border-style:dashed"><span class="tag" style="margin-bottom:12px;background:#E0E5E8;color:#46525C">طلب ضعيف</span><p style="font-size:clamp(24px,3vw,36px);font-weight:600;color:#46525C">«اعمل لي عرض عن الصلاة.»</p></div>
+<div class="card res2" data-show="strong"><small class="mut">النتيجة</small><b class="hl">عرض دقيق.. مطابق لما تريد.</b></div>
+<div class="card res2" data-show="weak" hidden><small class="mut">النتيجة</small><b style="color:#46525C">تخمين.. ونتيجة عامة.</b></div>
+</div></div></div>
+
+<div class="blk item fx-clip"><div class="body g2">
+<div class="card st"><span class="tag">أعطِه مثالًا</span><h4 style="font-size:clamp(24px,2.8vw,34px);margin:14px 0 10px">صورة واحدة <span class="hl">تغني عن مئة وصف.</span></h4><div class="pts"><div><i>١</i><span>ارفع لقطة لتصميم أعجبك: «بنفس هذا الأسلوب.. لكن بألواني ومحتواي».</span></div><div><i>٢</i><span>الصق نصًا كتبته أنت: «اكتب بأسلوبي هذا».</span></div></div></div>
+<div class="card st" style="--i:1"><span class="tag">التحسين بالحوار</span><h4 style="font-size:clamp(24px,2.8vw,34px);margin:14px 0 14px">لا تبدأ من الصفر.. <span class="hl">عدّل!</span></h4><div class="bubs"><p class="st" style="--i:2">«الشريحة ٣ مزدحمة، قسّمها إلى شريحتين.»</p><p class="st" style="--i:4">«الألوان باهتة، اجعلها أكثر حيوية.»</p><p class="st" style="--i:6">«النبرة رسمية جدًا، اجعلها أقرب للشباب.»</p></div></div>
+</div></div>
+
+<div class="blk item fx-clip"><div class="bh"><h3>أخطاء <em>شائعة</em></h3></div><div class="body"><div class="g2 mist">
+<div class="card st"><span class="ic" style="background:#E6EAEC;color:#7A858D"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg></span><b>الطلب المبهم بلا جمهور</b></div>
+<div class="card st" style="--i:1"><span class="ic" style="background:#E6EAEC;color:#7A858D"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg></span><b>كل شيء في رسالة واحدة ضخمة</b></div>
+<div class="card dk st" style="--i:2"><span class="ic lime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg></span><span><b>الثقة العمياء بالمعلومات</b><br><span class="mut">خصوصًا الآيات والأحاديث</span></span></div>
+<div class="card st" style="--i:3"><span class="ic" style="background:#E6EAEC;color:#7A858D"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg></span><b>الاستسلام بعد أول نتيجة</b></div>
+</div><div class="strip st" style="--i:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg>اطلب من Claude أن يذكر مصدر كل نص.. ثم تحقّق منه بنفسك.</div></div></div>
+
+<div class="blk item fx-clip"><div class="body app" data-app="a2">
+<div class="hd"><div class="row"><span class="tag l">✓ تطبيق ٢</span><span class="tag">١٠ دقائق</span></div><h4>لخّص <span class="hl">مادتك</span></h4><div class="bar"><i></i></div></div>
+<div class="chk">
+<label class="st"><input type="checkbox"><span><b>داخل مشروعك <span class="hl">Project</span>، اكتب طلبًا <span class="hl">Prompt</span> بالمعادلة الخماسية.</b><small>الدور + السياق + المهمة + الشكل + القيود</small></span></label>
+<label class="st" style="--i:1"><input type="checkbox"><span><b>لخّص الملف الذي رفعته.. في صفحة واحدة.</b></span></label>
+<label class="st" style="--i:2"><input type="checkbox"><span><b>عدّل عليه مرتين على الأقل.</b><small>هذا الملخص سيصبح مادة عرضك التقديمي في المحور القادم.</small></span></label>
+</div></div></div>
+
+<div class="blk item fx-clip"><div class="body brk">
+<div class="st"><span style="font-weight:600;color:#2E3A12">نأخذ نفَسًا..</span><br><b>استراحة ١٥ دقيقة</b></div>
+<span class="tag d st" style="--i:1;font-size:18px;padding:10px 22px">نعود الساعة ٦:٥٠</span>
+<div class="clk st" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path class="hand" d="M12 12V6"/><path d="M12 12l3 2"/></svg></div>
+</div></div>
+</div></section>
+
+<section class="ch" id="ch3"><div class="wrap">
+<div class="ch-head rv"><div class="txt"><span class="k">المحور الثالث · ٦٥ دقيقة</span><h2>إمكانيات Claude عمليًا</h2><p>أربعة منتجات حقيقية في يدك.. من الأسهل إلى الأصعب.</p><span class="out">المخرَج: كاروسيل + عرض + موقع + فيديو</span></div><div class="big">03</div></div>
+
+<div class="blk item fx-flip"><div class="bh"><h3>من السؤال.. <em>إلى الإنتاج</em></h3><p>يظهر المنتج في نافذة جانبية <span class="lat">Artifact</span>: افتحه.. نزّله.. شارك رابطه.</p></div><div class="body">
+<div class="tabs st" role="tablist" aria-label="المنتجات" data-tabs>
+<button class="tab" role="tab" aria-selected="true" aria-controls="x1" id="tx1">١ · كاروسيل إنستقرام</button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="x2" id="tx2">٢ · عرض تقديمي</button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="x3" id="tx3">٣ · موقع تفاعلي</button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="x4" id="tx4">٤ · موشن جرافيك</button>
+</div>
+<div class="prodp st" style="--i:1" role="tabpanel" id="x1" aria-labelledby="tx1">
+<div><div class="steps"><div class="sp"><i>01</i><div><b>ضع النص الذي كتبته للكاروسيل.</b><small>تفسير · حكمة · محتوى تعليمي غير مرتّب</small></div></div><div class="sp"><i>02</i><div><b>الصق الأمر الجاهز.</b><small>منشور من عدة صفحات: غلاف جذّاب ← محتوى مقسّم ← دعوة للتفاعل</small></div></div><div class="sp"><i>03</i><div><b>نزّل الملف PDF و PNG.. وجاهز للنشر!</b></div></div></div>
+<div class="vis"><div class="fan"><img src="ad-3.webp" alt="صفحة من إعلان الدورة" loading="lazy"><img src="ad-2.webp" alt="صفحة من إعلان الدورة" loading="lazy"><img src="ad-1.webp" alt="غلاف إعلان الدورة" loading="lazy"></div></div></div>
+<div class="prompt"><span class="lab">الأمر الجاهز</span><p id="q1">«صمّم هذا الكلام على شكل كاروسيل للإنستقرام بالمقاس الطولي، واستفد من الملفات المرجعية في اختيار الألوان والخطوط وأسلوب الكلام. صدّر الملف بصيغة PDF و PNG، وأضف اسم الحساب تحت كل شريحة وأيضًا رقم كل صفحة، واختر عنوانًا جميلًا للكاروسيل. استخدم <em>MCP تراث</em> لنصوص القرآن والسنة وأقوال الأئمة.»</p><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="btn2 l" type="button" data-copy="q1">انسخ الأمر</button><span class="tip">أو اطلب أول شريحتين فقط، ثم أعطه الموافقة أو التعديلات.. ليُكمل الباقي.</span></div></div>
+</div>
+<div class="prodp" role="tabpanel" id="x2" aria-labelledby="tx2" hidden>
+<div><div class="steps"><div class="sp"><i>01</i><div><b>الصق الطلب الجاهز مع ملخصك.</b></div></div><div class="sp"><i>02</i><div><b>عدّل شريحتين على الأقل بالطلب.</b><small>«غيّر الشريحة ٤».. «اجعل الألوان أهدأ»</small></div></div><div class="sp"><i>03</i><div><b>صدِّره بصيغة PowerPoint أو PDF.</b></div></div></div>
+<div class="vis"><div class="chain"><div class="node"><b>PDF أو ملخص</b></div><span class="arr">←</span><div class="node t"><b class="lat">Claude</b></div><span class="arr">←</span><div class="node"><b>عرض جاهز</b></div><span class="arr">←</span><div class="node l"><b class="lat">PowerPoint · PDF</b></div></div></div></div>
+<div class="prompt"><span class="lab">الطلب الجاهز</span><p id="q2">«حوّل هذا الملخص إلى عرض تقديمي من ٨–١٠ شرائح بالعربية. الجمهور: <em>[الفئة]</em>. فكرة واحدة في كل شريحة، وشريحة نشاط تفاعلي في المنتصف، وشريحة خلاصة في النهاية. <em>اكتب ملاحظات المقدّم لكل شريحة.</em>»</p><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="btn2 l" type="button" data-copy="q2">انسخ الطلب</button><span class="tip">«ملاحظات المقدّم».. ميزة يغفل عنها كثيرون، وتوفّر وقت التحضير.</span></div></div>
+</div>
+<div class="prodp" role="tabpanel" id="x3" aria-labelledby="tx3" hidden>
+<div><div class="steps"><div class="sp"><i>01</i><div><b>الصق الطلب الجاهز بموضوع درسك.</b></div></div><div class="sp"><i>02</i><div><b>جرّب الاختبار والوضع الليلي بنفسك.</b></div></div><div class="sp"><i>03</i><div><b>أرسل الرابط لجارك.. ليجرّبه!</b><small>أفكار أخرى: مسابقات ثقافية · سين جيم · عرض تقديمي بنظام موقع · ملخص لمقطع يوتيوب</small></div></div></div>
+<div class="vis"><div class="browser"><div class="bt"><i></i><i></i><i></i></div><div class="bc"><b>درس: الرزق والأجل</b><details class="acc"><summary>القسم الأول</summary><p>اضغط لتفتح.. هكذا تبدو الأقسام القابلة للفتح.</p></details><details class="acc"><summary>القسم الثاني</summary><p>وهذا قسم آخر من الدرس.</p></details><div class="qz">اختبار: ٥ أسئلة ← نتيجتك</div></div></div></div></div>
+<div class="prompt"><span class="lab">الطلب الجاهز</span><p id="q3">«ابنِ لي صفحة ويب تفاعلية بالعربية <em>(من اليمين لليسار)</em> لدرس <em>[الموضوع]</em>: مقدمة قصيرة، ٢–٣ أقسام قابلة للفتح، واختبار من ٥ أسئلة يُظهر النتيجة في النهاية. تصميم <em>مريح للجوال</em>، وزر للوضع الليلي.»</p><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="btn2 l" type="button" data-copy="q3">انسخ الطلب</button><span class="tip">بعد النتيجة: انشر الصفحة، وشارك رابطها مع طلابك.</span></div></div>
+</div>
+<div class="prodp" role="tabpanel" id="x4" aria-labelledby="tx4" hidden>
+<div><div class="steps"><div class="sp"><i>01</i><div><b>أرفق تصميم كاروسيل اعتمدته مسبقًا.</b><small>ليأخذ منه ألوانك وخطوطك</small></div></div><div class="sp"><i>02</i><div><b>أرسل له رسالة صوتية.</b><small>حتى لو كانت ارتجالية بلا تحضير</small></div></div><div class="sp"><i>03</i><div><b>اكتب الأمر الجاهز.</b></div></div></div>
+<div class="vis"><div class="mphone"><span>٣ أفكار عن الموضوع</span><span>١ · الفكرة الأولى</span><span>٢ · الفكرة الثانية</span><span>٣ · الفكرة الثالثة</span></div></div></div>
+<div class="prompt"><span class="lab">الأمر الجاهز</span><p id="q4">«حوّل هذا الصوت لڤيديو موشن جرافيك بالمقاس الطولي للإنستقرام (ريل)، احذف التقطيعات والترددات والجمل المكررة، وحوّل الكلام الذي في الرسالة الصوتية من اللغة العامية إلى اللغة العربية الفصحى. استخدم <em>MCP تراث</em> لنصوص القرآن والسنة.»</p><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="btn2 l" type="button" data-copy="q4">انسخ الأمر</button><span class="tip">الأبطأ في التوليد.. إن ضاق الوقت فجرّبه في البيت.</span></div></div>
+</div>
+</div></div>
+
+<div class="blk item fx-flip"><div class="bh"><h3>تطبيقات <em>المحور</em></h3><p>علّم كل خطوة تنجزها.. يحفظ هذا الجهاز تقدّمك.</p></div><div class="body g3">
+<div class="app st" data-app="a3" style="display:flex;flex-direction:column"><div class="hd"><div class="row"><span class="tag l">✓ تطبيق ٣</span><span class="tag">١٠ د</span></div><h4 style="font-size:24px">كاروسيل.. <span class="hl">من نصّك</span></h4><div class="bar"><i></i></div></div><div class="chk"><label><input type="checkbox"><span><b>ضع نصّك.</b></span></label><label><input type="checkbox"><span><b>الصق الأمر الجاهز.</b></span></label><label><input type="checkbox"><span><b>نزّل PDF و PNG.</b></span></label></div></div>
+<div class="app st" style="--i:1;display:flex;flex-direction:column" data-app="a4"><div class="hd"><div class="row"><span class="tag l">✓ تطبيق ٤</span><span class="tag">١٥ د</span></div><h4 style="font-size:24px">ملخصك.. <span class="hl">عرضًا تقديميًا</span></h4><div class="bar"><i></i></div></div><div class="chk"><label><input type="checkbox"><span><b>الصق الطلب مع ملخصك.</b></span></label><label><input type="checkbox"><span><b>عدّل شريحتين بالطلب.</b></span></label><label><input type="checkbox"><span><b>صدِّره PowerPoint أو PDF.</b></span></label></div></div>
+<div class="app st" style="--i:2;display:flex;flex-direction:column" data-app="a5"><div class="hd"><div class="row"><span class="tag l">✓ تطبيق ٥</span><span class="tag">١٥ د</span></div><h4 style="font-size:24px">موقع تفاعلي <span class="hl">لمادتك</span></h4><div class="bar"><i></i></div></div><div class="chk"><label><input type="checkbox"><span><b>الصق الطلب بموضوع درسك.</b></span></label><label><input type="checkbox"><span><b>جرّب الاختبار والوضع الليلي.</b></span></label><label><input type="checkbox"><span><b>أرسل الرابط لجارك.</b></span></label></div></div>
+</div></div>
+</div></section>
+
+<section class="ch" id="ch4"><div class="wrap">
+<div class="ch-head rv"><div class="txt"><span class="k">المحور الرابع · ٢٠ دقيقة</span><h2>قوالبك الاحترافية الخاصة</h2><p>الهدف: أن تشبه تصاميمُك هويتَك أنت.. لا المنتشر في وسائل التواصل.</p><span class="out">المخرَج: دليل هوية شخصي</span></div><div class="big">04</div></div>
+
+<div class="blk item fx-flip"><div class="bh"><h3>لماذا تحتاج <em>قالبًا؟</em></h3><p>جرّب المفتاح.</p></div><div class="body tt" id="w-tt">
+<div class="sq st"><i></i><i></i><i></i></div>
+<div class="st" style="--i:1"><div class="seg" role="group" aria-label="القالب"><button type="button" aria-pressed="true" data-t="off">بدون قالب</button><button type="button" aria-pressed="false" data-t="on">مع قالب</button></div><p class="say" id="w-say">كل تصميم بشكل مختلف.. وشرح من الصفر كل مرة.</p></div>
+</div></div>
+
+<div class="blk item fx-flip"><div class="bh"><h3>مكوّنات <em>دليل الهوية</em></h3></div><div class="body"><div class="g5 ids">
+<div class="card hov st"><div class="sw"><i style="background:#18799A"></i><i style="background:#C3E66E"></i><i style="background:#F3F5F5;border:1.5px solid #C9D2D7"></i></div><b>الألوان</b><p>أساسي + ثانوي + خلفية، بأكوادها إن أمكن.</p></div>
+<div class="card hov st" style="--i:1"><div class="sw" style="font-size:34px;font-weight:700;color:var(--teal)">Aa أ</div><b>الخطوط</b><p>خط للعناوين + خط للنصوص.</p></div>
+<div class="card hov st" style="--i:2"><div class="sw"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span></div><b>الأسلوب</b><p>بسيط؟ فخم؟ شبابي؟ تراثي؟</p></div>
+<div class="card hov st" style="--i:3"><div class="sw"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg></span></div><b>الثوابت</b><p>الشعار، اسم الحساب، ومكانه في التصميم.</p></div>
+<div class="card hov st" style="--i:4"><div class="sw"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span></div><b>النبرة</b><p>كيف تخاطب جمهورك؟</p></div>
+</div><div class="strip st" style="--i:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 22h4M15.1 14c.2-1 .7-1.7 1.4-2.5A4.7 4.7 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.8 1.2 1.5 1.4 2.5"/></svg>لا تعرف ألوانك؟ ارفع شعارك أو صورة تعجبك.. واطلب من Claude استخراج لوحة ألوان منها.</div></div></div>
+
+<div class="blk item fx-blur"><div class="bh"><h3>أين تحفظ <em>قالبك؟</em></h3></div><div class="body g3">
+<div class="card hov st" style="border-color:var(--teal)"><span class="tag l">ابدأ هنا</span><h4 style="font-size:22px;margin:12px 0 6px">تعليمات المشروع <span class="hl lat">Project Instructions</span></h4><p class="mut" style="margin:0">كل ما تصنعه داخل المشروع يلتزم بها.</p></div>
+<div class="card hov st" style="--i:1"><span class="tag">للمتقدّمين</span><h4 style="font-size:22px;margin:12px 0 6px">المهارات <span class="hl lat">Skills</span></h4><p class="mut" style="margin:0">قالب يعمل في أي محادثة.</p></div>
+<div class="card hov st" style="--i:2"><span class="tag">سريع</span><h4 style="font-size:22px;margin:12px 0 6px">تصميم مرجعي <span class="hl lat">Reference</span></h4><p class="mut" style="margin:0">ارفع أفضل تصميم لك وقل: «على نفس هذا النمط».</p></div>
+</div></div>
+
+<div class="blk item fx-blur"><div class="body app" data-app="a6">
+<div class="hd"><div class="row"><span class="tag l">✓ تطبيق ٦</span><span class="tag">١٥ دقيقة</span></div><h4>ابنِ <span class="hl">قالبك</span></h4><div class="bar"><i></i></div>
+<div class="prompt" style="padding:18px"><span class="lab">اطلب من Claude</span><p id="q6" style="font-size:16px">«ساعدني أبني دليل هوية بصرية لحسابي. <em>اسألني أسئلة واحدًا تلو الآخر.</em>»</p><button class="btn2 l" type="button" data-copy="q6" style="align-self:flex-start">انسخ الطلب</button></div></div>
+<div class="chk">
+<label class="st"><input type="checkbox"><span><b>اطلب من Claude بناء دليل هويتك.. بالأسئلة.</b></span></label>
+<label class="st" style="--i:1"><input type="checkbox"><span><b>انسخ الدليل الناتج إلى تعليمات المشروع <span class="hl lat">Project Instructions</span>.</b></span></label>
+<label class="st" style="--i:2"><input type="checkbox"><span><b>أعد طلب الكاروسيل بسطر واحد: «كاروسيل عن [الموضوع]»</b><small>..ولاحظ الفرق!</small></span></label>
+</div></div></div>
+</div></section>
+
+<section class="ch" id="ch5"><div class="wrap">
+<div class="ch-head rv"><div class="txt"><span class="k">١٥ دقيقة</span><h2>الختام</h2><p>معرض الأعمال، وما بعد الدورة.</p></div><div class="big">05</div></div>
+
+<div class="blk item fx-blur"><div class="body gal">
+<span class="tag l st">معرض الأعمال</span>
+<h4 class="st" style="--i:1;margin-top:14px">شاركنا <span class="hl">ما صنعت!</span></h4>
+<div class="chips st" style="--i:2"><span>كاروسيل</span><span>عرض تقديمي</span><span>موقع تفاعلي</span><span>موشن جرافيك</span><span>قالبك</span></div>
+<p class="mut st" style="--i:3;margin-top:18px;font-size:19px">ما الطلب الذي غيّر النتيجة أكثر؟</p>
+</div></div>
+
+<div class="blk item fx-blur"><div class="bh"><h3>قبل الدورة.. <em>وبعدها</em></h3></div><div class="body ba">
+<div class="c"><h4 class="mut st">قبل الدورة</h4><div class="it st" style="--i:1">معلومات عامة</div><div class="it st" style="--i:2">مهارات حُمّلت دون الاستفادة منها</div></div>
+<div class="mid st" style="--i:3">←</div>
+<div class="c af"><h4 class="hl st" style="--i:4">بعد الدورة</h4><div class="it st" style="--i:5">٤ منتجات حقيقية بيدك</div><div class="it st" style="--i:6">قالب شخصي بهويتك</div><div class="it st" style="--i:7">معادلة طلب تعمل في كل مرة</div></div>
+</div></div>
+
+<div class="blk item fx-up"><div class="bh"><h3>خطوتك <em>القادمة</em></h3></div><div class="body nx">
+<div class="card n1 st"><span class="tag" style="align-self:flex-start">هذا الأسبوع</span><h4>منتج واحد حقيقي</h4><p class="mut" style="margin:0">لعملك أو لحسابك.</p></div>
+<div class="card n2 st" style="--i:1"><span class="tag" style="align-self:flex-start">هذا الشهر</span><h4>مشروع <span class="hl lat">Project</span> لكل مادة</h4><p class="mut" style="margin:0">أو لكل نشاط دائم عندك.</p></div>
+<div class="card dk n3 st" style="--i:2"><span class="tag l" style="align-self:flex-start">المستوى التالي</span><h4>المهارات <span style="color:var(--lime)">Skills</span> و<span style="color:var(--lime)">Claude Code</span></h4></div>
+</div></div>
+</div></section>
+
+</main>
+
+<section class="end" id="end">
+<div class="wrap">
+<h2>نلتقي يوم الأحد.. <em>ونصنع معًا.</em></h2>
+<p>١٣ ديسمبر ٢٠٢٦ · ٥:٣٠ حتى ٨:٣٠ مساءً · مركز شباب المحرق النموذجي · الاشتراك ٢٠ دينار بحريني</p>
+<div class="w-row"><a class="btn btn-lime" href="https://claude.ai/artifact/23DvTuojJU3VnQY4CoQChb" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>شاهد العرض</a><a class="btn btn-ghost" href="training.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>ملف التدريب PDF</a><a class="btn btn-ghost" href="https://claude.ai/artifact/LmBhNhqd2JQKcFhZgdnjso" target="_blank" rel="noopener">العرض المتحرك</a><a class="btn btn-ghost" href="#top">العودة إلى البداية</a></div>
+<div class="foot"><b class="lat">@abdulla_7amdan</b><span>هذا الموقع والعرض والإعلان صُمّمت كلها عن طريق Claude.</span></div>
+</div>
+</section>
+
+<script>
+{
+const ICONS={};
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root=document.documentElement;
+root.lang='ar';
+
+const frames=[...document.querySelectorAll('.frame')];
+const fit=()=>{const f=frames[0];if(f)root.style.setProperty('--s',f.clientWidth/1920)};
+const ro=new ResizeObserver(fit);frames[0]&&ro.observe(frames[0]);fit();
+
+const paintIcons=()=>{
+document.querySelectorAll('.scene x-icon').forEach(el=>{
+if(el.dataset.done)return;const n=el.getAttribute('name');if(!ICONS[n])return;
+const cs=getComputedStyle(el);
+el.innerHTML='<svg width="'+parseFloat(cs.width)+'" height="'+parseFloat(cs.height)+'" viewBox="0 0 24 24" fill="none" stroke="'+cs.color+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ICONS[n]+'</svg>';
+el.dataset.done='1'});
+document.querySelectorAll('.scene x-shape[kind=arrow-left]').forEach(el=>{
+if(el.dataset.done)return;const cs=getComputedStyle(el),w=parseFloat(cs.width),h=parseFloat(cs.height),f=cs.backgroundColor,hw=w*.4;
+el.style.background='transparent';
+el.innerHTML='<svg width="'+w+'" height="'+h+'"><polygon fill="'+f+'" points="0,'+h/2+' '+hw+',0 '+hw+','+h*.3+' '+w+','+h*.3+' '+w+','+h*.7+' '+hw+','+h*.7+' '+hw+','+h+'"/></svg>';
+el.dataset.done='1'});
+};
+
+const io=new IntersectionObserver(es=>{es.forEach(en=>{
+if(!en.isIntersecting)return;
+const el=en.target;el.classList.add('in');
+const sec=el.querySelector('.scene>section');
+if(sec)setTimeout(()=>sec.classList.add('play'),reduce?0:420);
+io.unobserve(el);
+})},{threshold:.16,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.item,.ch-head.rv').forEach(el=>io.observe(el));
+
+const nav=document.getElementById('w-nav'),prog=document.getElementById('w-prog');
+const onScroll=()=>{
+const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+prog.style.width=(h>0?y/h*100:0)+'%';
+nav.classList.toggle('solid',y>innerHeight*.6);
+};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const links=[...document.querySelectorAll('#w-links a')];
+const chs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const spy=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}})},{rootMargin:'-45% 0px -50% 0px'});
+chs.forEach(c=>spy.observe(c));
+
+const art=document.getElementById('w-art');
+if(!reduce&&matchMedia('(pointer:fine)').matches){
+document.querySelector('.hero').addEventListener('pointermove',e=>{
+const r=art.getBoundingClientRect();
+art.style.setProperty('--mx',((e.clientX-(r.left+r.width/2))/r.width).toFixed(3));
+art.style.setProperty('--my',((e.clientY-(r.top+r.height/2))/r.height).toFixed(3));
+});
+}
+
+if(!reduce){document.querySelectorAll('[data-count]').forEach((el,k)=>{
+const to=+el.dataset.count;let v=0;el.textContent=ar(0);
+setTimeout(()=>{const t=setInterval(()=>{v++;el.textContent=ar(v);if(v>=to)clearInterval(t)},160)},900+k*150);
+})}
+
+
+const FX=['up','right','zoom','tilt','clip','flip','blur'];
+document.querySelectorAll('[data-tabs]').forEach(list=>{
+const tabs=[...list.querySelectorAll('[role=tab]')];
+const show=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})};
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>show(t));t.addEventListener('keydown',e=>{const d=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0;if(!d)return;e.preventDefault();const n=tabs[(i+d+tabs.length)%tabs.length];show(n);n.focus()})});
+show(tabs[0]);
+});
+const copyText=async(text,b)=>{const old=b.textContent;let ok=false;
+try{await navigator.clipboard.writeText(text);ok=true}catch(e){try{const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e2){}}
+b.textContent=ok?'تم النسخ ✓':'حدّد النص وانسخه';b.classList.toggle('ok',ok);setTimeout(()=>{b.textContent=old;b.classList.remove('ok')},1800)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const el=document.getElementById(b.dataset.copy);if(el)copyText(el.textContent.trim(),b)});
+const pids=['p1','p2','p3','p4','p5'];
+if(document.getElementById('p1')){
+const ex=pids.map(i=>document.getElementById(i).value);
+const out=document.getElementById('pOut'),hint=document.getElementById('pHint');
+const dots=[...document.querySelectorAll('#pScore span')];
+const names=['الدور','السياق','المهمة','الشكل','القيود'];
+const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};
+const build=()=>{const v=pids.map(i=>document.getElementById(i).value.trim());const parts=v.filter(Boolean);
+out.textContent=parts.length?'«'+parts.join(' ')+'»':'اكتب عناصر المعادلة.. وسيظهر طلبك هنا.';
+dots.forEach((d,i)=>d.classList.toggle('on',!!v[i]));const miss=names.filter((n,i)=>!v[i]);hint.textContent=miss.length?'ينقصه: '+miss.join('، '):'طلب مكتمل العناصر'};
+pids.forEach(i=>{const t=document.getElementById(i);t.addEventListener('input',()=>{grow(t);build()});requestAnimationFrame(()=>grow(t))});
+document.getElementById('pClear').addEventListener('click',()=>{pids.forEach(i=>{const t=document.getElementById(i);t.value='';grow(t)});build();document.getElementById('p1').focus()});
+document.getElementById('pReset').addEventListener('click',()=>{pids.forEach((i,k)=>{const t=document.getElementById(i);t.value=ex[k];grow(t)});build()});
+build();}
+document.querySelectorAll('.who .card').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.querySelector('small').textContent=on?'نعم، أنا منهم ✓':'أنا منهم؟'}));
+const tour=document.getElementById('w-tour');
+if(tour){const hl=h=>{tour.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.h===h));document.querySelectorAll('.hs').forEach(s=>s.classList.toggle('on',s.dataset.h===h))};
+tour.querySelectorAll('button').forEach(b=>{b.addEventListener('click',()=>hl(b.dataset.h));b.addEventListener('mouseenter',()=>hl(b.dataset.h));b.addEventListener('focus',()=>hl(b.dataset.h))});hl('1');}
+const cmp=document.getElementById('w-cmp');
+document.querySelectorAll('.seg [data-v]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.v;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cmp.querySelectorAll('[data-show]').forEach(c=>c.hidden=c.dataset.show!==v)}));
+const tt=document.getElementById('w-tt'),say=document.getElementById('w-say');
+document.querySelectorAll('.seg [data-t]').forEach(b=>b.addEventListener('click',()=>{const on=b.dataset.t==='on';b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));tt.classList.toggle('on',on);say.innerHTML=on?'هوية واحدة يعرفك بها جمهورك.. <span class="hl">وطلب من سطر واحد.</span>':'كل تصميم بشكل مختلف.. وشرح من الصفر كل مرة.'}));
+let tAuto=setInterval(()=>{if(!tt)return;const r=tt.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){const nxt=tt.querySelector('[data-t]:not([aria-pressed=true])');nxt&&nxt.click()}},3200);
+tt&&tt.addEventListener('click',()=>clearInterval(tAuto));
+document.querySelectorAll('[data-app]').forEach(a=>{const key='cc3-'+a.dataset.app;const boxes=[...a.querySelectorAll('input[type=checkbox]')];const bar=a.querySelector('.bar i');
+let s=[];try{s=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
+boxes.forEach((b,i)=>b.checked=!!s[i]);
+const draw=()=>{const n=boxes.filter(b=>b.checked).length;if(bar)bar.style.width=(n/boxes.length*100)+'%';boxes.forEach(b=>b.closest('label').classList.toggle('done',b.checked))};
+boxes.forEach(b=>b.addEventListener('change',()=>{try{localStorage.setItem(key,JSON.stringify(boxes.map(x=>x.checked)))}catch(e){}draw()}));draw()});
+
+const boot=()=>{paintIcons();fit()};
+document.fonts&&document.fonts.ready?document.fonts.ready.then(boot,boot):boot();
+}
+</script>
+
+</body>
+</html>
