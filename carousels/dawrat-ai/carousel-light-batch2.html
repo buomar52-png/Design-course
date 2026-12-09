@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>دورة الذكاء الاصطناعي — نهاري</title>
+<style>
+@font-face{font-family:"Orn";src:url(f/amiri-quran-arabic-400-normal.woff2);unicode-range:U+FD3E-FD3F,U+FDFA,U+FDFD}
+@font-face{font-family:"PlexLat";src:url(f/plex-r.ttf);font-weight:400;unicode-range:U+0000-00FF}
+@font-face{font-family:"PlexLat";src:url(f/plex-sb.ttf);font-weight:600 700;unicode-range:U+0000-00FF}
+@font-face{font-family:"Plex";src:url(f/ibm-plex-sans-arabic-arabic-300-normal.woff2);font-weight:300}
+@font-face{font-family:"Plex";src:url(f/ibm-plex-sans-arabic-arabic-400-normal.woff2);font-weight:400}
+@font-face{font-family:"Plex";src:url(f/ibm-plex-sans-arabic-arabic-500-normal.woff2);font-weight:500}
+@font-face{font-family:"Plex";src:url(f/ibm-plex-sans-arabic-arabic-600-normal.woff2);font-weight:600}
+@font-face{font-family:"Plex";src:url(f/ibm-plex-sans-arabic-arabic-700-normal.woff2);font-weight:700}
+
+:root{
+  --bg:#f4f6f5; --bg2:#ffffff; --line:rgba(14,44,58,.055);
+  --text:#0f1316; --muted:#5f6970; --dim:#8a939a;
+  --blue:#1a7d9e; --sky:#65bdd5; --lime:#c4e773; --limeD:#4d7410; --olive:#c4e773; --card:#ffffff; --border:#e2e7ea; --soft:#3a4249;
+}
+@page{size:1080px 1350px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{font-family:"Orn","PlexLat","Plex",sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
+
+.slide{
+  width:1080px;height:1350px;position:relative;overflow:hidden;page-break-after:always;
+  background:
+    radial-gradient(circle 620px at 100% 0%, rgba(101,189,213,.20), transparent 70%),
+    radial-gradient(circle 560px at 0% 100%, rgba(196,231,115,.22), transparent 70%),
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0/54px 54px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0/54px 54px,
+    var(--bg);
+  display:flex;flex-direction:column;padding:120px 110px 0;
+}
+.slide:last-child{page-break-after:auto}
+
+/* header */
+.head{display:flex;align-items:center;gap:18px;font-size:28px;font-weight:500;color:var(--muted)}
+.head::before{content:"";width:5px;height:40px;background:var(--blue);border-radius:3px}
+.count{margin-inline-start:auto;font-size:24px;color:var(--dim);font-weight:400;letter-spacing:.04em}
+
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:60px}
+
+p.t{font-size:58px;line-height:1.75;font-weight:400;text-align:right}
+p.t + p.t{margin-top:28px}
+p.s{font-size:44px;line-height:1.8;font-weight:400;color:var(--soft)}
+b{font-weight:700;color:var(--blue)}
+.lime{color:var(--text);font-weight:700;background:linear-gradient(transparent 56%,rgba(196,231,115,.85) 56%,rgba(196,231,115,.85) 90%,transparent 90%);padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+.tag{align-self:flex-start;display:inline-block;background:var(--lime);color:#1c2806;
+  font-size:40px;font-weight:700;padding:10px 30px 16px;border-radius:12px;margin-bottom:56px}
+
+.verse{text-align:center;margin:64px 0 0}
+.verse .v{font-size:56px;line-height:1.95;font-weight:500;color:var(--text)}
+.verse .br{color:var(--blue);font-size:60px}
+.verse .ref{margin-top:14px;font-size:28px;color:var(--muted)}
+
+.note{margin-top:70px;background:var(--card);border:1px solid var(--border);border-radius:28px;padding:44px 52px;box-shadow:0 8px 0 0 #e3e9ec}
+.note .lbl{font-size:28px;color:var(--blue);font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:14px}
+.note .lbl::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--lime)}
+.note p{font-size:44px;line-height:1.7}
+.note .src{font-size:26px;color:var(--muted);margin-top:18px}
+
+.hadith{margin-top:60px;border-inline-start:6px solid #9fcb3c;padding:16px 44px 20px;background:linear-gradient(270deg,rgba(196,231,115,.28),rgba(196,231,115,0));border-radius:0 18px 18px 0}
+.hadith p{font-size:52px;line-height:1.85;font-weight:500}
+.hadith .ref{font-size:28px;color:var(--muted);margin-top:12px}
+
+.foot{height:120px;display:flex;align-items:center;justify-content:center;font-family:"PlexLat";font-size:26px;color:var(--dim);letter-spacing:.02em;position:relative}
+.swipe{position:absolute;left:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:12px;font-family:"Plex";font-size:24px;color:var(--muted)}
+.swipe svg{width:40px;height:40px}
+.send{position:absolute;left:0;top:50%;transform:translateY(-55%);width:84px;height:84px}
+
+/* cover */
+.cover .body{justify-content:flex-start;padding-top:40px;padding-bottom:40px}
+.cover .kicker{font-size:34px;color:var(--lime);font-weight:600;margin-bottom:10px}
+.cover h1{font-size:176px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.cover h1 span{color:var(--blue)}
+.cover .rule{width:140px;height:6px;background:var(--blue);border-radius:3px;margin:46px 0 46px}
+.cover .sub{font-size:50px;line-height:1.7;color:#c9cdd2;font-weight:400}
+.ring{position:absolute;left:-250px;bottom:150px;width:600px;height:600px;transform:rotate(180deg)}
+
+.cover h1.ct{font-size:112px;line-height:1.45;font-weight:700}
+.cover h1.ct span{font-size:170px;line-height:1.15;color:var(--blue);display:inline-block;margin:6px 0}
+.cover h1.ct em{display:block;margin-top:-6px;font-style:normal;font-size:52px;font-weight:500;color:var(--muted)}
+.big-q{font-size:200px;line-height:1;color:var(--blue);opacity:.18;font-family:"Plex";position:absolute;top:150px;left:100px}
+.ice{position:absolute;left:50px;top:500px;width:330px;height:330px}
+.kk{display:inline-block;align-self:flex-start;font-size:32px;font-weight:600;color:#1c2806;background:var(--lime);padding:8px 26px 14px;border-radius:999px;margin-bottom:30px}
+.cv2 h1{font-size:116px;line-height:1.3;font-weight:700}
+.cv2 h1 span{color:var(--blue)}
+.cv2 .sub{font-size:40px;color:var(--soft);margin-top:24px;line-height:1.6}
+.ax{display:flex;flex-direction:column;gap:24px;margin-top:40px}
+.axi{display:flex;gap:30px;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-radius:28px;padding:30px 38px 34px;box-shadow:0 8px 0 0 #e3e9ec}
+.axi .n{font-family:"PlexLat";font-weight:600;font-size:30px;color:var(--blue);background:rgba(101,189,213,.16);border-radius:16px;min-width:74px;height:74px;display:flex;align-items:center;justify-content:center;flex:none}
+.axi .h{font-size:44px;font-weight:700;line-height:1.4}
+.axi .h i{font-style:normal;font-family:"PlexLat";font-weight:400;font-size:26px;color:var(--muted)}
+.axi .d{font-size:32px;line-height:1.65;color:var(--soft);margin-top:6px}
+.outs{display:flex;gap:22px;margin-top:40px}
+.out{flex:1;background:var(--card);border:1px solid var(--border);border-radius:26px;padding:30px 20px;text-align:center;box-shadow:0 8px 0 0 #e3e9ec}
+.out svg{width:84px;height:84px}
+.out p{font-size:34px;font-weight:700;margin-top:12px;line-height:1.4}
+.cta{margin-top:70px;background:var(--text);color:#fff;border-radius:34px;padding:44px 48px;display:flex;align-items:center;justify-content:space-between}
+.cta p{font-size:54px;font-weight:700;line-height:1.4}
+.cta p span{color:var(--lime)}
+.cta svg{width:90px;height:90px;flex:none}
+.cv2 h1.c3{font-size:104px;line-height:1.25}
+.cv2 h1.c3 span{display:block;font-size:200px;line-height:1.15;color:var(--blue)}
+.aud-l{font-size:30px;color:var(--muted);margin-top:60px;display:flex;align-items:center;gap:14px}
+.aud-l::before{content:"";width:12px;height:12px;border-radius:50%;background:#b4dc52}
+.aud{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px}
+.aud span{font-size:38px;font-weight:600;padding:14px 30px 20px;border-radius:999px;background:var(--card);border:1px solid var(--border);box-shadow:0 6px 0 0 #e3e9ec}
+.aud span.on{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 6px 0 0 #135f78}
+.info{display:flex;flex-direction:column;gap:14px;margin-top:40px;border-top:1px solid var(--border);padding-top:32px}
+.info .it{display:flex;align-items:center;gap:20px;font-size:38px;font-weight:600;line-height:1.35}
+.info .it svg{width:58px;height:58px;flex:none;background:rgba(101,189,213,.14);border-radius:16px;padding:10px}
+.info small{display:block;font-size:24px;color:var(--muted);font-weight:400}
+.axi.c{padding:24px 34px 28px}
+.axi.c .h{font-size:42px}
+.axi.c .d{font-size:31px}
+.fits{display:flex;flex-direction:column;gap:22px;margin-top:40px}
+.fi{display:flex;gap:24px;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-radius:26px;padding:28px 34px;box-shadow:0 8px 0 0 #e3e9ec}
+.fi svg{width:52px;height:52px;flex:none;margin-top:6px}
+.fi p{font-size:38px;line-height:1.6}
+.tl{position:relative;padding-right:110px}
+.tl::before{content:"";position:absolute;right:40px;top:50px;bottom:200px;width:8px;border-radius:4px;background:var(--blue)}
+.node{position:relative;display:flex;align-items:center;min-height:100px}
+.node .dot{position:absolute;right:-110px;width:88px;height:88px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.node.a .dot{background:#fff;border:10px solid #9aa3a9}
+.node.b .dot{background:var(--blue);border:10px solid #fff;box-shadow:0 0 0 22px rgba(196,231,115,.25)}
+.node.b .dot svg{width:44px;height:44px}
+.node h3{font-size:72px;font-weight:700;line-height:1.3}
+.node.a h3{color:#8a939a}
+.node.b h3{color:var(--blue)}
+.node.b{margin-top:240px}
+.pills{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:18px}
+.pills > span{font-size:42px;font-weight:500;color:var(--soft);background:var(--card);border:1px solid var(--border);border-radius:22px;padding:16px 32px 22px;box-shadow:0 8px 0 0 #e3e9ec;display:flex;align-items:center;gap:16px}
+.pills > span::before{content:"";width:14px;height:14px;border-radius:50%;background:#c9d2d7}
+.pills > span.on{background:var(--lime);color:#1c2806;font-weight:700;font-size:50px;border-color:var(--lime);box-shadow:0 8px 0 0 #9fcb3c}
+.pills > span.on::before{background:#7aa62a}
+.cover .ph-panel{position:absolute;left:0;bottom:0;width:480px;height:470px;border-radius:0 70px 0 0;background:linear-gradient(160deg,#1a7d9e 0%,#4fb0cc 55%,#b4dc52 115%)}
+.cover .ph{position:absolute;left:-40px;bottom:0;width:580px;height:auto}
+.cover .aud,.cover .info{max-width:510px;align-self:flex-start}
+.cover .aud{justify-content:flex-start}
+.cover .info .it{font-size:32px}
+.cover .info .it svg{width:52px;height:52px}
+.cover .aud span{font-size:34px}
+.cover .foot .swipe{left:auto;right:0}
+.cover .foot > span{position:absolute;right:170px}
+.cv2 h1.c3 span.en{font-family:"PlexLat";font-weight:700;font-size:190px;line-height:1.2;letter-spacing:-.02em;text-align:right;margin-top:8px}
+.made{margin-top:60px;font-size:32px;color:var(--soft);display:flex;align-items:center;gap:14px;border-top:1px dashed #c9d2d7;padding-top:30px}
+.made svg{width:30px;height:30px;flex:none}
+.cover .aud-l{margin-top:44px}
+.cover .aud{max-width:none;align-self:stretch;flex-wrap:nowrap;gap:10px;margin-top:14px;justify-content:flex-start}
+.cover .aud span{font-size:26px;padding:10px 18px 14px;box-shadow:0 4px 0 0 #e3e9ec}
+.cover .aud span.on{box-shadow:0 4px 0 0 #135f78}
+.cover .info{gap:24px;margin-top:30px;padding-top:28px}
+.cover .info .it{font-size:30px;gap:16px}
+.cover .info .it svg{width:48px;height:48px;padding:9px}
+.cover .info small{font-size:22px}
+.cover .info .tm{display:block;font-size:24px;font-weight:500;color:var(--soft)}
+.req{display:flex;flex-direction:column;gap:24px;margin-top:44px}
+.rq{display:flex;gap:30px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:28px;padding:32px 38px;box-shadow:0 8px 0 0 #e3e9ec}
+.rq .ri{width:110px;height:110px;flex:none;border-radius:26px;background:rgba(101,189,213,.14);display:flex;align-items:center;justify-content:center}
+.rq .ri svg{width:68px;height:68px}
+.rq .rn{font-family:"PlexLat";font-weight:600;font-size:24px;color:var(--blue)}
+.rq .h{font-size:46px;font-weight:700;line-height:1.4}
+.rq .d{font-size:32px;color:var(--soft);line-height:1.6;margin-top:4px}
+.opt-l{margin-top:50px;font-size:30px;color:var(--muted);display:flex;align-items:center;gap:14px}
+.opt-l::after{content:"";flex:1;height:0;border-top:1.5px dashed #c9d2d7}
+.rq.off{margin-top:20px;background:transparent;box-shadow:none;border:1.5px dashed #c9d2d7;padding:22px 38px}
+.rq.off .ri{width:80px;height:80px;background:rgba(154,163,169,.15)}
+.rq.off .ri svg{width:50px;height:50px}
+.rq.off .h{font-size:40px;color:var(--soft)}
+.outs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.out{display:flex;align-items:center;gap:22px;text-align:right;padding:26px 30px}
+.out svg{width:76px;height:76px;flex:none}
+.out p{margin-top:0;font-size:36px}
+.cta{margin-top:50px}
+.mlogo{position:absolute;left:110px;top:80px;width:130px;height:130px;z-index:2}
+.sash{position:absolute;top:0;right:0;width:220px;height:220px;overflow:hidden;z-index:3;pointer-events:none}
+.sash span{position:absolute;top:40px;right:-78px;width:300px;transform:rotate(45deg);background:#e0352b;color:#fff;text-align:center;font-size:24px;font-weight:700;padding:8px 0 12px;box-shadow:0 5px 0 0 #a8231b}
+</style>
+</head>
+<body>
+
+<!-- 1 Cover -->
+<section class="slide cover cv2">
+  <img class="mlogo" src="maher.svg" alt="ماهر">
+  <div class="sash"><span>الدفعة الثانية</span></div>
+  <div class="ph-panel"></div>
+  <img class="ph" src="presenter.png" alt="">
+  <div class="body" style="justify-content:flex-start;padding-top:0;padding-bottom:0;margin-top:-30px">
+    <span class="kk">دورة تدريبية</span>
+    <h1 class="c3">دورة أساسيات<br><span dir="ltr" class="en">Claude</span></h1>
+    <p class="aud-l">الفئة المستهدفة:</p>
+    <div class="aud">
+      <span class="on">صنّاع المحتوى الهادف</span><span>المعلّمون</span><span>مقدّمو الدورات</span><span>طلاب الجامعة</span>
+    </div>
+    <div class="info">
+      <div class="it"><svg viewBox="0 0 24 24" fill="none" stroke="#1a7d9e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5" fill="#b4dc52" stroke="none"/></svg><div><small>مكان الدورة</small>مركز شباب المحرق النموذجي</div></div>
+      <div class="it"><svg viewBox="0 0 24 24" fill="none" stroke="#1a7d9e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="15.5" cy="15" r="1.6" fill="#b4dc52" stroke="none"/></svg><div><small>الموعد</small>الإثنين ٢١‏-١٢‏-٢٠٢٦م<span class="tm">الساعة ٥:٣٠ - ٨:٣٠ مساءً</span></div></div>
+      <div class="it"><svg viewBox="0 0 24 24" fill="none" stroke="#1a7d9e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.8" fill="#b4dc52" stroke="none"/></svg><div><small>الاشتراك</small>٢٠ دينار بحريني</div></div>
+      <div class="it"><svg viewBox="0 0 24 24" fill="none" stroke="#1a7d9e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><circle cx="12" cy="8" r="1.6" fill="#b4dc52" stroke="none"/></svg><div><small>تقديم</small>عبدالله حمدان</div></div>
+    </div>
+  </div>
+  <div class="foot"><span dir="ltr">@abdulla_7amdan</span>
+    <div class="swipe"><svg viewBox="0 0 24 24" fill="none" stroke="#4d7410" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>اسحب</div>
+  </div>
+</section>
+
+<!-- 2 Learn -->
+<section class="slide">
+  <div class="head">دورة أساسيات كلود<span class="count">٢ / ٦</span></div>
+  <div class="body">
+    <p class="t" style="font-size:60px;font-weight:700">ماذا ستتعلّم <b>في الدورة؟</b></p>
+    <div class="ax" style="gap:20px;margin-top:34px">
+      <div class="axi c"><div class="n">01</div><div><div class="h">التعرّف على الواجهة</div><div class="d">واجهة <span dir="ltr" style="font-family:PlexLat;unicode-bidi:isolate">Claude</span> و <span dir="ltr" style="font-family:PlexLat;unicode-bidi:isolate">Claude Code</span>.. خطوة بخطوة.</div></div></div>
+      <div class="axi c"><div class="n">02</div><div><div class="h">إمكانيات <span dir="ltr" style="font-family:PlexLat;unicode-bidi:isolate">Claude</span></div><div class="d">في <b>التصميم</b>، و<b>المونتاج</b>، و<b>التلخيص</b>، وعمل <b>المواقع التفاعلية</b>.</div></div></div>
+      <div class="axi c"><div class="n">03</div><div><div class="h">كيف تخاطب <span dir="ltr" style="font-family:PlexLat;unicode-bidi:isolate">Claude</span>؟</div><div class="d">لتحصل على <b>أفضل النتائج</b> من أول مرة.</div></div></div>
+      <div class="axi c"><div class="n">04</div><div><div class="h">قوالبك الاحترافية الخاصة</div><div class="d">لتتفادى <span class="lime">ضياع الوقت</span> في التصميم الجديد كل مرة.</div></div></div>
+    </div>
+  </div>
+  <div class="foot"><span dir="ltr">@abdulla_7amdan</span></div>
+</section>
+
+<!-- 3 Fit -->
+<section class="slide">
+  <div class="head">دورة أساسيات كلود<span class="count">٣ / ٦</span></div>
+  <div class="body">
+    <p class="t" style="font-size:60px;font-weight:700">الدورة <b>مناسبة لك</b><br>إذا كنت:</p>
+    <div class="fits">
+      <div class="fi"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#b4dc52"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1c2806" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>مبتدئًا</b>، أو لم تستخدم <span dir="ltr" style="font-family:PlexLat;unicode-bidi:isolate">Claude</span> إلى الآن.</p></div>
+      <div class="fi"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#b4dc52"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1c2806" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p>تريد تصاميم <b>تمثّل هويتك</b>.. لا تشبه المنتشر والمستهلك في وسائل التواصل.</p></div>
+      <div class="fi"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#b4dc52"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1c2806" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p>تريد أن <b>تلخّص موادك</b>، وتصمّم عرضًا تقديميًا <span dir="ltr" style="font-family:PlexLat;unicode-bidi:isolate">(Presentation)</span> احترافيًا.</p></div>
+      <div class="fi"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#b4dc52"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1c2806" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p>لا تحب الدخول إلى <b>برامج التصميم والمونتاج</b>.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span dir="ltr">@abdulla_7amdan</span></div>
+</section>
+
+<!-- 4 Requirements -->
+<section class="slide">
+  <div class="head">دورة أساسيات كلود<span class="count">٤ / ٦</span></div>
+  <div class="body">
+    <p class="t" style="font-size:60px;font-weight:700;line-height:1.5">متطلبات <b>الاستفادة</b><br>من الدورة</p>
+    <div class="req">
+      <div class="rq"><div class="ri"><svg viewBox="0 0 48 48" fill="none" stroke="#1a7d9e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="24" height="34" rx="4" fill="#1a7d9e" fill-opacity=".08"/><rect x="30" y="18" width="12" height="24" rx="3" fill="#ffffff"/><circle cx="36" cy="38" r="1.4" fill="#b4dc52" stroke="none"/></svg></div><div><span class="rn">01</span><div class="h">جهاز تابلت أو هاتف</div><div class="d"><span class="lime">كافٍ</span> لتطبيقات الدورة.</div></div></div>
+      <div class="rq"><div class="ri"><svg viewBox="0 0 48 48" fill="none" stroke="#1a7d9e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="30" height="30" rx="9" fill="#1a7d9e" fill-opacity=".08"/><path d="M24 16v14M18 25l6 6 6-6"/><path d="M17 35h14" stroke="#4d7410"/></svg></div><div><span class="rn">02</span><div class="h">تحميل تطبيق <span dir="ltr" style="font-family:PlexLat;unicode-bidi:isolate">Claude</span></div><div class="d">يُفضَّل الاشتراك في النسخة المدفوعة <span dir="ltr" style="font-family:PlexLat;unicode-bidi:isolate">Pro Plan</span>.</div></div></div>
+    </div>
+    <p class="opt-l">اختياري</p>
+    <div class="rq off"><div class="ri"><svg viewBox="0 0 48 48" fill="none" stroke="#1a7d9e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="11" width="28" height="19" rx="3"/><path d="M5 37h38l-3-5H8z" fill="#1a7d9e" fill-opacity=".08"/></svg></div><div><div class="h">جهاز لابتوب</div></div></div>
+  </div>
+  <div class="foot"><span dir="ltr">@abdulla_7amdan</span></div>
+</section>
+
+<!-- 4 Before/After -->
+<section class="slide">
+  <div class="head">دورة أساسيات كلود<span class="count">٥ / ٦</span></div>
+  <div class="body" style="justify-content:center">
+    <div class="tl">
+      <div class="node a"><span class="dot"></span><h3>قبل الدورة</h3></div>
+      <div class="pills"><span>معلومات عامة</span><span>مهارات حُمِّلت دون الاستفادة منها</span></div>
+      <div class="node b"><span class="dot"><svg viewBox="0 0 24 24" fill="none"><path d="M6.5 12.5l3.5 3.5L17.5 8.5" stroke="#c4e773" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>بعد الدورة</h3></div>
+      <div class="pills"><span class="on">تطبيقات عملية مع <span dir="ltr" style="font-family:PlexLat;unicode-bidi:isolate">Claude</span></span></div>
+    </div>
+    <p class="made"><svg viewBox="0 0 24 24"><path d="M12 2 C13 8 16 11 22 12 C16 13 13 16 12 22 C11 16 8 13 2 12 C8 11 11 8 12 2Z" fill="#1a7d9e"/></svg>هذا المنشور صُمِّم بالكامل عن طريق <span dir="ltr" style="font-family:PlexLat;unicode-bidi:isolate;font-weight:600">Claude</span></p>
+  </div>
+  <div class="foot"><span dir="ltr">@abdulla_7amdan</span></div>
+</section>
+
+<!-- 4 Practice + CTA -->
+<section class="slide">
+  <div class="head">التطبيق العملي<span class="count">٦ / ٦</span></div>
+  <div class="body">
+    <p class="t" style="font-size:54px">لن تكتفي بالتعلّم النظري..<br>بل <b>ستُنتج بنفسك</b>:</p>
+    <div class="outs">
+      <div class="out">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#1a7d9e" stroke-width="2.4" stroke-linejoin="round"><rect x="13" y="8" width="22" height="30" rx="4" fill="#1a7d9e" fill-opacity=".08"/><path d="M8 13v20M40 13v20" stroke-linecap="round" stroke-opacity=".5"/><circle cx="24" cy="43" r="1.6" fill="#b4dc52" stroke="none"/><circle cx="19" cy="43" r="1.6" fill="#1a7d9e" fill-opacity=".4" stroke="none"/><circle cx="29" cy="43" r="1.6" fill="#1a7d9e" fill-opacity=".4" stroke="none"/></svg>
+        <p>كاروسيل<br>للإنستقرام</p>
+      </div>
+      <div class="out">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#1a7d9e" stroke-width="2.4" stroke-linejoin="round"><rect x="12" y="4" width="24" height="40" rx="6" fill="#1a7d9e" fill-opacity=".08"/><path d="M21 18v12l10-6z" fill="#b4dc52" stroke="#4d7410" stroke-width="1.6"/></svg>
+        <p>ڤيديو<br>موشن جرافيك</p>
+      </div>
+      <div class="out">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#1a7d9e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="8" width="38" height="24" rx="4" fill="#1a7d9e" fill-opacity=".08"/><path d="M24 32v8M16 42h16"/><path d="M13 25l7-7 5 4 9-8" stroke="#4d7410"/><circle cx="34" cy="14" r="2" fill="#b4dc52" stroke="none"/></svg>
+        <p>عرض<br>تقديمي</p>
+      </div>
+      <div class="out">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#1a7d9e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="8" width="38" height="32" rx="4" fill="#1a7d9e" fill-opacity=".08"/><path d="M5 16h38"/><circle cx="10" cy="12" r="1" fill="#1a7d9e" stroke="none"/><circle cx="14" cy="12" r="1" fill="#1a7d9e" stroke="none"/><rect x="11" y="22" width="12" height="11" rx="2" stroke-opacity=".5"/><path d="M28 23h9M28 28h6" stroke-opacity=".5"/><path d="M30 31l4 9 1.6-3.6L39 35z" fill="#b4dc52" stroke="#4d7410" stroke-width="1.6"/></svg>
+        <p>موقع<br>تفاعلي</p>
+      </div>
+    </div>
+    <p class="s" style="margin-top:26px;font-size:32px">باستخدام <span dir="ltr" style="font-family:PlexLat;unicode-bidi:isolate">Claude</span>.</p>
+    <div class="cta">
+      <p>التسجيل عبر<br><span>الرابط في البايو</span></p>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#c4e773" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+    </div>
+  </div>
+  <div class="foot"><span dir="ltr">@abdulla_7amdan</span></div>
+</section>
+
+</body>
+</html>
