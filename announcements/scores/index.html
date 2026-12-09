@@ -100,6 +100,10 @@ h2{margin:0;font-weight:800;font-size:clamp(26px,3.4vw,36px);line-height:1.2}
 .pick .tag{position:absolute;top:-9px;inset-inline-start:10px;font-size:11px;font-weight:800;background:var(--y);color:var(--p);padding:1px 8px;border-radius:999px;opacity:0;transform:translateY(4px);transition:.2s}
 .pick.win .tag{opacity:1;transform:none}
 .hint{margin:16px 0 0;color:var(--mute);font-size:14px}
+.saved{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;font-weight:600;color:var(--t);padding:6px 12px;border-radius:999px;background:rgba(36,203,167,.12)}
+.saved.warn{color:var(--c);background:rgba(244,92,101,.14)}
+.saved i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.saved.flash{animation:pop .5s}
 
 /* podium overlay */
 .ov{position:fixed;inset:0;z-index:50;display:none;background:radial-gradient(1000px 600px at 50% 30%,#5A3A92,var(--p) 50%,#1E1035);overflow:auto}
@@ -166,6 +170,7 @@ h2{margin:0;font-weight:800;font-size:clamp(26px,3.4vw,36px);line-height:1.2}
       <p class="rule">المجموعة الفائزة في كل مواجهة: <b>نقطة واحدة</b>، والخاسرة: <b>لا شيء</b>.</p>
       <div class="board" id="board" aria-live="polite"></div>
       <div class="prog"><div class="track"><i id="bar"></i></div><b id="count"></b></div>
+      <div class="saved" id="saved" role="status"><i></i><span>تُحفظ النتائج تلقائيًا في هذا الجهاز</span></div>
     </section>
   </div>
 </header>
@@ -180,7 +185,7 @@ h2{margin:0;font-weight:800;font-size:clamp(26px,3.4vw,36px);line-height:1.2}
       </div>
     </div>
     <div class="grid" id="grid"></div>
-    <p class="hint">اضغط مرة ثانية على المجموعة الفائزة لإلغاء النتيجة. تُحفظ النتائج في هذا الجهاز.</p>
+    <p class="hint">اضغط مرة ثانية على المجموعة الفائزة لإلغاء النتيجة. تُحفظ النتائج تلقائيًا مع كل ضغطة، وتبقى محفوظة حتى لو أغلقت الموقع أو أعدت تشغيل الجهاز، ما دمت تستخدم نفس المتصفح.</p>
   </div>
 </main>
 
@@ -222,7 +227,16 @@ const KEY='maali-games-scores-v1';
 
 let res={},hist=[],filter='all';
 try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(s&&typeof s.res==='object')res=s.res;}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({res}))}catch(e){}};
+let storeOK=true;
+const save=()=>{
+  try{localStorage.setItem(KEY,JSON.stringify({res,at:Date.now()}));storeOK=localStorage.getItem(KEY)!==null;}catch(e){storeOK=false;}
+  const el=document.getElementById('saved');if(!el)return;
+  el.classList.toggle('warn',!storeOK);
+  el.querySelector('span').textContent=storeOK?'تم الحفظ تلقائيًا':'تعذّر الحفظ في هذا المتصفح (قد يكون في وضع التصفح الخاص)';
+  el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
+};
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{});}catch(e){}
+addEventListener('pagehide',()=>{try{localStorage.setItem(KEY,JSON.stringify({res,at:Date.now()}))}catch(e){}});
 
 const $=id=>document.getElementById(id);
 const standings=()=>{
