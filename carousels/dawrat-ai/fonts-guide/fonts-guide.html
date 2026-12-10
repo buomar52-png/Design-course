@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>أهم الخطوط للتصميم — دورة الذكاء الاصطناعي — نهاري</title>
+<style>
+@font-face{font-family:"Orn";src:url(../f/amiri-quran-arabic-400-normal.woff2);unicode-range:U+FD3E-FD3F,U+FDFA,U+FDFD}
+@font-face{font-family:"PlexLat";src:url(../f/plex-r.ttf);font-weight:400;unicode-range:U+0000-00FF}
+@font-face{font-family:"PlexLat";src:url(../f/plex-sb.ttf);font-weight:600 700;unicode-range:U+0000-00FF}
+@font-face{font-family:"Plex";src:url(../f/ibm-plex-sans-arabic-arabic-300-normal.woff2);font-weight:300}
+@font-face{font-family:"Plex";src:url(../f/ibm-plex-sans-arabic-arabic-400-normal.woff2);font-weight:400}
+@font-face{font-family:"Plex";src:url(../f/ibm-plex-sans-arabic-arabic-500-normal.woff2);font-weight:500}
+@font-face{font-family:"Plex";src:url(../f/ibm-plex-sans-arabic-arabic-600-normal.woff2);font-weight:600}
+@font-face{font-family:"Plex";src:url(../f/ibm-plex-sans-arabic-arabic-700-normal.woff2);font-weight:700}
+
+:root{
+  --bg:#f4f6f5; --bg2:#ffffff; --line:rgba(14,44,58,.055);
+  --text:#0f1316; --muted:#5f6970; --dim:#8a939a;
+  --blue:#1a7d9e; --sky:#65bdd5; --lime:#c4e773; --limeD:#4d7410; --olive:#c4e773; --card:#ffffff; --border:#e2e7ea; --soft:#3a4249;
+}
+@page{size:1080px 1350px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{font-family:"Orn","PlexLat","Plex",sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
+
+.slide{
+  width:1080px;height:1350px;position:relative;overflow:hidden;page-break-after:always;
+  background:
+    radial-gradient(circle 620px at 100% 0%, rgba(101,189,213,.20), transparent 70%),
+    radial-gradient(circle 560px at 0% 100%, rgba(196,231,115,.22), transparent 70%),
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0/54px 54px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0/54px 54px,
+    var(--bg);
+  display:flex;flex-direction:column;padding:120px 110px 0;
+}
+.slide:last-child{page-break-after:auto}
+
+/* header */
+.head{display:flex;align-items:center;gap:18px;font-size:28px;font-weight:500;color:var(--muted)}
+.head::before{content:"";width:5px;height:40px;background:var(--blue);border-radius:3px}
+.count{margin-inline-start:auto;font-size:24px;color:var(--dim);font-weight:400;letter-spacing:.04em}
+
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:60px}
+
+p.t{font-size:58px;line-height:1.75;font-weight:400;text-align:right}
+p.t + p.t{margin-top:28px}
+p.s{font-size:44px;line-height:1.8;font-weight:400;color:var(--soft)}
+b{font-weight:700;color:var(--blue)}
+.lime{color:var(--text);font-weight:700;background:linear-gradient(transparent 56%,rgba(196,231,115,.85) 56%,rgba(196,231,115,.85) 90%,transparent 90%);padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+.tag{align-self:flex-start;display:inline-block;background:var(--lime);color:#1c2806;
+  font-size:40px;font-weight:700;padding:10px 30px 16px;border-radius:12px;margin-bottom:56px}
+
+.verse{text-align:center;margin:64px 0 0}
+.verse .v{font-size:56px;line-height:1.95;font-weight:500;color:var(--text)}
+.verse .br{color:var(--blue);font-size:60px}
+.verse .ref{margin-top:14px;font-size:28px;color:var(--muted)}
+
+.note{margin-top:70px;background:var(--card);border:1px solid var(--border);border-radius:28px;padding:44px 52px;box-shadow:0 8px 0 0 #e3e9ec}
+.note .lbl{font-size:28px;color:var(--blue);font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:14px}
+.note .lbl::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--lime)}
+.note p{font-size:44px;line-height:1.7}
+.note .src{font-size:26px;color:var(--muted);margin-top:18px}
+
+.hadith{margin-top:60px;border-inline-start:6px solid #9fcb3c;padding:16px 44px 20px;background:linear-gradient(270deg,rgba(196,231,115,.28),rgba(196,231,115,0));border-radius:0 18px 18px 0}
+.hadith p{font-size:52px;line-height:1.85;font-weight:500}
+.hadith .ref{font-size:28px;color:var(--muted);margin-top:12px}
+
+.foot{height:120px;display:flex;align-items:center;justify-content:center;font-family:"PlexLat","Plex",sans-serif;font-size:26px;color:var(--dim);letter-spacing:.02em;position:relative}
+.swipe{position:absolute;left:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:12px;font-family:"Plex","PlexLat",sans-serif;font-size:24px;color:var(--muted)}
+.swipe svg{width:40px;height:40px}
+.send{position:absolute;left:0;top:50%;transform:translateY(-55%);width:84px;height:84px}
+
+/* cover */
+.cover .body{justify-content:flex-start;padding-top:40px;padding-bottom:40px}
+.cover .kicker{font-size:34px;color:var(--lime);font-weight:600;margin-bottom:10px}
+.cover h1{font-size:176px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.cover h1 span{color:var(--blue)}
+.cover .rule{width:140px;height:6px;background:var(--blue);border-radius:3px;margin:46px 0 46px}
+.cover .sub{font-size:50px;line-height:1.7;color:#c9cdd2;font-weight:400}
+.ring{position:absolute;left:-250px;bottom:150px;width:600px;height:600px;transform:rotate(180deg)}
+
+.cover h1.ct{font-size:112px;line-height:1.45;font-weight:700}
+.cover h1.ct span{font-size:170px;line-height:1.15;color:var(--blue);display:inline-block;margin:6px 0}
+.cover h1.ct em{display:block;margin-top:-6px;font-style:normal;font-size:52px;font-weight:500;color:var(--muted)}
+.big-q{font-size:200px;line-height:1;color:var(--blue);opacity:.18;font-family:"Plex","PlexLat",sans-serif;position:absolute;top:150px;left:100px}
+.ice{position:absolute;left:50px;top:500px;width:330px;height:330px}
+.kk{display:inline-block;align-self:flex-start;font-size:32px;font-weight:600;color:#1c2806;background:var(--lime);padding:8px 26px 14px;border-radius:999px;margin-bottom:30px}
+.cv2 h1{font-size:116px;line-height:1.3;font-weight:700}
+.cv2 h1 span{color:var(--blue)}
+.cv2 .sub{font-size:40px;color:var(--soft);margin-top:24px;line-height:1.6}
+.ax{display:flex;flex-direction:column;gap:24px;margin-top:40px}
+.axi{display:flex;gap:30px;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-radius:28px;padding:30px 38px 34px;box-shadow:0 8px 0 0 #e3e9ec}
+.axi .n{font-family:"PlexLat","Plex",sans-serif;font-weight:600;font-size:30px;color:var(--blue);background:rgba(101,189,213,.16);border-radius:16px;min-width:74px;height:74px;display:flex;align-items:center;justify-content:center;flex:none}
+.axi .h{font-size:44px;font-weight:700;line-height:1.4}
+.axi .h i{font-style:normal;font-family:"PlexLat","Plex",sans-serif;font-weight:400;font-size:26px;color:var(--muted)}
+.axi .d{font-size:32px;line-height:1.65;color:var(--soft);margin-top:6px}
+.outs{display:flex;gap:22px;margin-top:40px}
+.out{flex:1;background:var(--card);border:1px solid var(--border);border-radius:26px;padding:30px 20px;text-align:center;box-shadow:0 8px 0 0 #e3e9ec}
+.out svg{width:84px;height:84px}
+.out p{font-size:34px;font-weight:700;margin-top:12px;line-height:1.4}
+.cta{margin-top:70px;background:var(--text);color:#fff;border-radius:34px;padding:44px 48px;display:flex;align-items:center;justify-content:space-between}
+.cta p{font-size:54px;font-weight:700;line-height:1.4}
+.cta p span{color:var(--lime)}
+.cta svg{width:90px;height:90px;flex:none}
+.cv2 h1.c3{font-size:104px;line-height:1.25}
+.cv2 h1.c3 span{display:block;font-size:200px;line-height:1.15;color:var(--blue)}
+.aud-l{font-size:30px;color:var(--muted);margin-top:60px;display:flex;align-items:center;gap:14px}
+.aud-l::before{content:"";width:12px;height:12px;border-radius:50%;background:#b4dc52}
+.aud{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px}
+.aud span{font-size:38px;font-weight:600;padding:14px 30px 20px;border-radius:999px;background:var(--card);border:1px solid var(--border);box-shadow:0 6px 0 0 #e3e9ec}
+.aud span.on{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 6px 0 0 #135f78}
+.info{display:flex;flex-direction:column;gap:14px;margin-top:40px;border-top:1px solid var(--border);padding-top:32px}
+.info .it{display:flex;align-items:center;gap:20px;font-size:38px;font-weight:600;line-height:1.35}
+.info .it svg{width:58px;height:58px;flex:none;background:rgba(101,189,213,.14);border-radius:16px;padding:10px}
+.info small{display:block;font-size:24px;color:var(--muted);font-weight:400}
+.axi.c{padding:24px 34px 28px}
+.axi.c .h{font-size:42px}
+.axi.c .d{font-size:31px}
+.fits{display:flex;flex-direction:column;gap:22px;margin-top:40px}
+.fi{display:flex;gap:24px;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-radius:26px;padding:28px 34px;box-shadow:0 8px 0 0 #e3e9ec}
+.fi svg{width:52px;height:52px;flex:none;margin-top:6px}
+.fi p{font-size:38px;line-height:1.6}
+.tl{position:relative;padding-right:110px}
+.tl::before{content:"";position:absolute;right:40px;top:50px;bottom:200px;width:8px;border-radius:4px;background:var(--blue)}
+.node{position:relative;display:flex;align-items:center;min-height:100px}
+.node .dot{position:absolute;right:-110px;width:88px;height:88px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.node.a .dot{background:#fff;border:10px solid #9aa3a9}
+.node.b .dot{background:var(--blue);border:10px solid #fff;box-shadow:0 0 0 22px rgba(196,231,115,.25)}
+.node.b .dot svg{width:44px;height:44px}
+.node h3{font-size:72px;font-weight:700;line-height:1.3}
+.node.a h3{color:#8a939a}
+.node.b h3{color:var(--blue)}
+.node.b{margin-top:240px}
+.pills{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:18px}
+.pills > span{font-size:42px;font-weight:500;color:var(--soft);background:var(--card);border:1px solid var(--border);border-radius:22px;padding:16px 32px 22px;box-shadow:0 8px 0 0 #e3e9ec;display:flex;align-items:center;gap:16px}
+.pills > span::before{content:"";width:14px;height:14px;border-radius:50%;background:#c9d2d7}
+.pills > span.on{background:var(--lime);color:#1c2806;font-weight:700;font-size:50px;border-color:var(--lime);box-shadow:0 8px 0 0 #9fcb3c}
+.pills > span.on::before{background:#7aa62a}
+.cover .ph-panel{position:absolute;left:0;bottom:0;width:480px;height:470px;border-radius:0 70px 0 0;background:linear-gradient(160deg,#1a7d9e 0%,#4fb0cc 55%,#b4dc52 115%)}
+.cover .ph{position:absolute;left:-40px;bottom:0;width:580px;height:auto}
+.cover .aud,.cover .info{max-width:510px;align-self:flex-start}
+.cover .aud{justify-content:flex-start}
+.cover .info .it{font-size:32px}
+.cover .info .it svg{width:52px;height:52px}
+.cover .aud span{font-size:34px}
+.cover .foot .swipe{left:auto;right:0}
+.cover .foot > span{position:absolute;right:170px}
+.cv2 h1.c3 span.en{font-family:"PlexLat","Plex",sans-serif;font-weight:700;font-size:190px;line-height:1.2;letter-spacing:-.02em;text-align:right;margin-top:8px}
+.made{margin-top:60px;font-size:32px;color:var(--soft);display:flex;align-items:center;gap:14px;border-top:1px dashed #c9d2d7;padding-top:30px}
+.made svg{width:30px;height:30px;flex:none}
+.cover .aud-l{margin-top:44px}
+.cover .aud{max-width:none;align-self:stretch;flex-wrap:nowrap;gap:10px;margin-top:14px;justify-content:flex-start}
+.cover .aud span{font-size:26px;padding:10px 18px 14px;box-shadow:0 4px 0 0 #e3e9ec}
+.cover .aud span.on{box-shadow:0 4px 0 0 #135f78}
+.cover .info{gap:24px;margin-top:30px;padding-top:28px}
+.cover .info .it{font-size:30px;gap:16px}
+.cover .info .it svg{width:48px;height:48px;padding:9px}
+.cover .info small{font-size:22px}
+.cover .info .tm{display:block;font-size:24px;font-weight:500;color:var(--soft)}
+.req{display:flex;flex-direction:column;gap:24px;margin-top:44px}
+.rq{display:flex;gap:30px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:28px;padding:32px 38px;box-shadow:0 8px 0 0 #e3e9ec}
+.rq .ri{width:110px;height:110px;flex:none;border-radius:26px;background:rgba(101,189,213,.14);display:flex;align-items:center;justify-content:center}
+.rq .ri svg{width:68px;height:68px}
+.rq .rn{font-family:"PlexLat","Plex",sans-serif;font-weight:600;font-size:24px;color:var(--blue)}
+.rq .h{font-size:46px;font-weight:700;line-height:1.4}
+.rq .d{font-size:32px;color:var(--soft);line-height:1.6;margin-top:4px}
+.opt-l{margin-top:50px;font-size:30px;color:var(--muted);display:flex;align-items:center;gap:14px}
+.opt-l::after{content:"";flex:1;height:0;border-top:1.5px dashed #c9d2d7}
+.rq.off{margin-top:20px;background:transparent;box-shadow:none;border:1.5px dashed #c9d2d7;padding:22px 38px}
+.rq.off .ri{width:80px;height:80px;background:rgba(154,163,169,.15)}
+.rq.off .ri svg{width:50px;height:50px}
+.rq.off .h{font-size:40px;color:var(--soft)}
+.outs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.out{display:flex;align-items:center;gap:22px;text-align:right;padding:26px 30px}
+.out svg{width:76px;height:76px;flex:none}
+.out p{margin-top:0;font-size:36px}
+.cta{margin-top:50px}
+.mlogo{position:absolute;left:110px;top:80px;width:130px;height:130px;z-index:2}
+
+@font-face{font-family:"Alex";src:url(f2/alexandria-arabic-300-normal.woff2);font-weight:300}
+@font-face{font-family:"Alex";src:url(f2/alexandria-arabic-500-normal.woff2);font-weight:500}
+@font-face{font-family:"Alex";src:url(f2/alexandria-arabic-800-normal.woff2);font-weight:800}
+@font-face{font-family:"Readex";src:url(f2/readex-pro-arabic-300-normal.woff2);font-weight:300}
+@font-face{font-family:"Readex";src:url(f2/readex-pro-arabic-500-normal.woff2);font-weight:500}
+@font-face{font-family:"Readex";src:url(f2/readex-pro-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:"Taj";src:url(f2/tajawal-arabic-300-normal.woff2);font-weight:300}
+@font-face{font-family:"Taj";src:url(f2/tajawal-arabic-500-normal.woff2);font-weight:500}
+@font-face{font-family:"Taj";src:url(f2/tajawal-arabic-800-normal.woff2);font-weight:800}
+.mlogo{position:absolute;left:110px;top:80px;width:130px;height:130px;z-index:2}
+.cvg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:60px}
+.cvg div{background:var(--card);border:1px solid var(--border);border-radius:26px;box-shadow:0 8px 0 0 #e3e9ec;text-align:center;padding:18px 0 22px}
+.cvg b{display:block;font-size:130px;line-height:1.3;color:var(--blue);font-weight:700}
+.cvg small{display:block;font-family:"PlexLat","Plex",sans-serif;font-size:17px;white-space:nowrap;color:var(--muted);margin-top:4px}
+.fp .nm{display:flex;align-items:baseline;gap:22px}
+.fp .no{font-family:"PlexLat","Plex",sans-serif;font-size:30px;font-weight:600;color:var(--blue);background:rgba(101,189,213,.16);border-radius:14px;padding:6px 16px}
+.fp .lat{font-family:"PlexLat","Plex",sans-serif;font-size:30px;color:var(--muted);direction:ltr;unicode-bidi:isolate}
+.fp .hero{position:relative;margin-top:10px;height:300px;margin-bottom:24px}
+.fp .hero .big{position:absolute;right:-4px;top:-10px;font-size:260px;line-height:1.15;color:var(--text);white-space:nowrap}
+.fp .hero .ghost{position:absolute;left:0;bottom:-10px;font-size:240px;line-height:1;color:rgba(101,189,213,.18);white-space:nowrap}
+.fp .tag2{display:inline-block;background:var(--lime);color:#1c2806;font-family:"Plex","PlexLat",sans-serif;font-weight:700;font-size:26px;border-radius:999px;padding:6px 22px 10px}
+.wts{display:flex;gap:16px;margin-top:30px}
+.wts div{flex:1;background:var(--card);border:1px solid var(--border);border-radius:22px;padding:18px 20px 16px;box-shadow:0 6px 0 0 #e3e9ec}
+.wts b{display:block;font-size:66px;line-height:1.3;font-weight:inherit}
+.wts small{font-family:"PlexLat","Plex",sans-serif;font-size:20px;color:var(--muted)}
+.wts .hl{border:2px solid var(--blue)}
+.pan{margin-top:22px;font-size:40px;line-height:1.7;color:var(--soft)}
+.use{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.use span{font-family:"Plex","PlexLat",sans-serif;font-size:26px;font-weight:600;color:var(--blue);background:rgba(101,189,213,.14);border-radius:999px;padding:6px 20px 10px}
+.dl{display:flex;align-items:center;justify-content:space-between;margin-top:34px;background:var(--text);color:#fff;border-radius:26px;padding:24px 34px;text-decoration:none;font-family:"Plex"}
+.dl p{font-size:36px;font-weight:700;line-height:1.35}
+.dl p small{display:block;font-family:"PlexLat","Plex",sans-serif;font-size:20px;font-weight:400;color:#9fb0b8;direction:ltr;text-align:right}
+.dl .ic{width:84px;height:84px;border-radius:50%;background:var(--lime);display:flex;align-items:center;justify-content:center;flex:none}
+.dl .ic svg{width:42px;height:42px}
+.note2{font-family:"Plex","PlexLat",sans-serif;font-size:26px;color:var(--muted);margin-top:14px}
+.cc{background:var(--text);color:#fff;border-radius:34px;padding:48px 46px;margin-top:40px}
+.cc .k{font-size:30px;color:var(--lime);font-weight:600}
+.cc h2{font-size:76px;line-height:1.35;font-weight:700;margin-top:10px}
+.cc p{font-size:36px;line-height:1.7;color:#d8dde1;margin-top:18px}
+.prompt{margin-top:30px;background:#1f2a2f;border:1px solid #2f3d44;border-radius:20px;padding:22px 28px;font-size:32px;line-height:1.6;color:#eef0f2}
+.prompt i{font-style:normal;color:#65bdd5;font-family:"PlexLat","Plex",sans-serif;font-size:22px;display:block;margin-bottom:6px;direction:ltr;text-align:right}
+</style>
+</head>
+<body>
+<section class="slide cover cv2">
+  <img class="mlogo" src="../maher.svg" alt="ماهر">
+  <div class="body" style="justify-content:center;padding-bottom:40px">
+    <span class="kk">دورة أساسيات <span dir="ltr" style="font-family:PlexLat,Plex,sans-serif;unicode-bidi:isolate">Claude</span></span>
+    <h1 class="c3" style="font-size:118px;line-height:1.25">أهم الخطوط<br><span style="display:block;font-size:150px;color:var(--blue)">للتصميم</span></h1>
+    <p style="font-size:38px;color:var(--soft);line-height:1.6;margin-top:24px">أربعة خطوط عربية مجانية..<br>اضغط زر <b>التحميل</b> في كل صفحة.</p>
+    <div class="cvg"><div><b style="font-family:Plex,PlexLat,Plex,sans-serif;font-weight:700">ع</b><small>IBM Plex Sans Arabic</small></div><div><b style="font-family:Alex,PlexLat,Plex,sans-serif;font-weight:800">ع</b><small>Alexandria</small></div><div><b style="font-family:Readex,PlexLat,Plex,sans-serif;font-weight:700">ع</b><small>Readex Pro</small></div><div><b style="font-family:Taj,PlexLat,Plex,sans-serif;font-weight:800">ع</b><small>Tajawal</small></div></div>
+  </div><div class="foot"><span dir="ltr">@abdulla_7amdan</span></div></section>
+<section class="slide fp">
+  <div class="head">أهم الخطوط للتصميم<span class="count">٢ / ٦</span></div>
+  <div class="body" style="justify-content:flex-start;padding-top:24px">
+    <div class="nm"><span class="no">01</span><span class="lat">IBM Plex Sans Arabic</span></div>
+    <div class="hero"><span class="ghost" style="font-family:Plex,PlexLat,Plex,sans-serif;font-weight:700">ض</span><span class="big" style="font-family:Plex,PlexLat,Plex,sans-serif;font-weight:700">بلكس</span></div>
+    <span class="tag2" style="align-self:flex-start">خط هوية الدورة</span>
+    <div class="wts"><div><b style="font-family:Plex,PlexLat,Plex,sans-serif;font-weight:400">خطّ</b><small>Regular · 400</small></div><div><b style="font-family:Plex,PlexLat,Plex,sans-serif;font-weight:600">خطّ</b><small>SemiBold · 600</small></div><div><b style="font-family:Plex,PlexLat,Plex,sans-serif;font-weight:700">خطّ</b><small>Bold · 700</small></div></div>
+    <p class="note2">حمّل هذه الأوزان الثلاثة فقط: <span dir="ltr" style="font-family:PlexLat,Plex,sans-serif;unicode-bidi:isolate">Regular</span> و <span dir="ltr" style="font-family:PlexLat,Plex,sans-serif;unicode-bidi:isolate">SemiBold</span> و <span dir="ltr" style="font-family:PlexLat,Plex,sans-serif;unicode-bidi:isolate">Bold</span>.</p>
+    <p class="pan" style="font-family:Plex,PlexLat,Plex,sans-serif;font-weight:600">نصٌّ حكيمٌ لهُ سِرٌّ قاطعٌ وذو شأنٍ عظيمٍ مكتوبٌ على ثوبٍ أخضر</p>
+    <div class="use"><span>العناوين</span><span>النصوص</span><span>العربي مع الإنجليزي</span></div>
+    <a class="dl" href="https://fonts.google.com/specimen/IBM+Plex+Sans+Arabic"><p>تحميل الخط من <span dir="ltr" style="font-family:PlexLat,Plex,sans-serif;unicode-bidi:isolate">Google Fonts</span><small>fonts.google.com/specimen/IBM+Plex+Sans+Arabic</small></p><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1c2806" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span></a>
+  </div><div class="foot"><span dir="ltr">@abdulla_7amdan</span></div></section>
+<section class="slide fp">
+  <div class="head">أهم الخطوط للتصميم<span class="count">٣ / ٦</span></div>
+  <div class="body" style="justify-content:flex-start;padding-top:24px">
+    <div class="nm"><span class="no">02</span><span class="lat">Alexandria</span></div>
+    <div class="hero"><span class="ghost" style="font-family:Alex,PlexLat,Plex,sans-serif;font-weight:800">ع</span><span class="big" style="font-family:Alex,PlexLat,Plex,sans-serif;font-weight:800;font-size:150px;top:40px">الإسكندرية</span></div>
+    <span class="tag2" style="align-self:flex-start">عريض وهندسي</span>
+    <div class="wts"><div class=""><b style="font-family:Alex,PlexLat,Plex,sans-serif;font-weight:300">خطّ</b><small>Light · 300</small></div><div class=""><b style="font-family:Alex,PlexLat,Plex,sans-serif;font-weight:500">خطّ</b><small>Medium · 500</small></div><div class=""><b style="font-family:Alex,PlexLat,Plex,sans-serif;font-weight:800">خطّ</b><small>ExtraBold · 800</small></div></div>
+    
+    <p class="pan" style="font-family:Alex,PlexLat,Plex,sans-serif;font-weight:500">نصٌّ حكيمٌ لهُ سِرٌّ قاطعٌ وذو شأنٍ عظيمٍ مكتوبٌ على ثوبٍ أخضر</p>
+    <div class="use"><span>العناوين الكبيرة</span><span>الأغلفة</span><span>الشعارات</span></div>
+    <a class="dl" href="https://fonts.google.com/specimen/Alexandria"><p>تحميل الخط من <span dir="ltr" style="font-family:PlexLat,Plex,sans-serif;unicode-bidi:isolate">Google Fonts</span><small>fonts.google.com/specimen/Alexandria</small></p><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1c2806" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span></a>
+  </div><div class="foot"><span dir="ltr">@abdulla_7amdan</span></div></section>
+<section class="slide fp">
+  <div class="head">أهم الخطوط للتصميم<span class="count">٤ / ٦</span></div>
+  <div class="body" style="justify-content:flex-start;padding-top:24px">
+    <div class="nm"><span class="no">03</span><span class="lat">Readex Pro</span></div>
+    <div class="hero"><span class="ghost" style="font-family:Readex,PlexLat,Plex,sans-serif;font-weight:700">ق</span><span class="big" style="font-family:Readex,PlexLat,Plex,sans-serif;font-weight:700;font-size:220px">ريدكس</span></div>
+    <span class="tag2" style="align-self:flex-start">واضح على الشاشات</span>
+    <div class="wts"><div class=""><b style="font-family:Readex,PlexLat,Plex,sans-serif;font-weight:300">خطّ</b><small>Light · 300</small></div><div class=""><b style="font-family:Readex,PlexLat,Plex,sans-serif;font-weight:500">خطّ</b><small>Medium · 500</small></div><div class=""><b style="font-family:Readex,PlexLat,Plex,sans-serif;font-weight:700">خطّ</b><small>Bold · 700</small></div></div>
+    
+    <p class="pan" style="font-family:Readex,PlexLat,Plex,sans-serif;font-weight:500">نصٌّ حكيمٌ لهُ سِرٌّ قاطعٌ وذو شأنٍ عظيمٍ مكتوبٌ على ثوبٍ أخضر</p>
+    <div class="use"><span>العروض التقديمية</span><span>الأرقام</span><span>التطبيقات</span></div>
+    <a class="dl" href="https://fonts.google.com/specimen/Readex+Pro"><p>تحميل الخط من <span dir="ltr" style="font-family:PlexLat,Plex,sans-serif;unicode-bidi:isolate">Google Fonts</span><small>fonts.google.com/specimen/Readex+Pro</small></p><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1c2806" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span></a>
+  </div><div class="foot"><span dir="ltr">@abdulla_7amdan</span></div></section>
+<section class="slide fp">
+  <div class="head">أهم الخطوط للتصميم<span class="count">٥ / ٦</span></div>
+  <div class="body" style="justify-content:flex-start;padding-top:24px">
+    <div class="nm"><span class="no">04</span><span class="lat">Tajawal</span></div>
+    <div class="hero"><span class="ghost" style="font-family:Taj,PlexLat,Plex,sans-serif;font-weight:800">ج</span><span class="big" style="font-family:Taj,PlexLat,Plex,sans-serif;font-weight:800">تجوّل</span></div>
+    <span class="tag2" style="align-self:flex-start">خفيف وأنيق</span>
+    <div class="wts"><div class=""><b style="font-family:Taj,PlexLat,Plex,sans-serif;font-weight:300">خطّ</b><small>Light · 300</small></div><div class=""><b style="font-family:Taj,PlexLat,Plex,sans-serif;font-weight:500">خطّ</b><small>Medium · 500</small></div><div class=""><b style="font-family:Taj,PlexLat,Plex,sans-serif;font-weight:800">خطّ</b><small>ExtraBold · 800</small></div></div>
+    
+    <p class="pan" style="font-family:Taj,PlexLat,Plex,sans-serif;font-weight:500">نصٌّ حكيمٌ لهُ سِرٌّ قاطعٌ وذو شأنٍ عظيمٍ مكتوبٌ على ثوبٍ أخضر</p>
+    <div class="use"><span>النصوص</span><span>الكاروسيل</span><span>البطاقات</span></div>
+    <a class="dl" href="https://fonts.google.com/specimen/Tajawal"><p>تحميل الخط من <span dir="ltr" style="font-family:PlexLat,Plex,sans-serif;unicode-bidi:isolate">Google Fonts</span><small>fonts.google.com/specimen/Tajawal</small></p><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1c2806" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span></a>
+  </div><div class="foot"><span dir="ltr">@abdulla_7amdan</span></div></section>
+<section class="slide">
+  <div class="head">أهم الخطوط للتصميم<span class="count">٦ / ٦</span></div>
+  <div class="body" style="justify-content:center;padding-bottom:40px">
+    <span class="kk" style="align-self:flex-start">ملاحظة أخيرة</span>
+    <div class="cc">
+      <p class="k">تستخدم <span dir="ltr" style="font-family:PlexLat,Plex,sans-serif;unicode-bidi:isolate">Claude Code</span> على <span dir="ltr" style="font-family:PlexLat,Plex,sans-serif;unicode-bidi:isolate">GitHub</span>؟</p>
+      <h2>لا تحتاج إلى<br>تحميل الخطوط</h2>
+      <p>اطلب من <span dir="ltr" style="font-family:PlexLat,Plex,sans-serif;unicode-bidi:isolate">Claude</span> الخط باسمه.. وهو يجلبه ويضيفه إلى مشروعك بنفسه.</p>
+      <div class="prompt"><i>مثال</i>«صمّم الكاروسيل بخط <span dir="ltr" style="font-family:PlexLat,Plex,sans-serif;unicode-bidi:isolate">IBM Plex Sans Arabic</span>، والعناوين بخط <span dir="ltr" style="font-family:PlexLat,Plex,sans-serif;unicode-bidi:isolate">Alexandria</span>»</div>
+    </div>
+  </div><div class="foot"><span dir="ltr">@abdulla_7amdan</span></div></section>
+</body>
+</html>
