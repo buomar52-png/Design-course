@@ -549,6 +549,34 @@ a.arow:hover{transform:translateX(-6px);border-color:var(--teal)}
 .end h2{font-size:clamp(40px,6vw,88px);line-height:1.1;margin:0;font-weight:700}
 .end h2 em{font-style:normal;color:var(--lime)}
 .end p{color:#BFD8E0;font-size:clamp(17px,1.8vw,22px);margin:16px 0 0}
+.end .ek{display:inline-flex;align-items:center;gap:12px;color:var(--lime);font-weight:600;font-size:15px;margin-bottom:18px;opacity:0;transform:translateX(16px);transition:opacity .8s var(--ez),transform .8s var(--ez)}
+.end .ek::before{content:"";width:34px;height:2px;border-radius:2px;background:var(--lime)}
+.end.in .ek{opacity:1;transform:none}
+.end h2.msg{line-height:1.18}
+.end .qm{position:absolute;left:clamp(8px,2vw,30px);top:340px;font-size:clamp(220px,24vw,340px);line-height:1;font-weight:700;color:transparent;-webkit-text-stroke:2px rgba(195,230,110,.16);pointer-events:none;user-select:none;opacity:0;transform:translateY(30px) rotate(-6deg);transition:opacity 1.4s var(--ez) .3s,transform 1.4s var(--ez) .3s}
+.end.in .qm{opacity:1;transform:none}
+@media(max-width:1000px){.end .qm{display:none}}
+.end .wrap{position:relative}
+.end h2 .w{display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(10px);transition:opacity .9s var(--ez),transform .9s var(--ez),filter .9s var(--ez);transition-delay:calc(.15s + var(--k)*75ms)}
+.end.in h2 .w{opacity:1;transform:none;filter:none}
+.end h2 em{position:relative;display:inline-block}
+.end h2 em::after{content:"";position:absolute;right:0;left:0;bottom:-.06em;height:.09em;border-radius:99px;background:linear-gradient(270deg,var(--lime),rgba(195,230,110,.25));transform:scaleX(0);transform-origin:right;transition:transform 1.1s var(--ez) 1.15s}
+.end.in h2 em::after{transform:none}
+.end p.lede{max-width:62ch;line-height:1.95;color:#CFE2E8;margin-top:26px;opacity:0;transform:translateY(14px);transition:opacity .9s var(--ez) 1.1s,transform .9s var(--ez) 1.1s}
+.end.in p.lede{opacity:1;transform:none}
+.end .loop{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:28px;opacity:0;transition:opacity .8s var(--ez) 1.5s}
+.end.in .loop{opacity:1}
+.end .loop span{font-weight:700;font-size:clamp(16px,1.6vw,19px);padding:8px 20px;border-radius:99px;border:1.5px solid rgba(255,255,255,.18);color:#E6F1F5;background:rgba(255,255,255,.04)}
+.end.in .loop span{animation:lstep 4.5s var(--ez) infinite;animation-delay:calc(1.8s + var(--n)*1.5s)}
+@keyframes lstep{0%,33%{background:var(--lime);border-color:var(--lime);color:#121619;box-shadow:0 0 0 6px rgba(195,230,110,.16)}40%,100%{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.18);color:#E6F1F5;box-shadow:none}}
+.end .loop i{width:26px;height:2px;border-radius:2px;background:linear-gradient(270deg,rgba(195,230,110,.9),rgba(195,230,110,.2))}
+.end .loop b{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;color:#9FC3CF;margin-right:6px}
+.end .loop b svg{width:18px;height:18px;color:var(--lime)}
+.end.in .loop b svg{animation:spin 4.5s linear infinite 1.8s}
+@keyframes spin{to{transform:rotate(-360deg)}}
+.end p.sig{color:var(--lime);font-weight:600;font-size:17px;margin-top:22px;opacity:0;transition:opacity .9s var(--ez) 1.9s}
+.end.in p.sig{opacity:1}
+@media(prefers-reduced-motion:reduce){.end .ek,.end h2 .w,.end p.lede,.end .loop,.end p.sig{opacity:1!important;transform:none!important;filter:none!important}.end h2 em::after{transform:none!important}}
 .end .w-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .end .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:64px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);color:#9FC3CF;font-size:14px}
 .end .foot b{color:var(--lime);font-size:18px}
@@ -952,8 +980,12 @@ a.arow:hover{transform:translateX(-6px);border-color:var(--teal)}
 
 <section class="end" id="end">
 <div class="wrap">
-<h2>نلتقي يوم الأحد.. <em>ونصنع معًا.</em></h2>
-<p>١٣ ديسمبر ٢٠٢٦ · ٥:٣٠ حتى ٨:٣٠ مساءً · مركز شباب المحرق النموذجي · الاشتراك ٢٠ دينار بحريني</p>
+<span class="qm" aria-hidden="true">”</span>
+<span class="ek">رسالتي لك</span>
+<h2 class="msg" id="w-msg">لا تكن متفرّجًا على المستقبل.. <em>كن من يصنعه.</em></h2>
+<p class="lede">كل أداة تتعلّمها اليوم، مهارةٌ تحملك غدًا. ابدأ بخطوة صغيرة، وجرّب بلا خوف، واجعل التقنية جناحًا لك لا عائقًا أمامك.. فالذين يتعلّمون كل يوم، لا يتوقّفون عن النمو.</p>
+<div class="loop" aria-label="تعلّم، ثم جرّب، ثم طوّر، ثم ابدأ من جديد"><span style="--n:0">تعلّم</span><i aria-hidden="true"></i><span style="--n:1">جرّب</span><i aria-hidden="true"></i><span style="--n:2">طوّر</span><b aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>وكرّر</b></div>
+<p class="sig">— عبدالله حمدان</p>
 <div class="w-row"><a class="btn btn-lime" href="training.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>ملف الدورة PDF</a><a class="btn btn-ghost" href="#top">العودة إلى البداية</a></div>
 <div class="foot"><b class="lat">@abdulla_7amdan</b><span>هذا الموقع والعرض والإعلان صُمّمت كلها عن طريق Claude.</span></div>
 </div>
@@ -1007,6 +1039,9 @@ const lbox=document.getElementById('w-links');
 const spy=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>{const on=a.getAttribute('href')==='#'+en.target.id;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','true');if(lbox.scrollWidth>lbox.clientWidth){const r=a.getBoundingClientRect(),b=lbox.getBoundingClientRect();lbox.scrollBy({left:(r.left+r.width/2)-(b.left+b.width/2),behavior:'smooth'})}}else a.removeAttribute('aria-current')})}})},{rootMargin:'-45% 0px -50% 0px'});
 chs.forEach(c=>spy.observe(c));
 
+
+{const end=document.getElementById('end'),msg=document.getElementById('w-msg');if(end&&msg){let k=0;const split=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}const w=document.createElement('span');w.className='w';w.style.setProperty('--k',k++);w.textContent=t;f.appendChild(w)});c.replaceWith(f)}else if(c.nodeType===1)split(c)})};split(msg);
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){end.classList.add('in');io.disconnect()}})},{threshold:.25});io.observe(end)}}
 const art=document.getElementById('w-art');
 if(!reduce&&matchMedia('(pointer:fine)').matches){
 document.querySelector('.hero').addEventListener('pointermove',e=>{
