@@ -554,6 +554,9 @@ a.arow:hover{transform:translateX(-6px);border-color:var(--teal)}
 .end .foot b{color:var(--lime);font-size:18px}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{max-width:420px;justify-self:center;order:2}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}.ch-head{grid-template-columns:minmax(0,1fr)}.ch-head .big{order:-1;font-size:96px}}
 @media(max-width:560px){.cap .t{display:none}.cap{justify-content:space-between}.chip{font-size:13px;padding:8px 12px 8px 10px}.chip svg{width:26px;height:26px}.stack .item{position:static}}
+@media(max-width:900px){.nav .wrap{flex-wrap:wrap;height:auto;row-gap:6px;column-gap:10px;padding-top:10px;padding-bottom:8px}.nav .btn{padding:8px 12px}.nav .brand{margin-left:auto}.links{display:flex;order:5;flex:0 0 100%;gap:6px;padding:2px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);scroll-padding-inline:22px}.links a{font-size:14px;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.08);color:rgba(244,248,249,.85)}.links a.on{background:var(--lime);color:#121619}.nav.solid .links a{background:#E9EEF0}.nav.solid .links a.on{background:var(--teal);color:#F4F8F9}.links a:first-child{margin-right:14px}.links a:last-child{margin-left:14px}}
+@media(max-width:400px){.nav .brand{font-size:16px;gap:8px}}
+@media(max-width:900px){.hero .wrap{padding-top:36px}.ch,[id^="ch"]{scroll-margin-top:120px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}[data-in],.item .frame,.item .cap,.ch-head.rv .txt,.ch-head.rv .big{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}.scene>section .rise,.scene>section .fade,.scene>section .pop{opacity:1!important}}
 </style>
 
@@ -1002,7 +1005,8 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 const links=[...document.querySelectorAll('#w-links a')];
 const chs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
-const spy=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}})},{rootMargin:'-45% 0px -50% 0px'});
+const lbox=document.getElementById('w-links');
+const spy=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>{const on=a.getAttribute('href')==='#'+en.target.id;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','true');if(lbox.scrollWidth>lbox.clientWidth){const r=a.getBoundingClientRect(),b=lbox.getBoundingClientRect();lbox.scrollBy({left:(r.left+r.width/2)-(b.left+b.width/2),behavior:'smooth'})}}else a.removeAttribute('aria-current')})}})},{rootMargin:'-45% 0px -50% 0px'});
 chs.forEach(c=>spy.observe(c));
 
 const art=document.getElementById('w-art');
