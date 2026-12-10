@@ -379,12 +379,17 @@ a.arow:hover{transform:translateX(-6px);border-color:var(--teal)}
 .ask{margin-top:24px;display:flex;gap:16px;align-items:center;max-width:860px}
 .builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
 .fields{display:flex;flex-direction:column;gap:10px}
-.fld{display:grid;grid-template-columns:100px minmax(0,1fr);gap:12px;align-items:start;border-radius:18px;padding:12px 14px;border:1.5px solid transparent}
+.fld{position:relative;display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start;border-radius:18px;padding:12px 14px;border:1.5px solid transparent}
 .fld:nth-child(1){background:#D7ECF3}.fld:nth-child(2){background:#DCEEEA}.fld:nth-child(3){background:#E3F1DF}.fld:nth-child(4){background:#EAF4D5}.fld:nth-child(5){background:#EEF6C8}
 .fld label{font-weight:700;padding-top:8px;display:flex;gap:8px;align-items:center}
 .fld label i{font-style:normal;width:26px;height:26px;border-radius:8px;background:#FCFDFD;color:var(--teal);display:grid;place-items:center;font-size:14px}
 .fld textarea{font:inherit;font-size:16px;width:100%;resize:vertical;min-height:46px;border:1.5px solid rgba(0,0,0,.08);border-radius:12px;padding:8px 12px;background:#FCFDFD;color:var(--ink)}
 .fld small{grid-column:2;color:#46525C;font-size:13px;margin-top:-4px}
+.fld.key{background:#111518!important;border:2px solid var(--lime);box-shadow:0 5px 0 var(--lime-d);margin-top:10px;color:#F2F5F6}
+.fld.key label{color:var(--lime)}
+.fld.key label i{background:var(--lime);color:#121619}
+.fld.key small{color:#C4CDD2}
+.fld.key .kb{position:absolute;top:-13px;left:16px;background:var(--lime);color:#121619;font-weight:700;font-size:13px;padding:2px 12px;border-radius:99px;box-shadow:0 3px 0 var(--lime-d)}
 .pout{position:sticky;top:96px;background:#111518;color:#F2F5F6;border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 8px 0 #2A3036}
 .pout .lab{color:var(--lime);font-weight:600;font-size:15px}
 .pout p{font-size:19px;line-height:1.85;white-space:pre-wrap;margin:0}
@@ -806,10 +811,10 @@ a.arow:hover{transform:translateX(-6px);border-color:var(--teal)}
 <div class="blk item fx-tilt"><div class="bh"><h3>معادلة الطلب الناجح <em class="lat">Prompt</em></h3><p>جرّبها بنفسك: عدّل أي عنصر، وشاهد طلبك يُبنى أمامك.</p></div><div class="body builder">
 <div class="fields">
 <div class="fld st"><label for="p1"><i>1</i>الدور</label><textarea id="p1" rows="1">أنت مربٍّ خبير في تعليم الشباب.</textarea><small>من يكون Claude؟ مصمم، معلّم خبير، محرّر…</small></div>
-<div class="fld st" style="--i:1"><label for="p2"><i>2</i>السياق</label><textarea id="p2" rows="1">الجمهور طلاب بعمر ١٥–١٨ في مخيم شبابي.</textarea><small>من الجمهور؟ وما المناسبة؟</small></div>
-<div class="fld st" style="--i:2"><label for="p3"><i>3</i>المهمة</label><textarea id="p3" rows="1">أعدّ لي عرضًا تقديميًا عن الخشوع في الصلاة.</textarea><small>ماذا تريد بالضبط؟</small></div>
-<div class="fld st" style="--i:3"><label for="p4"><i>4</i>الشكل</label><textarea id="p4" rows="1">٨ شرائح، تبدأ بسؤال يشدّ الانتباه، وتختم بتحدٍّ عملي لأسبوع.</textarea><small>عرض؟ موقع؟ جدول؟ كم شريحة؟</small></div>
-<div class="fld st" style="--i:4"><label for="p5"><i>5</i>القيود</label><textarea id="p5" rows="1">نص قليل في كل شريحة، بالعربية الفصحى البسيطة، وألوان هادئة.</textarea><small>الألوان، اللغة، الطول.. وما لا تريده</small></div>
+<div class="fld st" style="--i:1"><label for="p2"><i>2</i>السياق والمهمة</label><textarea id="p2" rows="1">أعدّ لي عرضًا تقديميًا عن الخشوع في الصلاة، لطلاب بعمر ١٥–١٨ في مخيم شبابي.</textarea><small>ماذا تريد بالضبط؟ ولمن؟ وما المناسبة؟</small></div>
+<div class="fld st" style="--i:2"><label for="p3"><i>3</i>الشكل</label><textarea id="p3" rows="1">٨ شرائح، تبدأ بسؤال يشدّ الانتباه، وتختم بتحدٍّ عملي لأسبوع.</textarea><small>عرض؟ موقع؟ جدول؟ كم شريحة؟</small></div>
+<div class="fld st" style="--i:3"><label for="p4"><i>4</i>القيود</label><textarea id="p4" rows="1">نص قليل في كل شريحة، بالعربية الفصحى البسيطة، وألوان هادئة.</textarea><small>الألوان، اللغة، الطول.. وما لا تريده</small></div>
+<div class="fld key st" style="--i:4"><span class="kb">★ الأهم</span><label for="p5"><i>5</i>الملفات المرجعية</label><textarea id="p5" rows="1">أرفقت لك ملف هويتي ونموذجًا من عرض سابق.. التزم بأسلوبهما.</textarea><small>ملف هويتك، أمثلة من أعمالك، صور.. تغني عن ألف وصف.</small></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn2 g" type="button" id="pClear">ابدأ من الصفر</button><button class="btn2 g" type="button" id="pReset">أعد المثال</button></div>
 </div>
 <div class="pout st" style="--i:2" aria-live="polite"><div class="row"><span class="lab">طلبك الجاهز</span><div class="score" id="pScore"><span></span><span></span><span></span><span></span><span></span></div></div><p id="pOut"></p><div class="row"><button class="btn2 l" type="button" data-copy="pOut">انسخ الطلب</button><span id="pHint" style="color:#AEB8BE;font-size:14px"></span></div></div>
@@ -818,7 +823,7 @@ a.arow:hover{transform:translateX(-6px);border-color:var(--teal)}
 <div class="blk item fx-tilt"><div class="bh"><h3>مقارنة.. <em>والفرق في النتيجة</em></h3></div><div class="body">
 <div class="seg st" role="group" aria-label="نوع الطلب"><button type="button" aria-pressed="false" data-v="weak">طلب ضعيف</button><button type="button" aria-pressed="true" data-v="strong">طلب قوي</button></div>
 <div class="cmp st" style="--i:1" id="w-cmp">
-<div class="card" data-show="strong" style="border-color:var(--teal)"><span class="tag" style="margin-bottom:12px">طلب قوي</span><p>«<b class="hl">أنت مربٍّ خبير في تعليم الشباب.</b> <b>أعدّ لي عرضًا تقديميًا من ٨ شرائح عن الخشوع في الصلاة،</b> <b class="hl">لطلاب بعمر ١٥–١٨ في مخيم شبابي.</b> <b>ابدأ بسؤال يشدّ الانتباه، واختم بتحدٍّ عملي لأسبوع.</b> <b class="hl">نص قليل في كل شريحة، بالعربية الفصحى البسيطة، وألوان هادئة.</b>»</p><div class="chips"><span>الدور</span><span>المهمة</span><span>السياق</span><span>الشكل</span><span>القيود</span></div></div>
+<div class="card" data-show="strong" style="border-color:var(--teal)"><span class="tag" style="margin-bottom:12px">طلب قوي</span><p>«<b class="hl">أنت مربٍّ خبير في تعليم الشباب.</b> <b>أعدّ لي عرضًا تقديميًا من ٨ شرائح عن الخشوع في الصلاة،</b> <b class="hl">لطلاب بعمر ١٥–١٨ في مخيم شبابي.</b> <b>ابدأ بسؤال يشدّ الانتباه، واختم بتحدٍّ عملي لأسبوع.</b> <b class="hl">نص قليل في كل شريحة، بالعربية الفصحى البسيطة، وألوان هادئة.</b> <b>واستخدم ملف الهوية المرفق.</b>»</p><div class="chips"><span>الدور</span><span>السياق والمهمة</span><span>الشكل</span><span>القيود</span><span>الملفات المرجعية</span></div></div>
 <div class="card" data-show="weak" hidden style="border-style:dashed"><span class="tag" style="margin-bottom:12px;background:#E0E5E8;color:#46525C">طلب ضعيف</span><p style="font-size:clamp(24px,3vw,36px);font-weight:600;color:#46525C">«اعمل لي عرض عن الصلاة.»</p></div>
 <div class="card res2" data-show="strong"><small class="mut">النتيجة</small><b class="hl">عرض دقيق.. مطابق لما تريد.</b></div>
 <div class="card res2" data-show="weak" hidden><small class="mut">النتيجة</small><b style="color:#46525C">تخمين.. ونتيجة عامة.</b></div>
@@ -839,7 +844,7 @@ a.arow:hover{transform:translateX(-6px);border-color:var(--teal)}
 <div class="blk item fx-clip"><div class="body app" data-app="a2">
 <div class="hd"><div class="row"><span class="tag l">✓ تطبيق ٢</span><span class="tag">١٠ دقائق</span></div><h4>لخّص <span class="hl">مادتك</span></h4><div class="bar"><i></i></div></div>
 <div class="chk">
-<label class="st"><input type="checkbox"><span><b>داخل مشروعك <span class="hl">Project</span>، اكتب طلبًا <span class="hl">Prompt</span> بالمعادلة الخماسية.</b><small>الدور + السياق + المهمة + الشكل + القيود</small></span></label>
+<label class="st"><input type="checkbox"><span><b>داخل مشروعك <span class="hl">Project</span>، اكتب طلبًا <span class="hl">Prompt</span> بالمعادلة الخماسية.</b><small>الدور + السياق والمهمة + الشكل + القيود + الملفات المرجعية</small></span></label>
 <label class="st" style="--i:1"><input type="checkbox"><span><b>لخّص الملف الذي رفعته.. في صفحة واحدة.</b></span></label>
 <label class="st" style="--i:2"><input type="checkbox"><span><b>عدّل عليه مرتين على الأقل.</b><small>هذا الملخص سيصبح مادة عرضك التقديمي في المحور القادم.</small></span></label>
 </div></div></div>
@@ -1073,7 +1078,7 @@ if(document.getElementById('p1')){
 const ex=pids.map(i=>document.getElementById(i).value);
 const out=document.getElementById('pOut'),hint=document.getElementById('pHint');
 const dots=[...document.querySelectorAll('#pScore span')];
-const names=['الدور','السياق','المهمة','الشكل','القيود'];
+const names=['الدور','السياق والمهمة','الشكل','القيود','الملفات المرجعية (الأهم)'];
 const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};
 const build=()=>{const v=pids.map(i=>document.getElementById(i).value.trim());const parts=v.filter(Boolean);
 out.textContent=parts.length?'«'+parts.join(' ')+'»':'اكتب عناصر المعادلة.. وسيظهر طلبك هنا.';
