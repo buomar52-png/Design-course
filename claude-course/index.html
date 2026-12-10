@@ -10,7 +10,7 @@
 <body>
 <title>دورة أساسيات Claude</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&family=Alexandria:wght@100..900&family=Tajawal:wght@200;300;400;500;700;800;900&display=swap">
 <style>
 /* VOICE occasion: the course's own deck, staged as a cinematic scroll story
    IDEA the printed carousel come alive: grid paper, teal ink, lime highlighter, every slide a framed scene
@@ -481,6 +481,62 @@ a.arow:hover{transform:translateX(-6px);border-color:var(--teal)}
 @media(max-width:900px){.made,.tour,.panel,.builder,.prodp,.app,.tt,.cmp{grid-template-columns:minmax(0,1fr)}.pout{position:static}.g4,.g5{grid-template-columns:repeat(2,minmax(0,1fr))}.stairs{grid-template-columns:repeat(3,minmax(0,1fr))}.stairs .eq{grid-column:1/-1;justify-self:center;transform:rotate(90deg)}.stairs .result{grid-column:1/-1;height:auto}.phone{order:-1}}
 @media(max-width:640px){.g2,.g3,.goals,.ba,.nx,.vs,.cc{grid-template-columns:minmax(0,1fr)}.goals .rl{height:2px}.g5{grid-template-columns:repeat(2,minmax(0,1fr))}.arow{grid-template-columns:58px minmax(0,1fr) 46px}.arow .o{display:none}.fld{grid-template-columns:minmax(0,1fr)}.fld small{grid-column:1}.hub{grid-template-columns:minmax(0,1fr)}.hub .core{justify-self:center;order:-1}.ba .mid{justify-self:center;transform:rotate(-90deg)}.stairs{grid-template-columns:minmax(0,1fr)}.step{height:auto!important}.nx .card{min-height:0!important}.bubs p:nth-child(n){margin-right:0}.rules .card{min-height:0}}
 
+.fnt{display:flex;flex-direction:column;gap:18px}
+.fctl{display:flex;gap:14px;flex-wrap:wrap;align-items:stretch}
+.fctl label{display:flex;align-items:center;gap:12px;background:#FCFDFD;border:1.5px solid var(--line);border-radius:18px;padding:10px 16px;font-weight:600;color:var(--soft);font-size:15px}
+.ftxt{flex:1 1 280px}
+.ftxt input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:18px;color:var(--ink);outline:none}
+.ftxt:focus-within{border-color:var(--teal);box-shadow:0 0 0 4px rgba(24,121,154,.12)}
+.fsl{flex:1 1 240px}
+.fsl b{color:var(--teal);direction:ltr;display:inline-block;min-width:34px}
+.fsl input{flex:1;accent-color:var(--teal)}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.fcard{font-family:var(--ff);background:#FCFDFD;border:1.5px solid var(--line);border-radius:26px;box-shadow:0 6px 0 #D9E1E5;padding:20px 22px;display:flex;flex-direction:column;gap:10px;min-width:0;transition:transform .5s var(--ez),box-shadow .5s var(--ez)}
+.fcard:hover{transform:translateY(-4px);box-shadow:0 10px 0 #D9E1E5}
+.fcard.dk{background:var(--teal-d);border-color:var(--teal-d);box-shadow:0 6px 0 #0A3E53;color:#F4F8F9}
+.fcard.dk:hover{box-shadow:0 10px 0 #0A3E53}
+.ftop{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.fname{direction:ltr;font-weight:600;color:var(--teal);font-size:17px}
+.dk .fname{color:var(--lime)}
+.far{font-size:13px;color:var(--muted)}
+.dk .far{color:#A9C9D5}
+.fprev{margin:0;font-size:clamp(38px,4.4vw,58px);line-height:1.3;min-height:1.3em;overflow-wrap:anywhere;transition:font-weight .35s var(--ez)}
+.dk .fprev{color:var(--lime)}
+.fws{display:flex;justify-content:space-between;border-block:1.5px solid var(--line);padding:4px 0}
+.dk .fws{border-color:#1E6A87}
+.fws button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;font-family:var(--ff);font-size:26px;line-height:1.25;color:inherit;border-radius:10px;padding:2px 3px;transition:background .25s,color .25s}
+.fws button i{font-style:normal;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:600;font-size:10.5px;color:var(--muted);direction:ltr}
+.dk .fws button i{color:#A9C9D5}
+.fws button:hover{background:#E2F0F5}
+.dk .fws button:hover{background:#1A6583}
+.fws button.on{background:var(--teal);color:#F4F8F9}
+.fws button.on i{color:#DDEBF0}
+.dk .fws button.on{background:var(--lime);color:#121619}
+.dk .fws button.on i{color:#2E3A12}
+.fws button:focus-visible{outline:2px solid var(--lime-d);outline-offset:1px}
+.fuse{font-weight:600;color:var(--teal-d);font-size:15px}
+.dk .fuse{color:#DDEBF0}
+.fdemo{border-radius:18px;padding:12px 16px;display:flex;flex-direction:column;gap:5px}
+.fdoc{background:#F1F4F5;border:1.5px solid var(--line)}
+.fdoc b{font-size:19px}
+.fdoc p{margin:0;font-size:14px;color:var(--soft);line-height:1.6}
+.fdoc i{display:block;height:6px;border-radius:3px;background:#DCE3E6}
+.fposter{background:var(--lime);color:#121619;align-items:flex-start;gap:2px}
+.fposter small{font-size:13px}
+.fposter b{font-size:32px;line-height:1.2}
+.fposter span{font-size:13px;background:#121619;color:var(--lime);border-radius:99px;padding:2px 12px;margin-top:4px}
+.fweb{background:#F1F4F5;border:1.5px solid var(--line)}
+.fnav{display:flex;gap:12px;align-items:baseline;font-size:12.5px;color:var(--soft);border-bottom:1.5px solid var(--line);padding-bottom:6px}
+.fnav b{font-size:15px;color:var(--teal);margin-left:auto}
+.fweb p{margin:0;font-size:20px}
+.fweb em{font-style:normal;align-self:flex-start;font-size:13px;background:var(--teal);color:#F4F8F9;border-radius:99px;padding:3px 14px}
+.flink{margin-top:auto;align-self:flex-start;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:600;font-size:14px;color:var(--teal);text-decoration:none;border:1.5px solid currentColor;border-radius:99px;padding:5px 14px;transition:background .25s,color .25s}
+.flink:hover{background:var(--teal);color:#F4F8F9;border-color:var(--teal)}
+.dk .flink{color:var(--lime)}
+.dk .flink:hover{background:var(--lime);color:#121619;border-color:var(--lime)}
+.fnt .prompt .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+@media(max-width:900px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+
 @media(prefers-reduced-motion:reduce){.blk.item>.body,.st,.blk.item .bh,.stairs .grow{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}.ag::before{transform:none!important}}
 
 .btn-pdf{background:rgba(255,255,255,.1);color:#F4F8F9;border:1px solid rgba(255,255,255,.2)}
@@ -813,7 +869,38 @@ a.arow:hover{transform:translateX(-6px);border-color:var(--teal)}
 <div class="st" style="--i:1"><div class="seg" role="group" aria-label="القالب"><button type="button" aria-pressed="true" data-t="off">بدون قالب</button><button type="button" aria-pressed="false" data-t="on">مع قالب</button></div><p class="say" id="w-say">كل تصميم بشكل مختلف.. وشرح من الصفر كل مرة.</p></div>
 </div></div>
 
-<div class="blk item fx-flip"><div class="bh"><h3>مكوّنات <em>دليل الهوية</em></h3></div><div class="body"><div class="g5 ids">
+<div class="blk item fx-flip"><div class="bh"><h3>خطوط <em>مميزة</em> للتصميم والمواقع</h3><p>مجانية من <bdi>Google Fonts</bdi>.. اكتب جملتك وحرّك الوزن.</p></div><div class="body fnt" id="w-fnt">
+<div class="fctl st"><label class="ftxt"><span>جملتك</span><input type="text" id="fTxt" value="تصميم يشبهك" maxlength="28" autocomplete="off"></label><label class="fsl"><span>الوزن <b id="fWv">700</b></span><input type="range" id="fW" min="100" max="900" step="100" value="700"></label></div>
+<div class="fgrid">
+<div class="fcard st" style="--i:0;--ff:'IBM Plex Sans Arabic'" data-min="100" data-max="700">
+<div class="ftop"><span class="fname">IBM Plex Sans Arabic</span><span class="far">آي بي إم بلكس</span></div>
+<p class="fprev">تصميم يشبهك</p>
+<div class="fws" role="group" aria-label="أوزان IBM Plex Sans Arabic"><button type="button" data-w="100" style="font-weight:100" aria-label="الوزن 100">ع<i>100</i></button><button type="button" data-w="200" style="font-weight:200" aria-label="الوزن 200">ع<i>200</i></button><button type="button" data-w="300" style="font-weight:300" aria-label="الوزن 300">ع<i>300</i></button><button type="button" data-w="400" style="font-weight:400" aria-label="الوزن 400">ع<i>400</i></button><button type="button" data-w="500" style="font-weight:500" aria-label="الوزن 500">ع<i>500</i></button><button type="button" data-w="600" style="font-weight:600" aria-label="الوزن 600">ع<i>600</i></button><button type="button" data-w="700" style="font-weight:700" aria-label="الوزن 700">ع<i>700</i></button></div>
+<span class="fuse">للنصوص والواجهات</span>
+<div class="fdemo fdoc"><b style="font-weight:700">عنوان التقرير</b><p>نص هادئ ومريح للقراءة الطويلة في العروض والتقارير.</p><i></i><i style="width:70%"></i></div>
+<a class="flink" href="https://fonts.google.com/specimen/IBM+Plex+Sans+Arabic" target="_blank" rel="noopener">افتح في <bdi>Google Fonts</bdi> ↗</a>
+</div>
+<div class="fcard dk st" style="--i:1;--ff:'Alexandria'" data-min="100" data-max="900">
+<div class="ftop"><span class="fname">Alexandria</span><span class="far">الإسكندرية</span></div>
+<p class="fprev">تصميم يشبهك</p>
+<div class="fws" role="group" aria-label="أوزان Alexandria"><button type="button" data-w="100" style="font-weight:100" aria-label="الوزن 100">ع<i>100</i></button><button type="button" data-w="200" style="font-weight:200" aria-label="الوزن 200">ع<i>200</i></button><button type="button" data-w="300" style="font-weight:300" aria-label="الوزن 300">ع<i>300</i></button><button type="button" data-w="400" style="font-weight:400" aria-label="الوزن 400">ع<i>400</i></button><button type="button" data-w="500" style="font-weight:500" aria-label="الوزن 500">ع<i>500</i></button><button type="button" data-w="600" style="font-weight:600" aria-label="الوزن 600">ع<i>600</i></button><button type="button" data-w="700" style="font-weight:700" aria-label="الوزن 700">ع<i>700</i></button><button type="button" data-w="800" style="font-weight:800" aria-label="الوزن 800">ع<i>800</i></button><button type="button" data-w="900" style="font-weight:900" aria-label="الوزن 900">ع<i>900</i></button></div>
+<span class="fuse">للعناوين والإعلانات</span>
+<div class="fdemo fposter"><small style="font-weight:300">لفترة محدودة</small><b style="font-weight:900">عرض خاص</b><span style="font-weight:600">سجّل الآن</span></div>
+<a class="flink" href="https://fonts.google.com/specimen/Alexandria" target="_blank" rel="noopener">افتح في <bdi>Google Fonts</bdi> ↗</a>
+</div>
+<div class="fcard st" style="--i:2;--ff:'Tajawal'" data-min="200" data-max="900">
+<div class="ftop"><span class="fname">Tajawal</span><span class="far">تجوّل</span></div>
+<p class="fprev">تصميم يشبهك</p>
+<div class="fws" role="group" aria-label="أوزان Tajawal"><button type="button" data-w="200" style="font-weight:200" aria-label="الوزن 200">ع<i>200</i></button><button type="button" data-w="300" style="font-weight:300" aria-label="الوزن 300">ع<i>300</i></button><button type="button" data-w="400" style="font-weight:400" aria-label="الوزن 400">ع<i>400</i></button><button type="button" data-w="500" style="font-weight:500" aria-label="الوزن 500">ع<i>500</i></button><button type="button" data-w="700" style="font-weight:700" aria-label="الوزن 700">ع<i>700</i></button><button type="button" data-w="800" style="font-weight:800" aria-label="الوزن 800">ع<i>800</i></button><button type="button" data-w="900" style="font-weight:900" aria-label="الوزن 900">ع<i>900</i></button></div>
+<span class="fuse">للمواقع والتطبيقات</span>
+<div class="fdemo fweb"><div class="fnav"><b style="font-weight:800">شعارك</b><span>الرئيسية</span><span>خدماتنا</span></div><p style="font-weight:700">موقعك.. بهويتك</p><em style="font-weight:700">ابدأ الآن</em></div>
+<a class="flink" href="https://fonts.google.com/specimen/Tajawal" target="_blank" rel="noopener">افتح في <bdi>Google Fonts</bdi> ↗</a>
+</div>
+</div>
+<div class="prompt st" style="--i:3"><span class="lab">اكتبها في طلبك</span><p id="qf">استخدم خط <em><bdi>Alexandria</bdi></em> للعناوين، وخط <em><bdi>IBM Plex Sans Arabic</bdi></em> للنصوص، من <bdi>Google Fonts</bdi>.</p><div class="row"><button class="btn2 l" type="button" data-copy="qf">انسخ الجملة</button><span class="tip">قاعدة ذهبية: خطّان فقط في التصميم الواحد.. واحد للعناوين وواحد للنص.</span></div></div>
+</div></div>
+
+<div class="blk item fx-blur"><div class="bh"><h3>مكوّنات <em>دليل الهوية</em></h3></div><div class="body"><div class="g5 ids">
 <div class="card hov st"><div class="sw"><i style="background:#18799A"></i><i style="background:#C3E66E"></i><i style="background:#F3F5F5;border:1.5px solid #C9D2D7"></i></div><b>الألوان</b><p>أساسي + ثانوي + خلفية، بأكوادها إن أمكن.</p></div>
 <div class="card hov st" style="--i:1"><div class="sw" style="font-size:34px;font-weight:700;color:var(--teal)">Aa أ</div><b>الخطوط</b><p>خط للعناوين + خط للنصوص.</p></div>
 <div class="card hov st" style="--i:2"><div class="sw"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span></div><b>الأسلوب</b><p>بسيط؟ فخم؟ شبابي؟ تراثي؟</p></div>
@@ -847,7 +934,7 @@ a.arow:hover{transform:translateX(-6px);border-color:var(--teal)}
 <p class="mut st" style="--i:3;margin-top:18px;font-size:19px">ما الطلب الذي غيّر النتيجة أكثر؟</p>
 </div></div>
 
-<div class="blk item fx-blur"><div class="bh"><h3>قبل الدورة.. <em>وبعدها</em></h3></div><div class="body ba">
+<div class="blk item fx-up"><div class="bh"><h3>قبل الدورة.. <em>وبعدها</em></h3></div><div class="body ba">
 <div class="c"><h4 class="mut st">قبل الدورة</h4><div class="it st" style="--i:1">معلومات عامة</div><div class="it st" style="--i:2">مهارات حُمّلت دون الاستفادة منها</div></div>
 <div class="mid st" style="--i:3">←</div>
 <div class="c af"><h4 class="hl st" style="--i:4">بعد الدورة</h4><div class="it st" style="--i:5">٤ منتجات حقيقية بيدك</div><div class="it st" style="--i:6">قالب شخصي بهويتك</div><div class="it st" style="--i:7">معادلة طلب تعمل في كل مرة</div></div>
@@ -973,6 +1060,14 @@ let s=[];try{s=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
 boxes.forEach((b,i)=>b.checked=!!s[i]);
 const draw=()=>{const n=boxes.filter(b=>b.checked).length;if(bar)bar.style.width=(n/boxes.length*100)+'%';boxes.forEach(b=>b.closest('label').classList.toggle('done',b.checked))};
 boxes.forEach(b=>b.addEventListener('change',()=>{try{localStorage.setItem(key,JSON.stringify(boxes.map(x=>x.checked)))}catch(e){}draw()}));draw()});
+
+(()=>{const r=document.getElementById('w-fnt');if(!r)return;const t=document.getElementById('fTxt'),w=document.getElementById('fW'),wv=document.getElementById('fWv');
+const cards=[...r.querySelectorAll('.fcard')];
+const apply=()=>{const v=+w.value;wv.textContent=v;const txt=t.value.trim()||'تصميم يشبهك';
+cards.forEach(c=>{const lo=+c.dataset.min,hi=+c.dataset.max;const btns=[...c.querySelectorAll('[data-w]')];let best=btns[0];btns.forEach(b=>{if(Math.abs(+b.dataset.w-v)<Math.abs(+best.dataset.w-v))best=b});const ww=+best.dataset.w;
+const pv=c.querySelector('.fprev');pv.textContent=txt;pv.style.fontWeight=ww;btns.forEach(b=>{const on=b===best;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})})};
+t.addEventListener('input',apply);w.addEventListener('input',apply);
+r.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;w.value=b.dataset.w;apply()});apply()})();
 
 const boot=()=>{paintIcons();fit()};
 document.fonts&&document.fonts.ready?document.fonts.ready.then(boot,boot):boot();
