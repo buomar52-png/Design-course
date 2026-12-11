@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>نقاط الألعاب الحركية</title>
-<meta name="claude:search" content="حاسبة نقاط عربية تفاعلية لمسابقة ألعاب حركية بين أربع مجموعات على تسع جولات. يضغط المشرف على المجموعة الفائزة في كل مواجهة فتحصل على نقطة، ويتحدث الترتيب مباشرة، ثم تُعرض منصة التتويج والترتيب النهائي باحتفال. بخلفية بنفسجية وألوان صفراء وفيروزية ومرجانية. Scoreboard, leaderboard, tournament points tracker.">
+<meta name="claude:search" content="حاسبة نقاط عربية تفاعلية لمسابقة ألعاب حركية بين أربع مجموعات على تسع جولات. يسجل المشرف نتيجة كل مواجهة: الفوز نقطتان والتعادل نقطة والخسارة صفر، ويتحدث الترتيب مباشرة، ثم تُعرض منصة التتويج والترتيب النهائي باحتفال. بخلفية بنفسجية وألوان صفراء وفيروزية ومرجانية. Scoreboard, leaderboard, tournament points tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800;900&display=swap" rel="stylesheet">
@@ -97,6 +97,10 @@ h2{margin:0;font-weight:800;font-size:clamp(26px,3.4vw,36px);line-height:1.2}
 .pick.win{background:var(--gc);border-color:var(--gc);color:var(--p)}
 .pick.win .d{background:var(--p);color:var(--gc)}
 .pick.lose{opacity:.38}
+.pick.tie{border-color:var(--gc);background:rgba(255,255,255,.08)}
+.pick.draw{--gc:#C9BFE0;min-width:76px;padding:0 12px;font-size:14px;color:var(--mute);border-style:dashed}
+.pick.draw.win{color:var(--p);border-style:solid}
+.pick.draw .tag{display:none}
 .pick .tag{position:absolute;top:-9px;inset-inline-start:10px;font-size:11px;font-weight:800;background:var(--y);color:var(--p);padding:1px 8px;border-radius:999px;opacity:0;transform:translateY(4px);transition:.2s}
 .pick.win .tag{opacity:1;transform:none}
 .hint{margin:16px 0 0;color:var(--mute);font-size:14px}
@@ -143,6 +147,7 @@ h2{margin:0;font-weight:800;font-size:clamp(26px,3.4vw,36px);line-height:1.2}
   .brand span{display:none}.tools .tl{display:none}
   .team{padding:14px}.gdot{width:40px;height:40px;font-size:22px}
   .vs.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vs:not(.four){grid-template-columns:repeat(2,minmax(0,1fr))}.vs:not(.four) .draw{grid-column:1/-1;order:3;min-height:42px}
   .podium{gap:8px}.step .gdot{width:56px;height:56px;font-size:28px}
   .h1 .blk{height:180px}.h2 .blk{height:130px}.h3 .blk{height:95px}.h4 .blk{height:64px}
 }
@@ -167,7 +172,7 @@ h2{margin:0;font-weight:800;font-size:clamp(26px,3.4vw,36px);line-height:1.2}
     <section class="hero">
       <div class="kick">الألعاب الحركية</div>
       <h1>لوحة النقاط</h1>
-      <p class="rule">المجموعة الفائزة في كل مواجهة: <b>نقطة واحدة</b>، والخاسرة: <b>لا شيء</b>.</p>
+      <p class="rule">الفوز: <b>نقطتان</b> · التعادل: <b>نقطة</b> · الخسارة: <b>صفر</b>.</p>
       <div class="board" id="board" aria-live="polite"></div>
       <div class="prog"><div class="track"><i id="bar"></i></div><b id="count"></b></div>
       <div class="saved" id="saved" role="status"><i></i><span>تُحفظ النتائج تلقائيًا في هذا الجهاز</span></div>
@@ -178,14 +183,14 @@ h2{margin:0;font-weight:800;font-size:clamp(26px,3.4vw,36px);line-height:1.2}
 <main class="rounds">
   <div class="wrap">
     <div class="rhead">
-      <div><div class="kick">اضغط على المجموعة الفائزة</div><h2>الجولات</h2></div>
+      <div><div class="kick">اضغط على المجموعة الفائزة أو «تعادل»</div><h2>الجولات</h2></div>
       <div class="seg" role="group" aria-label="عرض الجولات">
         <button type="button" id="fAll" aria-pressed="true">كل الجولات</button>
         <button type="button" id="fLeft" aria-pressed="false">المتبقية</button>
       </div>
     </div>
     <div class="grid" id="grid"></div>
-    <p class="hint">اضغط مرة ثانية على المجموعة الفائزة لإلغاء النتيجة. تُحفظ النتائج تلقائيًا مع كل ضغطة، وتبقى محفوظة حتى لو أغلقت الموقع أو أعدت تشغيل الجهاز، ما دمت تستخدم نفس المتصفح.</p>
+    <p class="hint">اضغط مرة ثانية على النتيجة المختارة لإلغائها. تُحفظ النتائج تلقائيًا مع كل ضغطة، وتبقى محفوظة حتى لو أغلقت الموقع أو أعدت تشغيل الجهاز، ما دمت تستخدم نفس المتصفح.</p>
   </div>
 </main>
 
@@ -240,12 +245,13 @@ addEventListener('pagehide',()=>{try{localStorage.setItem(KEY,JSON.stringify({re
 
 const $=id=>document.getElementById(id);
 const standings=()=>{
-  const t=[1,2,3,4].map(g=>({g,p:0,w:0,l:0}));
-  MATCHES.forEach(m=>{const w=res[m.id];if(!w)return;m.t.forEach(g=>{const o=t[g-1];if(g===w){o.p++;o.w++}else o.l++;});});
+  const t=[1,2,3,4].map(g=>({g,p:0,w:0,d:0,l:0}));
+  MATCHES.forEach(m=>{const w=res[m.id];if(!w)return;m.t.forEach(g=>{const o=t[g-1];if(w==='D'){o.p+=1;o.d++}else if(g===w){o.p+=2;o.w++}else o.l++;});});
   const s=[...t].sort((a,b)=>b.p-a.p||a.g-b.g);
   s.forEach((o,i)=>{o.rank=i&&o.p===s[i-1].p?s[i-1].rank:i+1;});
   return s;
 };
+const pw=p=>p===2?'نقطتان':p>=3&&p<=10?'نقاط':'نقطة';
 const ordinal=n=>['','الأول','الثاني','الثالث','الرابع'][n];
 
 let lastPts={};
@@ -255,8 +261,8 @@ const renderBoard=()=>{
   b.innerHTML=s.map(o=>`<div class="team${o.rank===1&&o.p>0?' lead':''}" data-g="${o.g}" style="--gc:${GC[o.g]};--fill:${Math.round(o.p/max*100)}%">
     <div class="rk"><span>المركز ${ordinal(o.rank)}</span><svg class="crown" viewBox="0 0 24 24" fill="currentColor"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg></div>
     <div class="gname"><div class="gdot">${o.g}</div><b>المجموعة ${o.g}</b></div>
-    <div class="pts"><strong class="${lastPts[o.g]!==undefined&&lastPts[o.g]!==o.p?'pop':''}">${o.p}</strong><span>${o.p===1?'نقطة':o.p===2?'نقطتان':o.p>=3&&o.p<=10?'نقاط':'نقطة'}</span></div>
-    <div class="wl">فوز ${o.w} · خسارة ${o.l}</div></div>`).join('');
+    <div class="pts"><strong class="${lastPts[o.g]!==undefined&&lastPts[o.g]!==o.p?'pop':''}">${o.p}</strong><span>${pw(o.p)}</span></div>
+    <div class="wl">فوز ${o.w} · تعادل ${o.d} · خسارة ${o.l}</div></div>`).join('');
   b.querySelectorAll('.team').forEach(el=>{const a=before[el.dataset.g];if(!a)return;const n=el.getBoundingClientRect();const dx=a.left-n.left,dy=a.top-n.top;if(!dx&&!dy)return;
     el.style.transition='none';el.style.transform=`translate(${dx}px,${dy}px)`;requestAnimationFrame(()=>{el.style.transition='transform .6s cubic-bezier(.2,.8,.2,1)';el.style.transform='';});});
   s.forEach(o=>lastPts[o.g]=o.p);
@@ -276,9 +282,9 @@ const renderRounds=()=>{
     return `<section class="round${fin?' final':''}${ri===nowIdx?' now':''}${done?' done':''}">
       <div class="rt"><b>الجولة ${ORD[ri]}</b>${st}</div>
       ${r.map(m=>{const w=res[m.id];
-        const btn=g=>`<button type="button" class="pick${w===g?' win':w?' lose':''}" style="--gc:${GC[g]}" data-m="${m.id}" data-g="${g}" aria-pressed="${w===g}"><span class="tag">فاز</span><span class="d">${g}</span>المجموعة ${g}</button>`;
+        const btn=g=>`<button type="button" class="pick${w===g?' win':w==='D'?' tie':w?' lose':''}" style="--gc:${GC[g]}" data-m="${m.id}" data-g="${g}" aria-pressed="${w===g}"><span class="tag">فاز</span><span class="d">${g}</span>المجموعة ${g}</button>`;
         return `<div class="match"><div class="gm"><b>${GAMES[m.g-1]}</b>${fin?' · لجميع المجموعات':''}</div>
-          <div class="vs${fin?' four':''}">${fin?m.t.map(btn).join(''):btn(m.t[0])+'<em>ضد</em>'+btn(m.t[1])}</div></div>`;}).join('')}
+          <div class="vs${fin?' four':''}">${fin?m.t.map(btn).join(''):btn(m.t[0])+`<button type="button" class="pick draw${w==='D'?' win':''}" data-m="${m.id}" data-g="D" aria-pressed="${w==='D'}"><span class="tag">تعادل</span>تعادل</button>`+btn(m.t[1])}</div></div>`;}).join('')}
     </section>`;}).join('')||'<p class="hint">انتهت جميع الجولات. اعرض الترتيب النهائي.</p>';
 };
 
@@ -286,7 +292,7 @@ const render=()=>{renderBoard();renderRounds();};
 
 $('grid').addEventListener('click',e=>{
   const b=e.target.closest('.pick');if(!b)return;
-  const id=b.dataset.m,g=+b.dataset.g;
+  const id=b.dataset.m,g=b.dataset.g==='D'?'D':+b.dataset.g;
   hist.push({id,prev:res[id]||null});
   if(res[id]===g)delete res[id];else res[id]=g;
   save();render();
@@ -306,10 +312,10 @@ const openFinal=()=>{
   $('ovt').textContent=all?'الترتيب النهائي':'الترتيب الحالي';
   const lead=s.filter(o=>o.rank===1);
   $('ovs').textContent=all?(lead.length>1?'تعادل في المركز الأول':'مبروك للمجموعة '+lead[0].g):'بعد '+done+' من '+MATCHES.length+' مواجهة';
-  const step=(o,cls)=>`<div class="step ${cls} h${o.rank}" style="--gc:${GC[o.g]}"><div class="gdot">${o.g}</div><b>المجموعة ${o.g}</b><div class="pp">${o.p} ${o.p===2?'نقطتان':o.p>=3?'نقاط':'نقطة'}</div><div class="blk">${o.rank}</div></div>`;
+  const step=(o,cls)=>`<div class="step ${cls} h${o.rank}" style="--gc:${GC[o.g]}"><div class="gdot">${o.g}</div><b>المجموعة ${o.g}</b><div class="pp">${o.p} ${pw(o.p)}</div><div class="blk">${o.rank}</div></div>`;
   $('podium').innerHTML=step(s[1],'s2')+step(s[0],'s1')+step(s[2],'s3');
   const f=s[3];
-  $('rest').innerHTML=`<div class="fourth" style="--gc:${GC[f.g]}"><span>المركز ${ordinal(f.rank)}</span><div class="gdot">${f.g}</div><b>المجموعة ${f.g}</b><span>${f.p} ${f.p===2?'نقطتان':f.p>=3?'نقاط':'نقطة'}</span></div>`;
+  $('rest').innerHTML=`<div class="fourth" style="--gc:${GC[f.g]}"><span>المركز ${ordinal(f.rank)}</span><div class="gdot">${f.g}</div><b>المجموعة ${f.g}</b><span>${f.p} ${pw(f.p)}</span></div>`;
   $('ov').classList.add('on');$('close').focus();
   if(all&&!matchMedia('(prefers-reduced-motion: reduce)').matches)confetti();
 };
@@ -329,7 +335,7 @@ $('close').addEventListener('click',()=>{fxRun++;$('ov').classList.remove('on');
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){fxRun++;$('ov').classList.remove('on');$('dlg').classList.remove('on');}});
 $('copy').addEventListener('click',async()=>{
   const s=standings();
-  const txt='نتائج الألعاب الحركية – النشاط الختامي\n'+s.map(o=>'المركز '+ordinal(o.rank)+': المجموعة '+o.g+' ('+o.p+' '+(o.p===2?'نقطتان':o.p>=3?'نقاط':'نقطة')+')').join('\n');
+  const txt='نتائج الألعاب الحركية – النشاط الختامي\n'+s.map(o=>'المركز '+ordinal(o.rank)+': المجموعة '+o.g+' ('+o.p+' '+pw(o.p)+')').join('\n');
   try{await navigator.clipboard.writeText(txt);$('note').textContent='تم نسخ النتائج';}catch(e){$('note').textContent='تعذّر النسخ من هذا المتصفح';}
   setTimeout(()=>$('note').textContent='',3000);
 });
