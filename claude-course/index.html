@@ -318,6 +318,12 @@ a.arow:hover{transform:translateX(-6px);border-color:var(--teal)}
 .hs.on{transform:scale(1.35);box-shadow:0 0 0 10px rgba(195,230,110,.45)}
 /* models */
 .mdls .card{display:flex;flex-direction:column;gap:10px}
+.mdls .fb{background:#111518;border:2px solid var(--lime);box-shadow:0 6px 0 var(--lime-d);color:#F2F5F6}
+.mdls .fb .nm{color:var(--lime)}
+.mdls .fb small{color:#C4CDD2}
+.mdls .fb small em{font-style:normal;color:var(--lime);font-weight:700}
+.mdls .fb .meter i{background:#2A3036}
+.mdls .fb .meter i::after{background:var(--lime)}
 .mdls .nm{font-size:38px;font-weight:700;direction:ltr;text-align:right;line-height:1.1}
 .meter{display:flex;gap:8px;margin-top:6px}
 .meter i{flex:1;height:10px;border-radius:5px;background:#E1E8EB;position:relative;overflow:hidden}
@@ -754,11 +760,12 @@ a.arow:hover{transform:translateX(-6px);border-color:var(--teal)}
 </div>
 </div></div>
 
-<div class="blk item fx-zoom"><div class="bh"><h3>أي نموذج <em class="lat">Model</em> أختار؟</h3></div><div class="body"><div class="g3 mdls">
-<div class="card hov st"><span class="nm">Haiku</span><b>سريع وخفيف</b><div class="meter"><i class="f" style="--j:0"></i><i style="--j:1"></i><i style="--j:2"></i></div><small class="mut">للمهام البسيطة والسريعة</small></div>
-<div class="card hov st" style="--i:1;border-color:var(--teal)"><span class="nm hl">Sonnet</span><b>التوازن اليومي <span class="tag l">اليومي</span></b><div class="meter"><i class="f" style="--j:0"></i><i class="f" style="--j:1"></i><i style="--j:2"></i></div><small class="mut">لأغلب ما ستصنعه اليوم</small></div>
-<div class="card hov st" style="--i:2"><span class="nm">Opus</span><b>الأقوى للمهام المعقدة</b><div class="meter"><i class="f" style="--j:0"></i><i class="f" style="--j:1"></i><i class="f" style="--j:2"></i></div><small class="mut">للمواقع والتصاميم الكبيرة</small></div>
-</div><div class="strip st" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 22h4M15.1 14c.2-1 .7-1.7 1.4-2.5A4.7 4.7 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.8 1.2 1.5 1.4 2.5"/></svg>القاعدة: الافتراضي يكفي غالبًا.. والأقوى للمواقع والتصاميم الكبيرة.</div></div></div>
+<div class="blk item fx-zoom"><div class="bh"><h3>أي نموذج <em class="lat">Model</em> أختار؟</h3></div><div class="body"><div class="g4 mdls">
+<div class="card hov st"><span class="nm">Haiku</span><b>سريع وخفيف</b><div class="meter"><i class="f" style="--j:0"></i><i style="--j:1"></i><i style="--j:2"></i><i style="--j:3"></i></div><small class="mut">للمهام البسيطة والسريعة</small></div>
+<div class="card hov st" style="--i:1;border-color:var(--teal)"><span class="nm hl">Sonnet</span><b>التوازن اليومي <span class="tag l">اليومي</span></b><div class="meter"><i class="f" style="--j:0"></i><i class="f" style="--j:1"></i><i style="--j:2"></i><i style="--j:3"></i></div><small class="mut">لأغلب ما ستصنعه اليوم</small></div>
+<div class="card hov st" style="--i:2"><span class="nm">Opus</span><b>الأقوى للمهام المعقدة</b><div class="meter"><i class="f" style="--j:0"></i><i class="f" style="--j:1"></i><i class="f" style="--j:2"></i><i style="--j:3"></i></div><small class="mut">للمواقع والتصاميم الكبيرة</small></div>
+<div class="card hov st fb" style="--i:3"><span class="nm">Fable</span><b>قمة الجودة <span class="tag l">الأذكى</span></b><div class="meter"><i class="f" style="--j:0"></i><i class="f" style="--j:1"></i><i class="f" style="--j:2"></i><i class="f" style="--j:3"></i></div><small>نتائجه الأفضل.. لكنه <em>يستهلك رصيدك بسرعة</em>، فادّخره لما يستحق.</small></div>
+</div><div class="strip st" style="--i:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 22h4M15.1 14c.2-1 .7-1.7 1.4-2.5A4.7 4.7 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.8 1.2 1.5 1.4 2.5"/></svg>القاعدة: الافتراضي يكفي غالبًا.. وارفع المستوى كلما كبرت المهمة واستحقّت رصيدها.</div></div></div>
 
 <div class="blk item fx-zoom"><div class="bh"><h3>أدوات <em class="lat">Claude</em> الأساسية</h3><p>تنقّل بين المفاهيم الخمسة.</p></div><div class="body">
 <div class="tabs st" role="tablist" aria-label="مفاهيم Claude" data-tabs>
