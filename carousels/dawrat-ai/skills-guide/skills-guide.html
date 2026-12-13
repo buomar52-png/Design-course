@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>دليل المهارات، دورة الذكاء الاصطناعي — نهاري</title>
+<style>
+@font-face{font-family:"Orn";src:url(../f/amiri-quran-arabic-400-normal.woff2);unicode-range:U+FD3E-FD3F,U+FDFA,U+FDFD}
+@font-face{font-family:"PlexLat";src:url(../f/plex-r.ttf);font-weight:400;unicode-range:U+0000-00FF}
+@font-face{font-family:"PlexLat";src:url(../f/plex-sb.ttf);font-weight:600 700;unicode-range:U+0000-00FF}
+@font-face{font-family:"Plex";src:url(../f/ibm-plex-sans-arabic-arabic-300-normal.woff2);font-weight:300}
+@font-face{font-family:"Plex";src:url(../f/ibm-plex-sans-arabic-arabic-400-normal.woff2);font-weight:400}
+@font-face{font-family:"Plex";src:url(../f/ibm-plex-sans-arabic-arabic-500-normal.woff2);font-weight:500}
+@font-face{font-family:"Plex";src:url(../f/ibm-plex-sans-arabic-arabic-600-normal.woff2);font-weight:600}
+@font-face{font-family:"Plex";src:url(../f/ibm-plex-sans-arabic-arabic-700-normal.woff2);font-weight:700}
+
+:root{
+  --bg:#f4f6f5; --bg2:#ffffff; --line:rgba(14,44,58,.055);
+  --text:#0f1316; --muted:#5f6970; --dim:#8a939a;
+  --blue:#1a7d9e; --sky:#65bdd5; --lime:#c4e773; --limeD:#4d7410; --olive:#c4e773; --card:#ffffff; --border:#e2e7ea; --soft:#3a4249;
+}
+@page{size:1080px 1350px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{font-family:"Orn","PlexLat","Plex",sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
+
+.slide{
+  width:1080px;height:1350px;position:relative;overflow:hidden;page-break-after:always;
+  background:
+    radial-gradient(circle 620px at 100% 0%, rgba(101,189,213,.20), transparent 70%),
+    radial-gradient(circle 560px at 0% 100%, rgba(196,231,115,.22), transparent 70%),
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0/54px 54px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0/54px 54px,
+    var(--bg);
+  display:flex;flex-direction:column;padding:120px 110px 0;
+}
+.slide:last-child{page-break-after:auto}
+
+/* header */
+.head{display:flex;align-items:center;gap:18px;font-size:28px;font-weight:500;color:var(--muted)}
+.head::before{content:"";width:5px;height:40px;background:var(--blue);border-radius:3px}
+.count{margin-inline-start:auto;font-size:24px;color:var(--dim);font-weight:400;letter-spacing:.04em}
+
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:60px}
+
+p.t{font-size:58px;line-height:1.75;font-weight:400;text-align:right}
+p.t + p.t{margin-top:28px}
+p.s{font-size:44px;line-height:1.8;font-weight:400;color:var(--soft)}
+b{font-weight:700;color:var(--blue)}
+.lime{color:var(--text);font-weight:700;background:linear-gradient(transparent 56%,rgba(196,231,115,.85) 56%,rgba(196,231,115,.85) 90%,transparent 90%);padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+.tag{align-self:flex-start;display:inline-block;background:var(--lime);color:#1c2806;
+  font-size:40px;font-weight:700;padding:10px 30px 16px;border-radius:12px;margin-bottom:56px}
+
+.verse{text-align:center;margin:64px 0 0}
+.verse .v{font-size:56px;line-height:1.95;font-weight:500;color:var(--text)}
+.verse .br{color:var(--blue);font-size:60px}
+.verse .ref{margin-top:14px;font-size:28px;color:var(--muted)}
+
+.note{margin-top:70px;background:var(--card);border:1px solid var(--border);border-radius:28px;padding:44px 52px;box-shadow:0 8px 0 0 #e3e9ec}
+.note .lbl{font-size:28px;color:var(--blue);font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:14px}
+.note .lbl::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--lime)}
+.note p{font-size:44px;line-height:1.7}
+.note .src{font-size:26px;color:var(--muted);margin-top:18px}
+
+.hadith{margin-top:60px;border-inline-start:6px solid #9fcb3c;padding:16px 44px 20px;background:linear-gradient(270deg,rgba(196,231,115,.28),rgba(196,231,115,0));border-radius:0 18px 18px 0}
+.hadith p{font-size:52px;line-height:1.85;font-weight:500}
+.hadith .ref{font-size:28px;color:var(--muted);margin-top:12px}
+
+.foot{height:120px;display:flex;align-items:center;justify-content:center;font-family:"PlexLat";font-size:26px;color:var(--dim);letter-spacing:.02em;position:relative}
+.swipe{position:absolute;left:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:12px;font-family:"Plex";font-size:24px;color:var(--muted)}
+.swipe svg{width:40px;height:40px}
+.send{position:absolute;left:0;top:50%;transform:translateY(-55%);width:84px;height:84px}
+
+/* cover */
+.cover .body{justify-content:flex-start;padding-top:40px;padding-bottom:40px}
+.cover .kicker{font-size:34px;color:var(--lime);font-weight:600;margin-bottom:10px}
+.cover h1{font-size:176px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.cover h1 span{color:var(--blue)}
+.cover .rule{width:140px;height:6px;background:var(--blue);border-radius:3px;margin:46px 0 46px}
+.cover .sub{font-size:50px;line-height:1.7;color:#c9cdd2;font-weight:400}
+.ring{position:absolute;left:-250px;bottom:150px;width:600px;height:600px;transform:rotate(180deg)}
+
+.cover h1.ct{font-size:112px;line-height:1.45;font-weight:700}
+.cover h1.ct span{font-size:170px;line-height:1.15;color:var(--blue);display:inline-block;margin:6px 0}
+.cover h1.ct em{display:block;margin-top:-6px;font-style:normal;font-size:52px;font-weight:500;color:var(--muted)}
+.big-q{font-size:200px;line-height:1;color:var(--blue);opacity:.18;font-family:"Plex";position:absolute;top:150px;left:100px}
+.ice{position:absolute;left:50px;top:500px;width:330px;height:330px}
+.kk{display:inline-block;align-self:flex-start;font-size:32px;font-weight:600;color:#1c2806;background:var(--lime);padding:8px 26px 14px;border-radius:999px;margin-bottom:30px}
+.cv2 h1{font-size:116px;line-height:1.3;font-weight:700}
+.cv2 h1 span{color:var(--blue)}
+.cv2 .sub{font-size:40px;color:var(--soft);margin-top:24px;line-height:1.6}
+.ax{display:flex;flex-direction:column;gap:24px;margin-top:40px}
+.axi{display:flex;gap:30px;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-radius:28px;padding:30px 38px 34px;box-shadow:0 8px 0 0 #e3e9ec}
+.axi .n{font-family:"PlexLat";font-weight:600;font-size:30px;color:var(--blue);background:rgba(101,189,213,.16);border-radius:16px;min-width:74px;height:74px;display:flex;align-items:center;justify-content:center;flex:none}
+.axi .h{font-size:44px;font-weight:700;line-height:1.4}
+.axi .h i{font-style:normal;font-family:"PlexLat";font-weight:400;font-size:26px;color:var(--muted)}
+.axi .d{font-size:32px;line-height:1.65;color:var(--soft);margin-top:6px}
+.outs{display:flex;gap:22px;margin-top:40px}
+.out{flex:1;background:var(--card);border:1px solid var(--border);border-radius:26px;padding:30px 20px;text-align:center;box-shadow:0 8px 0 0 #e3e9ec}
+.out svg{width:84px;height:84px}
+.out p{font-size:34px;font-weight:700;margin-top:12px;line-height:1.4}
+.cta{margin-top:70px;background:var(--text);color:#fff;border-radius:34px;padding:44px 48px;display:flex;align-items:center;justify-content:space-between}
+.cta p{font-size:54px;font-weight:700;line-height:1.4}
+.cta p span{color:var(--lime)}
+.cta svg{width:90px;height:90px;flex:none}
+.cv2 h1.c3{font-size:104px;line-height:1.25}
+.cv2 h1.c3 span{display:block;font-size:200px;line-height:1.15;color:var(--blue)}
+.aud-l{font-size:30px;color:var(--muted);margin-top:60px;display:flex;align-items:center;gap:14px}
+.aud-l::before{content:"";width:12px;height:12px;border-radius:50%;background:#b4dc52}
+.aud{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px}
+.aud span{font-size:38px;font-weight:600;padding:14px 30px 20px;border-radius:999px;background:var(--card);border:1px solid var(--border);box-shadow:0 6px 0 0 #e3e9ec}
+.aud span.on{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 6px 0 0 #135f78}
+.info{display:flex;flex-direction:column;gap:14px;margin-top:40px;border-top:1px solid var(--border);padding-top:32px}
+.info .it{display:flex;align-items:center;gap:20px;font-size:38px;font-weight:600;line-height:1.35}
+.info .it svg{width:58px;height:58px;flex:none;background:rgba(101,189,213,.14);border-radius:16px;padding:10px}
+.info small{display:block;font-size:24px;color:var(--muted);font-weight:400}
+.axi.c{padding:24px 34px 28px}
+.axi.c .h{font-size:42px}
+.axi.c .d{font-size:31px}
+.fits{display:flex;flex-direction:column;gap:22px;margin-top:40px}
+.fi{display:flex;gap:24px;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-radius:26px;padding:28px 34px;box-shadow:0 8px 0 0 #e3e9ec}
+.fi svg{width:52px;height:52px;flex:none;margin-top:6px}
+.fi p{font-size:38px;line-height:1.6}
+.tl{position:relative;padding-right:110px}
+.tl::before{content:"";position:absolute;right:40px;top:50px;bottom:200px;width:8px;border-radius:4px;background:var(--blue)}
+.node{position:relative;display:flex;align-items:center;min-height:100px}
+.node .dot{position:absolute;right:-110px;width:88px;height:88px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.node.a .dot{background:#fff;border:10px solid #9aa3a9}
+.node.b .dot{background:var(--blue);border:10px solid #fff;box-shadow:0 0 0 22px rgba(196,231,115,.25)}
+.node.b .dot svg{width:44px;height:44px}
+.node h3{font-size:72px;font-weight:700;line-height:1.3}
+.node.a h3{color:#8a939a}
+.node.b h3{color:var(--blue)}
+.node.b{margin-top:240px}
+.pills{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:18px}
+.pills > span{font-size:42px;font-weight:500;color:var(--soft);background:var(--card);border:1px solid var(--border);border-radius:22px;padding:16px 32px 22px;box-shadow:0 8px 0 0 #e3e9ec;display:flex;align-items:center;gap:16px}
+.pills > span::before{content:"";width:14px;height:14px;border-radius:50%;background:#c9d2d7}
+.pills > span.on{background:var(--lime);color:#1c2806;font-weight:700;font-size:50px;border-color:var(--lime);box-shadow:0 8px 0 0 #9fcb3c}
+.pills > span.on::before{background:#7aa62a}
+.cover .ph-panel{position:absolute;left:0;bottom:0;width:480px;height:470px;border-radius:0 70px 0 0;background:linear-gradient(160deg,#1a7d9e 0%,#4fb0cc 55%,#b4dc52 115%)}
+.cover .ph{position:absolute;left:-40px;bottom:0;width:580px;height:auto}
+.cover .aud,.cover .info{max-width:510px;align-self:flex-start}
+.cover .aud{justify-content:flex-start}
+.cover .info .it{font-size:32px}
+.cover .info .it svg{width:52px;height:52px}
+.cover .aud span{font-size:34px}
+.cover .foot .swipe{left:auto;right:0}
+.cover .foot > span{position:absolute;right:170px}
+.cv2 h1.c3 span.en{font-family:"PlexLat";font-weight:700;font-size:190px;line-height:1.2;letter-spacing:-.02em;text-align:right;margin-top:8px}
+.made{margin-top:60px;font-size:32px;color:var(--soft);display:flex;align-items:center;gap:14px;border-top:1px dashed #c9d2d7;padding-top:30px}
+.made svg{width:30px;height:30px;flex:none}
+.cover .aud-l{margin-top:44px}
+.cover .aud{max-width:none;align-self:stretch;flex-wrap:nowrap;gap:10px;margin-top:14px;justify-content:flex-start}
+.cover .aud span{font-size:26px;padding:10px 18px 14px;box-shadow:0 4px 0 0 #e3e9ec}
+.cover .aud span.on{box-shadow:0 4px 0 0 #135f78}
+.cover .info{gap:24px;margin-top:30px;padding-top:28px}
+.cover .info .it{font-size:30px;gap:16px}
+.cover .info .it svg{width:48px;height:48px;padding:9px}
+.cover .info small{font-size:22px}
+.cover .info .tm{display:block;font-size:24px;font-weight:500;color:var(--soft)}
+.req{display:flex;flex-direction:column;gap:24px;margin-top:44px}
+.rq{display:flex;gap:30px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:28px;padding:32px 38px;box-shadow:0 8px 0 0 #e3e9ec}
+.rq .ri{width:110px;height:110px;flex:none;border-radius:26px;background:rgba(101,189,213,.14);display:flex;align-items:center;justify-content:center}
+.rq .ri svg{width:68px;height:68px}
+.rq .rn{font-family:"PlexLat";font-weight:600;font-size:24px;color:var(--blue)}
+.rq .h{font-size:46px;font-weight:700;line-height:1.4}
+.rq .d{font-size:32px;color:var(--soft);line-height:1.6;margin-top:4px}
+.opt-l{margin-top:50px;font-size:30px;color:var(--muted);display:flex;align-items:center;gap:14px}
+.opt-l::after{content:"";flex:1;height:0;border-top:1.5px dashed #c9d2d7}
+.rq.off{margin-top:20px;background:transparent;box-shadow:none;border:1.5px dashed #c9d2d7;padding:22px 38px}
+.rq.off .ri{width:80px;height:80px;background:rgba(154,163,169,.15)}
+.rq.off .ri svg{width:50px;height:50px}
+.rq.off .h{font-size:40px;color:var(--soft)}
+.outs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.out{display:flex;align-items:center;gap:22px;text-align:right;padding:26px 30px}
+.out svg{width:76px;height:76px;flex:none}
+.out p{margin-top:0;font-size:36px}
+.cta{margin-top:50px}
+.mlogo{position:absolute;left:110px;top:80px;width:130px;height:130px;z-index:2}
+
+.en{font-family:PlexLat,Plex,sans-serif;unicode-bidi:isolate;direction:ltr}
+.ui{font-family:PlexLat,Plex,sans-serif;unicode-bidi:isolate;direction:ltr;display:inline-block;background:var(--text);color:#fff;font-weight:600;font-size:.8em;border-radius:10px;padding:2px 14px 4px;margin:0 4px;line-height:1.5}
+.mlogo{position:absolute;left:110px;top:80px;width:130px;height:130px;z-index:2}
+.pt{display:flex;align-items:center;gap:22px}
+.pt .ic{width:96px;height:96px;border-radius:26px;background:rgba(101,189,213,.16);display:flex;align-items:center;justify-content:center;flex:none}
+.pt .ic svg{width:56px;height:56px}
+.pt h2{font-size:60px;line-height:1.25;font-weight:700}
+.pt h2 small{display:block;font-size:30px;font-weight:500;color:var(--muted)}
+.steps{margin-top:28px;position:relative}
+.steps::before{content:"";position:absolute;right:31px;top:30px;bottom:40px;width:3px;background:repeating-linear-gradient(to bottom,#c9d2d7 0 8px,transparent 8px 16px)}
+.st{position:relative;display:flex;gap:26px;align-items:flex-start;margin-bottom:16px}
+.st .n{width:64px;height:64px;border-radius:50%;background:var(--blue);color:#fff;font-family:PlexLat;font-weight:700;font-size:30px;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 0 0 8px #f4f6f5}
+.st.last .n{background:#b4dc52;color:#1c2806}
+.st .tx{flex:1;background:var(--card);border:1px solid var(--border);border-radius:22px;padding:14px 26px 16px;box-shadow:0 6px 0 0 #e3e9ec}
+.st .tx b{display:block;font-size:33px;line-height:1.45;color:var(--text)}
+.st .tx p{font-size:26px;line-height:1.6;color:var(--soft);margin-top:4px}
+.link{display:flex;align-items:center;justify-content:space-between;margin-top:6px;background:var(--text);color:#fff;border-radius:22px;padding:14px 28px;text-decoration:none}
+.link p{font-size:32px;font-weight:700}
+.link small{display:block;font-family:PlexLat;font-size:20px;font-weight:400;color:#9fb0b8;direction:ltr;text-align:right}
+.link .go{width:62px;height:62px;border-radius:50%;background:var(--lime);display:flex;align-items:center;justify-content:center;flex:none}
+.link .go svg{width:30px;height:30px}
+.tip{margin-top:12px;background:#fff7e8;border:1.5px solid #f0d39a;border-radius:20px;padding:12px 24px;font-size:25px;line-height:1.6}
+.tip b{color:#9a6512}
+.toc{margin-top:46px;display:flex;flex-direction:column;gap:18px}
+.toc a{display:flex;align-items:center;gap:24px;background:var(--card);border:1px solid var(--border);border-radius:24px;padding:22px 28px;box-shadow:0 6px 0 0 #e3e9ec;text-decoration:none;color:var(--text)}
+.toc .ic{width:76px;height:76px;border-radius:20px;background:rgba(101,189,213,.16);display:flex;align-items:center;justify-content:center;flex:none}
+.toc .ic svg{width:44px;height:44px}
+.toc b{font-size:40px;display:block;line-height:1.35}
+.toc small{font-size:26px;color:var(--muted)}
+.toc .pg{margin-inline-start:auto;font-family:Plex,PlexLat;font-size:24px;color:var(--dim)}
+.price{display:flex;gap:18px;margin-top:22px}
+.price div{flex:1;background:var(--card);border:1px solid var(--border);border-radius:24px;padding:12px 24px;box-shadow:0 6px 0 0 #e3e9ec}
+.price div.on{border:2.5px solid var(--blue)}
+.price b{display:block;font-family:PlexLat;font-size:48px;line-height:1.2;color:var(--blue)}
+.price b small{font-family:Plex;font-size:24px;color:var(--muted);font-weight:400}
+.price p{font-size:26px;color:var(--soft)}
+.price div{position:relative}
+.price .pick{position:absolute;top:-18px;left:18px;background:#b4dc52;color:#1c2806;font-family:Plex;font-weight:700;font-size:22px;border-radius:999px;padding:3px 16px 6px}
+.price div.on{background:#f2fbff}
+.price div.off{opacity:.55}
+.price div.off b{color:var(--muted)}
+.price strong{color:var(--blue)}
+.chk{display:flex;flex-direction:column;gap:20px;margin-top:40px}
+.chk div{display:flex;gap:22px;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-radius:22px;padding:22px 28px;box-shadow:0 6px 0 0 #e3e9ec}
+.chk svg{width:46px;height:46px;flex:none;margin-top:4px}
+.chk p{font-size:34px;line-height:1.55}
+
+.toc{margin-top:34px;gap:14px}
+.toc a{padding:14px 24px}
+.toc .ic{width:64px;height:64px}
+.toc .ic svg{width:38px;height:38px}
+.toc b{font-size:34px}
+.toc small{font-size:23px}
+.cmd{direction:ltr;text-align:left;font-family:PlexLat,Plex,sans-serif;background:#0f1316;color:#e8f3f6;border-radius:18px;padding:16px 24px;font-size:26px;line-height:1.5;margin-top:8px;unicode-bidi:isolate}
+.cmd i{font-style:normal;color:#b4dc52}
+.tree{margin-top:34px;background:var(--card);border:1px solid var(--border);border-radius:28px;padding:30px 36px;box-shadow:0 8px 0 0 #e3e9ec}
+.tree .row{display:flex;align-items:center;gap:18px;font-size:32px;line-height:1.5;padding:8px 0}
+.tree .row .f{direction:ltr;font-family:PlexLat,Plex;font-weight:600;font-size:30px;unicode-bidi:isolate}
+.tree .row small{font-size:26px;color:var(--muted)}
+.tree .in1{padding-right:56px;border-right:2px dashed #c9d2d7;margin-right:22px}
+.tree svg{width:38px;height:38px;flex:none}
+.kw{margin-top:30px;display:flex;flex-direction:column;gap:16px}
+.kw .r{display:flex;align-items:center;gap:18px;background:var(--card);border:1px solid var(--border);border-radius:22px;padding:16px 24px;box-shadow:0 6px 0 0 #e3e9ec}
+.kw .r b{font-size:32px;min-width:220px;color:var(--text)}
+.kw .r .ch{display:flex;flex-wrap:wrap;gap:8px;direction:ltr;justify-content:flex-end;flex:1}
+.kw .r .ch span{font-family:PlexLat;font-size:22px;font-weight:600;color:var(--blue);background:rgba(101,189,213,.14);border-radius:999px;padding:4px 14px 6px}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+.feat div{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:22px 24px;box-shadow:0 6px 0 0 #e3e9ec}
+.feat .n{font-family:PlexLat;font-weight:700;font-size:26px;color:#1c2806;background:#b4dc52;border-radius:12px;padding:2px 12px;display:inline-block}
+.feat b{display:block;font-size:34px;line-height:1.4;margin-top:10px;color:var(--text)}
+.feat p{font-size:25px;line-height:1.55;color:var(--soft);margin-top:6px}
+.warn2{margin-top:28px;display:flex;flex-direction:column;gap:14px}
+.warn2 div{display:flex;gap:18px;align-items:flex-start;background:#fff1f0;border:1.5px solid #f3c1bc;border-radius:20px;padding:16px 24px}
+.warn2 svg{width:40px;height:40px;flex:none;margin-top:2px}
+.warn2 p{font-size:30px;line-height:1.55}
+</style>
+</head>
+<body>
+<section class="slide cover cv2"><img class="mlogo" src="../maher.svg" alt="ماهر">
+<div class="body" style="justify-content:center;padding-bottom:30px">
+<span class="kk">دورة أساسيات <span class="en">Claude</span></span>
+<h1 style="font-size:100px;line-height:1.3;font-weight:700">دليل المهارات<br><span style="font-size:74px;color:var(--soft);font-weight:500">في </span><span dir="ltr" style="font-family:PlexLat;color:var(--blue);font-size:90px">Claude Code</span></h1>
+<p style="font-size:34px;color:var(--soft);margin-top:18px;line-height:1.6">ابحث عن مهارة في تخصصك على <span class="en">GitHub</span>، وثبّتها، واعرف المميّز منها.</p>
+<div class="toc">
+<a><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1a7d9e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.2 5.3L20 8l-4.4 3.8L17 18l-5-3-5 3 1.4-6.2L4 8l5.8-.7z" fill="#b4dc52" fill-opacity=".45"/></svg></span><div><b>ما هي المهارة؟</b><small>وكيف تبدو من الداخل</small></div><span class="pg">صفحة ٢</span></a>
+<a><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1a7d9e" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span><div><b>البحث في تخصصك</b><small>كلمات بحث جاهزة لكل تخصص</small></div><span class="pg">صفحة ٣</span></a>
+<a><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1a7d9e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span><div><b>التثبيت</b><small>طريقتان سهلتان</small></div><span class="pg">صفحة ٥</span></a>
+<a><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1a7d9e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><b>المهارة المميّزة</b><small>كيف تختار مهارة جيدة وآمنة</small></div><span class="pg">صفحة ٧</span></a>
+</div></div><div class="foot"><span dir="ltr">@abdulla_7amdan</span></div></section>
+<section class="slide"><div class="head">دليل المهارات<span class="count">٢ / ٨</span></div><div class="body" style="justify-content:flex-start;padding-top:0">
+<div class="pt"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1a7d9e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.2 5.3L20 8l-4.4 3.8L17 18l-5-3-5 3 1.4-6.2L4 8l5.8-.7z" fill="#b4dc52" fill-opacity=".45"/></svg></span><h2>ما هي المهارة؟<small><span class="en">Skill</span></small></h2></div>
+<p style="font-size:38px;line-height:1.75;margin-top:30px">المهارة <b>ملف تعليمات</b> يعلّم <span class="en">Claude</span> طريقة عمل محددة..<br>مثل: تصميم كاروسيل بهويتك، أو تحضير درس، أو تلخيص كتاب.</p>
+<p style="font-size:32px;color:var(--soft);margin-top:14px">وبعد تثبيتها، يستخدمها <span class="en">Claude</span> تلقائيًا عندما يحتاجها.</p>
+<div class="tree">
+<div class="row"><svg viewBox="0 0 24 24" fill="#65bdd5" fill-opacity=".35" stroke="#1a7d9e" stroke-width="1.6" stroke-linejoin="round"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2h8.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg><span class="f">carousel-design/</span><small>مجلد المهارة</small></div>
+<div class="in1">
+<div class="row"><svg viewBox="0 0 24 24" fill="#b4dc52" fill-opacity=".5" stroke="#1a7d9e" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4" fill="none"/></svg><span class="f">SKILL.md</span><small>الملف الأساسي: الاسم، والوصف، والتعليمات</small></div>
+<div class="row"><svg viewBox="0 0 24 24" fill="#fff" stroke="#1a7d9e" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4" fill="none"/></svg><span class="f">examples/</span><small>أمثلة (اختياري)</small></div>
+<div class="row"><svg viewBox="0 0 24 24" fill="#fff" stroke="#1a7d9e" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4" fill="none"/></svg><span class="f">assets/</span><small>خطوط، شعارات، قوالب (اختياري)</small></div>
+</div></div>
+<div class="tip" style="margin-top:24px"><b>القاعدة:</b> أي مجلد فيه ملف <span class="en">SKILL.md</span> هو مهارة.</div>
+</div><div class="foot"><span dir="ltr">@abdulla_7amdan</span></div></section>
+<section class="slide"><div class="head">دليل المهارات<span class="count">٣ / ٨</span></div><div class="body" style="justify-content:flex-start;padding-top:0">
+<div class="pt"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1a7d9e" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span><h2>البحث عن مهارة<small>على <span class="en">GitHub</span>، في تخصصك</small></h2></div>
+<div class="steps"><div class="st"><span class="n">1</span><div class="tx"><b>افتح <span class="en">github.com/search</span></b></div></div><div class="st"><span class="n">2</span><div class="tx"><b>اكتب: <span class="en">claude skill</span> + تخصصك بالإنجليزي</b><p>مثل: <span class="en">claude skill lesson plan</span></p></div></div><div class="st"><span class="n">3</span><div class="tx"><b>اختر <span class="ui">Repositories</span> من القائمة</b><p>لتظهر المستودعات فقط.</p></div></div><div class="st"><span class="n">4</span><div class="tx"><b>رتّب النتائج حسب <span class="ui">Most stars</span></b><p>الأكثر نجومًا = الأكثر استخدامًا وثقة.</p></div></div><div class="st last"><span class="n">5</span><div class="tx"><b>افتح المستودع وابحث عن <span class="en">SKILL.md</span></b><p>هذا يعني أنه مهارة جاهزة.</p></div></div></div><a class="link" href="https://github.com/search?q=claude+skill&type=repositories"><p>البحث في <span class="en">GitHub</span><small>github.com/search</small></p><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="#1c2806" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></div><div class="foot"><span dir="ltr">@abdulla_7amdan</span></div></section>
+<section class="slide"><div class="head">دليل المهارات<span class="count">٤ / ٨</span></div><div class="body" style="justify-content:flex-start;padding-top:0">
+<div class="pt"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1a7d9e" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span><h2>كلمات بحث جاهزة<small>أضفها بعد <span class="en">claude skill</span></small></h2></div>
+<div class="kw"><div class="r"><b>المعلّم</b><div class="ch"><span>lesson plan</span><span>quiz</span><span>worksheet</span></div></div><div class="r"><b>صانع المحتوى</b><div class="ch"><span>carousel</span><span>social media</span><span>copywriting</span></div></div><div class="r"><b>مقدّم الدورات</b><div class="ch"><span>presentation</span><span>slides</span><span>course outline</span></div></div><div class="r"><b>طالب الجامعة</b><div class="ch"><span>summarize</span><span>study notes</span><span>research</span></div></div></div>
+<p style="font-size:30px;color:var(--soft);margin-top:26px;line-height:1.6">وابدأ بالمستودع الرسمي من <span class="en">Anthropic</span>، ففيه مهارات للتصميم والعروض والمستندات:</p>
+<a class="link" href="https://github.com/anthropics/skills"><p>المهارات الرسمية <span class="en">anthropics/skills</span><small>github.com/anthropics/skills</small></p><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="#1c2806" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+</div><div class="foot"><span dir="ltr">@abdulla_7amdan</span></div></section>
+<section class="slide"><div class="head">دليل المهارات<span class="count">٥ / ٨</span></div><div class="body" style="justify-content:flex-start;padding-top:0">
+<div class="pt"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1a7d9e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span><h2>التثبيت: الطريقة الأسهل<small>اطلب من <span class="en">Claude Code</span> أن يثبّتها لك</small></h2></div>
+<div class="steps"><div class="st"><span class="n">1</span><div class="tx"><b>انسخ رابط المهارة من <span class="en">GitHub</span></b><p>رابط المجلد الذي فيه <span class="en">SKILL.md</span>.</p></div></div><div class="st"><span class="n">2</span><div class="tx"><b>افتح جلسة في <span class="en">claude.ai/code</span></b><p>على مستودعك.</p></div></div><div class="st last"><span class="n">3</span><div class="tx"><b>اكتب له هذا الطلب:</b></div></div></div><div class="prompt" style="margin-top:6px;background:#0f1316;color:#e8f3f6;border-radius:22px;padding:24px 30px;font-size:31px;line-height:1.7">«ثبّت هذه المهارة في مجلد <span class="en">.claude/skills</span> في مستودعي:<br><span class="en" style="color:#b4dc52">github.com/.../skill-name</span>»</div>
+<div class="tip"><b>النتيجة:</b> يحفظها <span class="en">Claude</span> في مستودعك، فتعمل تلقائيًا في كل جلسة جديدة على هذا المستودع.</div></div><div class="foot"><span dir="ltr">@abdulla_7amdan</span></div></section>
+<section class="slide"><div class="head">دليل المهارات<span class="count">٦ / ٨</span></div><div class="body" style="justify-content:flex-start;padding-top:0">
+<div class="pt"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1a7d9e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9l3 3-3 3M12.5 15h4.5"/></svg></span><h2>التثبيت: من سوق الإضافات<small>في <span class="en">Claude Code</span> على الكمبيوتر</small></h2></div>
+<div class="steps">
+<div class="st"><span class="n">1</span><div class="tx"><b>أضف مستودع المهارات</b><div class="cmd"><i>/plugin</i> marketplace add anthropics/skills</div></div></div>
+<div class="st"><span class="n">2</span><div class="tx"><b>ثبّت حزمة المهارات</b><div class="cmd"><i>/plugin</i> install document-skills@anthropic-agent-skills</div></div></div>
+<div class="st last"><span class="n">3</span><div class="tx"><b>تأكّد أنها ثُبّتت</b><div class="cmd"><i>/plugin</i> list</div></div></div>
+</div>
+<div class="tip"><b>طريقة يدوية:</b> انسخ مجلد المهارة كما هو إلى <span class="en">.claude/skills/</span> داخل مستودعك، أو إلى <span class="en">~/.claude/skills/</span> على جهازك لتعمل في كل مشاريعك.</div>
+</div><div class="foot"><span dir="ltr">@abdulla_7amdan</span></div></section>
+<section class="slide"><div class="head">دليل المهارات<span class="count">٧ / ٨</span></div><div class="body" style="justify-content:flex-start;padding-top:0">
+<div class="pt"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1a7d9e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><h2>مواصفات المهارة المميّزة<small>قبل أن تثبّت.. تأكّد من هذه الست</small></h2></div>
+<div class="feat"><div><span class="n">01</span><b>وصف واضح</b><p>في أعلى <span class="en">SKILL.md</span>: ماذا تفعل المهارة، ومتى تُستخدم.</p></div><div><span class="n">02</span><b>تعليمات محددة</b><p>خطوات قصيرة وواضحة، لا كلام عام.</p></div><div><span class="n">03</span><b>أمثلة حقيقية</b><p>نماذج لما تنتجه، حتى يفهم <span class="en">Claude</span> المطلوب.</p></div><div><span class="n">04</span><b>مصدر موثوق</b><p>نجوم كثيرة، وتحديث حديث، وصاحبها معروف.</p></div><div><span class="n">05</span><b>مهمة واحدة</b><p>تتقن شيئًا واحدًا، بدل أن تفعل كل شيء.</p></div><div><span class="n">06</span><b>مجرّبة</b><p>جرّبها على طلب بسيط قبل الاعتماد عليها.</p></div></div>
+</div><div class="foot"><span dir="ltr">@abdulla_7amdan</span></div></section>
+<section class="slide"><div class="head">دليل المهارات<span class="count">٨ / ٨</span></div><div class="body" style="justify-content:flex-start;padding-top:0">
+<div class="pt"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1a7d9e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><h2>علامات تحذير<small>إذا رأيت واحدة منها.. لا تثبّت المهارة</small></h2></div>
+<div class="warn2">
+<div><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#e0352b"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><p>تطلب منك <b>كلمة مرور</b> أو مفتاحًا سريًا.</p></div>
+<div><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#e0352b"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><p>فيها <b>ملفات برمجية</b> لا تفهم ماذا تفعل.</p></div>
+<div><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#e0352b"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><p>بلا وصف، أو من مصدر مجهول بلا نجوم.</p></div>
+</div>
+<div class="cc" style="background:var(--text);color:#fff;border-radius:30px;padding:34px 38px;margin-top:34px">
+<p style="font-size:28px;color:var(--lime);font-weight:600">نصيحة</p>
+<p style="font-size:34px;line-height:1.7;margin-top:8px">قبل التثبيت، اطلب من <span class="en">Claude</span>:<br><b style="color:#fff">«اقرأ هذه المهارة وأخبرني: ماذا تفعل؟ وهل هي آمنة؟»</b></p>
+<p style="font-size:28px;line-height:1.6;color:#c9d3d8;margin-top:14px">وبعد التثبيت، اسأله: «ما المهارات المتاحة لك؟» للتأكد أنها تعمل.</p>
+</div>
+</div><div class="foot"><span dir="ltr">@abdulla_7amdan</span></div></section>
+</body>
+</html>
