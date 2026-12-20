@@ -368,6 +368,7 @@ dialog .row button{white-space:nowrap}
   <h2>الإعدادات</h2>
   <p class="hint">بياناتك محفوظة على هذا الجهاز فقط. خذ نسخة احتياطية بين حين وآخر.</p>
   <ul class="list" style="margin-top:10px">
+    <li class="row"><div class="tx"><b>ملخص الأسبوع (PDF)</b><small>المواعيد وإنجاز المهام والأفكار في ملف مرتب</small><select class="mv" id="sumWeek" style="font-size:14.5px;margin-top:4px" aria-label="اختر الأسبوع"></select></div><button class="btn ghost" id="sumBtn" type="button">إنشاء</button></li>
     <li class="row"><div class="tx"><b>تصدير نسخة احتياطية</b><small>ملف JSON بالمهام والأفكار والمواعيد ونصوص التسجيلات</small></div><button class="btn ghost" id="expBtn" type="button">تصدير</button></li>
     <li class="row"><div class="tx"><b>استيراد نسخة</b><small>يستبدل البيانات الحالية بمحتوى الملف</small></div><button class="btn ghost" id="impBtn" type="button">استيراد</button><input type="file" id="impFile" accept="application/json,.json" hidden></li>
     <li class="row"><div class="tx"><b>لغة التفريغ الصوتي</b><small>اللهجة التي يُحوَّل بها الكلام إلى نص</small></div><select class="mv" id="langSel" style="font-size:15px"><option value="ar-SA">العربية (السعودية)</option><option value="ar-BH">العربية (البحرين)</option><option value="ar-KW">العربية (الكويت)</option><option value="ar-EG">العربية (مصر)</option><option value="ar-AE">العربية (الإمارات)</option></select></li>
@@ -795,7 +796,7 @@ $('#recList').addEventListener('click', async e => {
 
 /* ---------- settings / backup ---------- */
 const dlg = $('#moreDlg');
-$('#moreBtn').onclick = () => { $('#langSel').value = S.lang || 'ar-SA'; dlg.showModal(); };
+$('#moreBtn').onclick = () => { $('#langSel').value = S.lang || 'ar-SA'; fillWeeks(); resetSum(); dlg.showModal(); };
 $('#closeDlg').onclick = () => dlg.close();
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 $('#langSel').onchange = e => { S.lang = e.target.value; save(); toast('تغيّرت لغة التفريغ'); };
@@ -815,6 +816,247 @@ $('#impFile').onchange = async e => {
   } catch (err) { toast('الملف غير صالح'); }
   e.target.value = '';
 };
+
+/* ---------- week summary PDF ---------- */
+// تُرسم الصفحات على canvas (لتشكيل الحروف العربية بشكل صحيح) ثم تُجمع في ملف PDF بلا مكتبات خارجية
+const PDF_FONT = '"IBM Plex Sans Arabic",Tahoma,sans-serif';
+const PC = {ink:'#121619', soft:'#46525C', muted:'#66717A', faint:'#A3AEB5', teal:'#18799A', tealD:'#0E5470', tint:'#E2F0F5', lime:'#C3E66E', limeD:'#6F9A1E', line:'#DCE4E7'};
+const fNarrow = new Intl.DateTimeFormat('ar', {weekday:'short'});
+const fDayYear = new Intl.DateTimeFormat('ar-u-nu-arab', {day:'numeric', month:'long', year:'numeric'});
+
+async function buildWeekPages(ws) {
+  await Promise.all(['300', '400', '600', '700'].map(w => document.fonts.load(`${w} 20px "IBM Plex Sans Arabic"`).catch(() => {})));
+  const K = 2.5, PW = 595.28, PH = 841.89, M = 46, R = PW - M, L = M, W = R - L, BOTTOM = PH - 60;
+  const we = addDays(ws, 6), tKey = dk(today());
+  const range = `${fDay.format(ws)} – ${fDayYear.format(we)}`;
+  const hRange = `${fHijriDay.format(ws)} – ${fHijri.format(we)}`;
+  const pages = []; let ctx, y;
+
+  const font = (sz, w = 400) => { ctx.font = `${w} ${sz}px ${PDF_FONT}`; };
+  const txt = (s, x, yy, o = {}) => { font(o.sz || 12, o.w || 400); ctx.fillStyle = o.c || PC.ink; ctx.textAlign = o.a || 'right'; ctx.fillText(s, x, yy); return ctx.measureText(s).width; };
+  const tw = (s, sz, w = 400) => { font(sz, w); return ctx.measureText(s).width; };
+  const hair = (yy, x1 = L, x2 = R) => { ctx.fillStyle = PC.line; ctx.fillRect(x1, yy, x2 - x1, .7); };
+  const dot = (x, yy, r, fill, stroke) => { ctx.beginPath(); ctx.arc(x, yy, r, 0, Math.PI * 2); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.2; ctx.stroke(); } };
+  const hl = (x, yy, w, sz) => { ctx.fillStyle = PC.lime; ctx.fillRect(x, yy - sz * .36, w, sz * .34); };
+  const wrap = (s, maxW, sz, w = 400) => {
+    font(sz, w); const out = [];
+    String(s).split(/\n+/).forEach(par => {
+      let cur = '';
+      par.split(/\s+/).filter(Boolean).forEach(word => { const t = cur ? cur + ' ' + word : word; if (ctx.measureText(t).width > maxW && cur) { out.push(cur); cur = word; } else cur = t; });
+      if (cur) out.push(cur);
+    });
+    return out.length ? out : [''];
+  };
+  function newPage() {
+    const c = document.createElement('canvas'); c.width = Math.round(PW * K); c.height = Math.round(PH * K);
+    ctx = c.getContext('2d'); ctx.scale(K, K); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, PW, PH);
+    ctx.direction = 'rtl'; ctx.textBaseline = 'alphabetic'; pages.push(c);
+    y = M;
+    if (pages.length > 1) { txt('ملخص الأسبوع', R, y + 8, {sz:10, w:600, c:PC.teal}); txt(range, L, y + 8, {sz:10, c:PC.muted, a:'left'}); hair(y + 18); y += 44; }
+  }
+  const ensure = h => { if (y + h > BOTTOM) newPage(); };
+  function section(title, sub) {
+    ensure(80); y += 30;
+    const w = txt(title, R, y, {sz:17, w:700});
+    const x0 = R - w - 12;
+    const g = ctx.createLinearGradient(x0, 0, L, 0); g.addColorStop(0, PC.teal); g.addColorStop(1, 'rgba(24,121,154,0)');
+    ctx.fillStyle = g; ctx.globalAlpha = .6; ctx.fillRect(L, y - 6, x0 - L, 1.3); ctx.globalAlpha = 1; dot(x0, y - 5.4, 3, PC.teal);
+    if (sub) { y += 18; txt(sub, R, y, {sz:10.5, c:PC.muted}); }
+    y += 14;
+  }
+
+  newPage();
+  // ----- header -----
+  txt('ملخص الأسبوع', R, y + 10, {sz:11, w:600, c:PC.teal});
+  txt('يومي', L + 14, y + 10, {sz:11, w:700, c:PC.ink, a:'left'}); dot(L + 5, y + 6.5, 3.6, PC.lime);
+  y += 50;
+  const tW = tw(range, 28, 700); hl(R - tW - 3, y, tW + 6, 28);
+  txt(range, R, y, {sz:28, w:700});
+  y += 24; txt(hRange, R, y, {sz:12, c:PC.muted});
+
+  // ----- data -----
+  const days = [...Array(7)].map((_, i) => addDays(ws, i));
+  const elapsed = days.filter(d => dk(d) <= tKey).length || 7;
+  let doneAll = 0;
+  const taskRows = TASKS.map(t => {
+    const marks = days.map(d => !!(S.days[dk(d)] && S.days[dk(d)].t[t.id]));
+    const c = marks.filter(Boolean).length; doneAll += c;
+    return {t, marks, c};
+  });
+  const pct = Math.round(doneAll / (TASKS.length * elapsed) * 100);
+  const apptDays = days.map(d => ({d, ev:occurrences(d)}));
+  const apptCount = apptDays.reduce((s, x) => s + x.ev.length, 0);
+  const t0w = ws.getTime(), t1w = addDays(ws, 7).getTime();
+  const ideas = S.ideas.filter(i => i.ts >= t0w && i.ts < t1w).sort((a, b) => a.ts - b.ts);
+
+  // ----- stats -----
+  y += 40;
+  const stats = [[`${n(pct)}٪`, 'إنجاز المهام'], [n(apptCount), 'موعدًا'], [n(ideas.length), 'فكرة جديدة']];
+  const cw = W / 3;
+  stats.forEach(([v, l], i) => {
+    const x = R - i * cw;
+    txt(v, x, y + 10, {sz:30, w:700, c:PC.teal});
+    txt(l, x, y + 30, {sz:11, c:PC.muted});
+    if (i) { ctx.fillStyle = PC.line; ctx.fillRect(x + 14, y - 22, .7, 58); }
+  });
+  y += 46;
+  const barW = W; ctx.fillStyle = PC.line; ctx.fillRect(L, y, barW, 4);
+  const g = ctx.createLinearGradient(R, 0, R - barW * pct / 100, 0); g.addColorStop(0, PC.teal); g.addColorStop(1, PC.lime);
+  ctx.fillStyle = g; ctx.fillRect(R - barW * Math.min(pct, 100) / 100, y, barW * Math.min(pct, 100) / 100, 4);
+  y += 4;
+
+  // ----- tasks -----
+  section('إنجاز المهام', `${n(doneAll)} من ${n(TASKS.length * elapsed)}${elapsed < 7 ? ` حتى اليوم (${n(elapsed)} أيام)` : ''}`);
+  const nameW = 168, colW = 37, cntX = L + 6;
+  const colX = i => R - nameW - colW / 2 - i * colW;
+  ensure(30); y += 8;
+  days.forEach((d, i) => { const isT = dk(d) === tKey; txt(fNarrow.format(d), colX(i), y, {sz:9.5, w:isT ? 700 : 500, c:isT ? PC.ink : PC.muted, a:'center'}); txt(fDayNum.format(d), colX(i), y + 12, {sz:8.5, c:PC.faint, a:'center'}); });
+  txt('المجموع', cntX, y, {sz:9.5, w:500, c:PC.muted, a:'left'});
+  y += 22; hair(y);
+  taskRows.forEach(r => {
+    ensure(34); y += 22;
+    txt(r.t.name, R, y, {sz:12, w:600});
+    r.marks.forEach((m, i) => {
+      const fut = dk(days[i]) > tKey;
+      if (m) { dot(colX(i), y - 4, 6.2, PC.teal); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.6; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(colX(i) - 2.8, y - 4); ctx.lineTo(colX(i) - .8, y - 1.8); ctx.lineTo(colX(i) + 3, y - 6.4); ctx.stroke(); }
+      else if (fut) dot(colX(i), y - 4, 1.6, PC.faint);
+      else dot(colX(i), y - 4, 5.6, null, PC.faint);
+    });
+    txt(`${n(r.c)} من ${n(7)}`, cntX, y, {sz:11.5, w:600, c:r.c >= elapsed ? PC.limeD : PC.soft, a:'left'});
+    y += 12; hair(y);
+  });
+  ensure(26); y += 20;
+  txt('في اليوم', R, y, {sz:10.5, w:600, c:PC.muted});
+  days.forEach((d, i) => { if (dk(d) > tKey) return; const c = taskRows.filter(r => r.marks[i]).length; txt(`${n(c)} من ${n(TASKS.length)}`, colX(i), y, {sz:10, w:600, c:c === TASKS.length ? PC.limeD : PC.soft, a:'center'}); });
+
+  // notes
+  const notes = [];
+  TASKS.forEach(t => days.forEach(d => { const q = S.days[dk(d)]; const v = q && q.n && (q.n[t.id] || '').trim(); if (v) notes.push({t, d, v}); }));
+  if (notes.length) {
+    ensure(40); y += 30; txt('ملاحظات المهام', R, y, {sz:12, w:700, c:PC.tealD}); y += 4;
+    TASKS.forEach(t => {
+      const mine = notes.filter(x => x.t === t); if (!mine.length) return;
+      ensure(30); y += 18; txt(t.name, R, y, {sz:10.5, w:600, c:PC.teal});
+      mine.forEach(x => {
+        const lab = fWeekday.format(x.d) + ' ·';
+        const lw = tw(lab, 10.5, 500) + 6;
+        const lines = wrap(x.v, W - lw - 10, 10.5);
+        ensure(lines.length * 16 + 4);
+        y += 16; txt(lab, R - 10, y, {sz:10.5, w:500, c:PC.muted});
+        lines.forEach((ln, k) => { if (k) y += 16; txt(ln, R - 10 - lw, y, {sz:10.5, c:PC.soft}); });
+      });
+    });
+  }
+
+  // ----- appointments -----
+  section('المواعيد', apptCount ? `${n(apptCount)} موعدًا، منها ${n(apptDays.reduce((s, x) => s + x.ev.filter(a => a.imp).length, 0))} ضروري` : '');
+  if (!apptCount) { y += 14; txt('لا مواعيد مسجّلة في هذا الأسبوع.', R, y, {sz:11.5, c:PC.faint}); }
+  apptDays.filter(x => x.ev.length).forEach(({d, ev}) => {
+    ensure(26 + 22); y += 22;
+    const isT = dk(d) === tKey;
+    const dl = fWeekday.format(d), dw = tw(dl, 12.5, 700);
+    if (isT) hl(R - dw - 2, y, dw + 4, 12.5);
+    txt(dl, R, y, {sz:12.5, w:700});
+    txt(`${fDay.format(d)} · ${fHijriDay.format(d)}`, R - dw - 10, y, {sz:10, c:PC.muted});
+    y += 4;
+    ev.forEach(a => {
+      const lines = wrap(a.title, W - 150, 11.5);
+      ensure(lines.length * 17 + 6); y += 18;
+      txt(a.time ? hhmm(a.time) : '—', R, y, {sz:11, w:600, c:PC.teal});
+      lines.forEach((ln, k) => { if (k) y += 17; txt(ln, R - 78, y, {sz:11.5}); });
+      let tx = R - 78 - tw(lines[lines.length - 1], 11.5) - 10;
+      if (a.imp) { const t = 'ضروري', w = tw(t, 9, 600) + 14; ctx.fillStyle = PC.lime; ctx.beginPath(); ctx.roundRect(tx - w, y - 10.5, w, 14.5, 7.25); ctx.fill(); txt(t, tx - 7, y - .5, {sz:9, w:600}); tx -= w + 8; }
+      if (a.rep) txt('كل أسبوع', tx, y, {sz:9.5, c:PC.muted});
+    });
+    y += 10; hair(y);
+  });
+
+  // ----- ideas -----
+  section('الأفكار', ideas.length ? `${n(ideas.length)} فكرة سُجّلت هذا الأسبوع، أُنجز منها ${n(ideas.filter(i => i.done).length)}` : '');
+  if (!ideas.length) { y += 14; txt('لم تُسجَّل أفكار في هذا الأسبوع.', R, y, {sz:11.5, c:PC.faint}); }
+  [...CATS, {id:null, name:'بلا تصنيف'}].forEach(c => {
+    const items = ideas.filter(i => (i.cat || null) === c.id); if (!items.length) return;
+    ensure(26 + 24); y += 24;
+    dot(R - 3, y - 4, 3, PC.limeD);
+    const cw2 = txt(c.name, R - 12, y, {sz:12.5, w:700, c:PC.tealD});
+    txt(n(items.length), R - 12 - cw2 - 8, y, {sz:10.5, c:PC.faint});
+    y += 2;
+    items.forEach(i => {
+      const lines = wrap(i.text, W - 96, 11.5);
+      ensure(lines.length * 17 + 8); y += 18;
+      if (i.done) { dot(R - 5, y - 4, 4.6, PC.teal); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(R - 7, y - 4); ctx.lineTo(R - 5.4, y - 2.4); ctx.lineTo(R - 2.6, y - 5.8); ctx.stroke(); }
+      else dot(R - 5, y - 4, 4.2, null, PC.faint);
+      txt(fNarrow.format(new Date(i.ts)), L, y, {sz:9.5, c:PC.faint, a:'left'});
+      lines.forEach((ln, k) => { if (k) y += 17; txt(ln, R - 18, y, {sz:11.5, c:i.done ? PC.muted : PC.ink}); });
+    });
+    y += 10; hair(y, L, R - 12);
+  });
+
+  // ----- footers -----
+  const made = fStamp.format(new Date());
+  pages.forEach((c, i) => {
+    ctx = c.getContext('2d');
+    hair(PH - 40);
+    dot(R - 3, PH - 24.5, 3, PC.lime);
+    txt('يومي', R - 11, PH - 21, {sz:9.5, w:600});
+    txt(`أُنشئ ${made}`, R - 44, PH - 21, {sz:9, c:PC.faint});
+    txt(`${n(i + 1)} من ${n(pages.length)}`, L, PH - 21, {sz:9.5, c:PC.muted, a:'left'});
+  });
+  return pages;
+}
+
+async function pagesToPDF(pages, title) {
+  const enc = new TextEncoder(), parts = [], offs = []; let off = 0;
+  const push = b => { if (typeof b === 'string') b = enc.encode(b); parts.push(b); off += b.length; };
+  const obj = (id, body) => { offs[id] = off; push(`${id} 0 obj\n`); body.forEach(push); push('\nendobj\n'); };
+  const N = pages.length, total = 4 + 3 * N;
+  const hex = s => 'FEFF' + [...s].map(ch => { const c = ch.codePointAt(0); return c > 0xFFFF ? '' : c.toString(16).padStart(4, '0'); }).join('').toUpperCase();
+  push(new Uint8Array([37, 80, 68, 70, 45, 49, 46, 52, 10, 37, 226, 227, 207, 211, 10])); // %PDF-1.4
+  obj(1, ['<< /Type /Catalog /Pages 2 0 R >>']);
+  obj(2, [`<< /Type /Pages /Kids [${pages.map((_, i) => `${4 + 3 * i} 0 R`).join(' ')}] /Count ${N} >>`]);
+  obj(3, [`<< /Title <${hex(title)}> /Creator (Yawmi) >>`]);
+  for (let i = 0; i < N; i++) {
+    const c = pages[i];
+    const jpg = new Uint8Array(await (await new Promise(r => c.toBlob(r, 'image/jpeg', .9))).arrayBuffer());
+    const p = 4 + 3 * i, cs = 'q 595.28 0 0 841.89 0 0 cm /Im0 Do Q';
+    obj(p, [`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ${p + 2} 0 R >> >> /Contents ${p + 1} 0 R >>`]);
+    obj(p + 1, [`<< /Length ${cs.length} >>\nstream\n`, cs, '\nendstream']);
+    obj(p + 2, [`<< /Type /XObject /Subtype /Image /Width ${c.width} /Height ${c.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`, jpg, '\nendstream']);
+  }
+  const xref = off;
+  push(`xref\n0 ${total}\n0000000000 65535 f \n`);
+  for (let id = 1; id < total; id++) push(String(offs[id]).padStart(10, '0') + ' 00000 n \n');
+  push(`trailer\n<< /Size ${total} /Root 1 0 R /Info 3 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  return new Blob(parts, {type:'application/pdf'});
+}
+
+let sumFile = null;
+function fillWeeks() {
+  const cur = weekStart(today());
+  $('#sumWeek').innerHTML = [0, 1, 2, 3].map(i => { const ws = addDays(cur, -7 * i); return `<option value="${dk(ws)}">${['هذا الأسبوع', 'الأسبوع الماضي', 'قبل أسبوعين', 'قبل ثلاثة أسابيع'][i]} · ${fDay.format(ws)}</option>`; }).join('');
+}
+function resetSum() { sumFile = null; $('#sumBtn').textContent = 'إنشاء'; $('#sumBtn').classList.add('ghost'); }
+$('#sumWeek').onchange = resetSum;
+$('#sumBtn').onclick = async () => {
+  const b = $('#sumBtn');
+  if (sumFile) { deliverFile(sumFile); return; }
+  b.disabled = true; b.textContent = 'جارٍ الإنشاء…';
+  try {
+    const ws = fromKey($('#sumWeek').value);
+    const title = `ملخص الأسبوع ${fDay.format(ws)}`;
+    const blob = await pagesToPDF(await buildWeekPages(ws), title);
+    sumFile = new File([blob], `yawmi-week-${$('#sumWeek').value}.pdf`, {type:'application/pdf'});
+    b.textContent = 'حفظ الملف'; b.classList.remove('ghost');
+    toast('الملف جاهز، اضغط «حفظ الملف»');
+  } catch (err) { console.error(err); resetSum(); toast('تعذّر إنشاء الملف'); }
+  b.disabled = false;
+};
+function deliverFile(file) {
+  const touch = matchMedia('(pointer:coarse)').matches;
+  if (touch && navigator.canShare && navigator.canShare({files:[file]})) { navigator.share({files:[file], title:file.name}).catch(() => {}); return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
 
 /* ---------- routing ---------- */
 function route() {
