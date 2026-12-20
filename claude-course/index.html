@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="دورة أساسيات Claude مع عبدالله حمدان — الأحد ١٣ ديسمبر ٢٠٢٦، مركز شباب المحرق النموذجي">
+<meta name="description" content="دورة أساسيات Claude مع عبدالله حمدان — الاثنين ٢١ ديسمبر ٢٠٢٦، مركز أم الدرداء الصغرى">
 <meta property="og:title" content="دورة أساسيات Claude">
 <meta property="og:image" content="deck-cover.webp">
 </head>
@@ -548,6 +548,29 @@ a.arow:hover{transform:translateX(-6px);border-color:var(--teal)}
 .fnt .prompt .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 @media(max-width:900px){.fgrid{grid-template-columns:minmax(0,1fr)}}
 
+.mset{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:start}
+.msteps{display:flex;flex-direction:column;gap:14px}
+.msteps .card{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:6px;align-items:center}
+.msteps .mn{grid-row:span 2;width:46px;height:46px;border-radius:14px;background:var(--teal);color:#F4F8F9;font-weight:700;display:grid;place-items:center;direction:ltr}
+.msteps b{font-size:18px}
+.msteps small{color:var(--soft);font-size:14px}
+.mpath{display:flex;gap:10px;align-items:center;direction:ltr;justify-content:flex-end;flex-wrap:wrap}
+.mpath span{font-weight:600;background:#E2F0F5;color:var(--teal-d);border-radius:10px;padding:4px 12px;font-size:15px}
+.mpath span.on{background:var(--teal);color:#F4F8F9}
+.mpath i{font-style:normal;color:var(--muted)}
+.mdoms{background:#111518;color:#F2F5F6;border-radius:26px;padding:20px;box-shadow:0 8px 0 #2A3036;display:flex;flex-direction:column;gap:12px}
+.mdoms .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mdoms .lab{color:var(--lime);font-weight:600;font-size:15px}
+.mdoms .dall{color:#F2F5F6;border-color:#2A3036;min-height:38px;padding:6px 14px}
+.mdoms ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.mdoms li{display:flex;align-items:center;gap:12px;background:#1B2125;border:1.5px solid #2A3036;border-radius:16px;padding:8px 8px 8px 10px}
+.mdoms .dk{flex:none;width:30px;height:30px;border-radius:9px;background:var(--lime);color:#121619;font-weight:700;display:grid;place-items:center;font-size:14px}
+.mdoms code{flex:1;min-width:0;direction:ltr;text-align:left;font:600 16px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#F2F5F6;overflow-wrap:anywhere}
+.mdoms.tur{margin-top:18px;max-width:520px}@media(max-width:480px){.mdoms.tur .dk{display:none}.mdoms.tur li{padding-inline-start:12px}}.mdoms .tnote{color:#AEB8BE;font-size:13.5px;line-height:1.6}
+.mdoms .dcp{flex:none;min-height:38px;padding:6px 14px;font-size:14px;min-width:84px;justify-content:center}
+@media(max-width:820px){.mset{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.mdoms{padding:14px}.mdoms li{gap:8px;padding:6px}.mdoms .dk{width:24px;height:24px;font-size:12px}.mdoms code{font-size:12.5px;overflow-wrap:normal;white-space:nowrap}.mdoms .dcp{min-width:56px;padding:6px 10px;font-size:13px}}
+
 @media(prefers-reduced-motion:reduce){.blk.item>.body,.st,.blk.item .bh,.stairs .grow{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}.ag::before{transform:none!important}}
 
 .btn-pdf{background:rgba(255,255,255,.1);color:#F4F8F9;border:1px solid rgba(255,255,255,.2)}
@@ -611,10 +634,10 @@ a.arow:hover{transform:translateX(-6px);border-color:var(--teal)}
 <header class="hero" id="top">
 <div class="wrap">
 <div>
-<span class="w-pill" data-in style="--d:0"><b></b>دورة تدريبية · الأحد ١٣ ديسمبر ٢٠٢٦</span>
+<span class="w-pill" data-in style="--d:0"><b></b>دورة تدريبية · الاثنين ٢١ ديسمبر ٢٠٢٦</span>
 <h1 data-in style="--d:1">دورة أساسيات</h1>
 <span class="claude" data-in style="--d:2">Claude</span>
-<p class="sub" data-in style="--d:3">من الفكرة إلى المنتج.. في ثلاث ساعات. تصميم، وعروض، ومواقع، وفيديو، بلا برامج تصميم ولا مونتاج. مع عبدالله حمدان، في مركز شباب المحرق النموذجي.</p>
+<p class="sub" data-in style="--d:3">من الفكرة إلى المنتج.. في ثلاث ساعات. تصميم، وعروض، ومواقع، وفيديو، بلا برامج تصميم ولا مونتاج. مع عبدالله حمدان، في مركز أم الدرداء الصغرى.</p>
 <div class="acts" data-in style="--d:4">
 <a class="btn btn-lime" href="#ch0">ابدأ الرحلة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
 <a class="btn btn-ghost" href="training.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>ملف الدورة PDF</a>
@@ -782,7 +805,8 @@ a.arow:hover{transform:translateX(-6px);border-color:var(--teal)}
 <div class="viz"><div class="chain"><div class="node t"><b>من أنت</b></div><div class="node t"><b>وأسلوبك</b></div><div class="node t"><b>ومشاريعك</b></div></div></div></div>
 <div class="panel" role="tabpanel" id="f3" aria-labelledby="tf3" hidden><div><h4><span class="hl">GitHub</span>.. بيت مشاريعك</h4><p>منصة تحفظ مشاريعك في «مستودعات» <span class="lat">Repositories</span>، مع سجلّ كامل لكل تعديل.</p><div class="pts"><div><i>✓</i><span>ذاكرة دائمة لمشروعك: يقرأ Claude Code ملفاتك في كل مرة.</span></div><div><i>✓</i><span>كل تعديل محفوظ: ارجع لأي نسخة سابقة بضغطة.</span></div><div><i>✓</i><span>من أي جهاز.. وانشر موقعك برابط.</span></div></div></div>
 <div class="viz"><div class="chain"><div class="node"><b>أنت</b><small>تطلب بالعربية</small></div><span class="arr">←</span><div class="node t"><b class="lat">Claude Code</b><small>يكتب ويعدّل</small></div><span class="arr">⇄</span><div class="node d"><b class="lat">GitHub</b><small>مستودعك</small></div><span class="arr">←</span><div class="node l"><b>موقعك</b><small>منشور برابط</small></div></div></div></div>
-<div class="panel" role="tabpanel" id="f4" aria-labelledby="tf4" hidden><div><h4><span class="hl">MCP</span>.. وصلات Claude بتطبيقاتك</h4><p>«منفذ موحّد» يربط Claude بأدواتك، فيقرأ منها ويعمل فيها. تجده باسم: الموصّلات <span class="lat">Connectors</span>.</p></div>
+<div class="panel" role="tabpanel" id="f4" aria-labelledby="tf4" hidden><div><h4><span class="hl">MCP</span>.. وصلات Claude بتطبيقاتك</h4><p>«منفذ موحّد» يربط Claude بأدواتك، فيقرأ منها ويعمل فيها. تجده باسم: الموصّلات <span class="lat">Connectors</span>.</p>
+<div class="mdoms tur"><span class="lab">رابط موصّل تراث</span><ol><li><span class="dk">ت</span><code id="trUrl">https://mcp.turath.io/mcp</code><button class="btn2 l dcp" type="button" data-copy="trUrl" aria-label="انسخ رابط موصّل تراث">نسخ</button></li></ol><small class="tnote">الصقه عند إضافة موصّل مخصّص <span class="lat">Add custom connector</span> من الإعدادات.</small></div></div>
 <div class="viz"><div class="hub"><div class="col">
 <div class="tool"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="16" fill="#14523F"/><path d="M32 20C26 16 18 15 12 16V46C18 45 26 46 32 50C38 46 46 45 52 46V16C46 15 38 16 32 20Z" fill="#F6EFD9"/><path d="M32 20V50" stroke="#C9A24A" stroke-width="3"/></svg><div><b>تراث</b><small>يربط Claude بالمكتبة الشاملة الشرعية</small></div></div>
 <div class="tool"><svg viewBox="0 0 87.3 78" aria-hidden="true"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg><div><b class="lat">Google Drive</b><small>يقرأ ملفاتك، ويحفظ فيها</small></div></div></div>
@@ -895,6 +919,24 @@ a.arow:hover{transform:translateX(-6px);border-color:var(--teal)}
 </div>
 </div></div>
 
+<div class="blk item fx-flip"><div class="bh"><h3>قبل الموشن: <em>جهّز <span class="lat">Claude</span></em></h3><p>إذا أردت تصميم ڤيديو موشن جرافيك من خلال المحادثة <bdi>Chat</bdi>.</p></div><div class="body mset">
+<div class="msteps">
+<div class="card st"><span class="mn">01</span><b>ادخل على الإعدادات</b><div class="mpath"><span>Settings</span><i>→</i><span class="on">Capabilities</span></div></div>
+<div class="card st" style="--i:1"><span class="mn">02</span><b>أضف الروابط الأربعة في قائمة النطاقات المسموحة.</b><small>انسخ كل رابط بزرّه.. والصقه في مكانه.</small></div>
+<div class="strip st" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 22h4M15.1 14c.2-1 .7-1.7 1.4-2.5A4.7 4.7 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.8 1.2 1.5 1.4 2.5"/></svg>مرة واحدة فقط.. وتبقى محفوظة في حسابك.</div>
+</div>
+<div class="mdoms st" style="--i:1"><div class="row"><span class="lab">الروابط</span><button class="btn2 g dall" type="button" data-copy="dmAll">انسخ الكل</button></div>
+<ol>
+<li class="st" style="--i:1"><span class="dk">1</span><code id="dm1">huggingface.co</code><button class="btn2 l dcp" type="button" data-copy="dm1" aria-label="انسخ huggingface.co">نسخ</button></li>
+<li class="st" style="--i:2"><span class="dk">2</span><code id="dm2">us.aws.cdn.hf.co</code><button class="btn2 l dcp" type="button" data-copy="dm2" aria-label="انسخ us.aws.cdn.hf.co">نسخ</button></li>
+<li class="st" style="--i:3"><span class="dk">3</span><code id="dm3">cdn-lfs.huggingface.co</code><button class="btn2 l dcp" type="button" data-copy="dm3" aria-label="انسخ cdn-lfs.huggingface.co">نسخ</button></li>
+<li class="st" style="--i:4"><span class="dk">4</span><code id="dm4">cas-bridge.xethub.hf.co</code><button class="btn2 l dcp" type="button" data-copy="dm4" aria-label="انسخ cas-bridge.xethub.hf.co">نسخ</button></li>
+</ol><span id="dmAll" hidden>huggingface.co
+us.aws.cdn.hf.co
+cdn-lfs.huggingface.co
+cas-bridge.xethub.hf.co</span></div>
+</div></div>
+
 <div class="blk item fx-flip"><div class="bh"><h3>تطبيقات <em>المحور</em></h3><p>علّم كل خطوة تنجزها.. يحفظ هذا الجهاز تقدّمك.</p></div><div class="body g3">
 <div class="app st" data-app="a3" style="display:flex;flex-direction:column"><div class="hd"><div class="row"><span class="tag l">✓ تطبيق ٣</span><span class="tag">١٠ د</span></div><h4 style="font-size:24px">كاروسيل.. <span class="hl">من نصّك</span></h4><div class="bar"><i></i></div></div><div class="chk"><label><input type="checkbox"><span><b>ضع نصّك.</b></span></label><label><input type="checkbox"><span><b>الصق الأمر الجاهز.</b></span></label><label><input type="checkbox"><span><b>نزّل PDF و PNG.</b></span></label></div></div>
 <div class="app st" style="--i:1;display:flex;flex-direction:column" data-app="a4"><div class="hd"><div class="row"><span class="tag l">✓ تطبيق ٤</span><span class="tag">١٥ د</span></div><h4 style="font-size:24px">ملخصك.. <span class="hl">عرضًا تقديميًا</span></h4><div class="bar"><i></i></div></div><div class="chk"><label><input type="checkbox"><span><b>الصق الطلب مع ملخصك.</b></span></label><label><input type="checkbox"><span><b>عدّل شريحتين بالطلب.</b></span></label><label><input type="checkbox"><span><b>صدِّره PowerPoint أو PDF.</b></span></label></div></div>
@@ -910,7 +952,7 @@ a.arow:hover{transform:translateX(-6px);border-color:var(--teal)}
 <div class="st" style="--i:1"><div class="seg" role="group" aria-label="القالب"><button type="button" aria-pressed="true" data-t="off">بدون قالب</button><button type="button" aria-pressed="false" data-t="on">مع قالب</button></div><p class="say" id="w-say">كل تصميم بشكل مختلف.. وشرح من الصفر كل مرة.</p></div>
 </div></div>
 
-<div class="blk item fx-flip"><div class="bh"><h3>خطوط <em>مميزة</em> للتصميم والمواقع</h3><p>مجانية من <bdi>Google Fonts</bdi>.. اكتب جملتك وحرّك الوزن.</p></div><div class="body fnt" id="w-fnt">
+<div class="blk item fx-blur"><div class="bh"><h3>خطوط <em>مميزة</em> للتصميم والمواقع</h3><p>مجانية من <bdi>Google Fonts</bdi>.. اكتب جملتك وحرّك الوزن.</p></div><div class="body fnt" id="w-fnt">
 <div class="fctl st"><label class="ftxt"><span>جملتك</span><input type="text" id="fTxt" value="تصميم يشبهك" maxlength="28" autocomplete="off"></label><label class="fsl"><span>الوزن <b id="fWv">700</b></span><input type="range" id="fW" min="100" max="900" step="100" value="700"></label></div>
 <div class="fgrid">
 <div class="fcard st" style="--i:0;--ff:'IBM Plex Sans Arabic'" data-min="100" data-max="700">
@@ -968,7 +1010,7 @@ a.arow:hover{transform:translateX(-6px);border-color:var(--teal)}
 <section class="ch" id="ch5"><div class="wrap">
 <div class="ch-head rv"><div class="txt"><span class="k">١٥ دقيقة</span><h2>الختام</h2><p>معرض الأعمال، وما بعد الدورة.</p></div><div class="big">05</div></div>
 
-<div class="blk item fx-blur"><div class="body gal">
+<div class="blk item fx-up"><div class="body gal">
 <span class="tag l st">معرض الأعمال</span>
 <h4 class="st" style="--i:1;margin-top:14px">شاركنا <span class="hl">ما صنعت!</span></h4>
 <div class="chips st" style="--i:2"><span>كاروسيل</span><span>عرض تقديمي</span><span>موقع تفاعلي</span><span>موشن جرافيك</span><span>قالبك</span></div>
