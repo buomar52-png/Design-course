@@ -172,8 +172,6 @@ button{cursor:pointer}
 .day .ev{display:flex;align-items:flex-start;gap:10px;padding:8px 0}
 .day .ev .time{flex:none;width:64px;font-size:15px;color:var(--teal);font-weight:600;font-variant-numeric:tabular-nums;padding-top:1px}
 .day .ev .t{flex:1;font-size:16px}
-.ev .t svg{width:13px;height:13px;vertical-align:-1px;color:var(--muted);margin-inline-start:6px}
-.ev .t svg.bell.bell{color:var(--teal)}
 .day .ev .t svg{width:13px;height:13px;vertical-align:-1px;color:var(--muted);margin-inline-start:4px}
 .day .ev .x{flex:none;display:flex;gap:2px}
 .day .ev .x .sm{width:30px;height:30px}
@@ -291,7 +289,6 @@ dialog .row button{white-space:nowrap}
   <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></symbol>
   <symbol id="i-star-f" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></symbol>
-  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
   <symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
   <symbol id="i-rep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2.5l3 3-3 3M20 5.5H8a4 4 0 0 0-4 4V11M7 21.5l-3-3 3-3M4 18.5h12a4 4 0 0 0 4-4V13"/></symbol>
 </svg>
@@ -355,7 +352,7 @@ dialog .row button{white-space:nowrap}
     <section class="hero">
       <div class="date">مواعيد الأسبوع</div>
       <h1>أسبوعك <span class="hl">في نظرة</span></h1>
-      <p>أنجز مواعيدك، ورحّل ما لم يُنجز أو ألغِه. علّم الضروري بالنجمة ليظهر في الواجهة، وأضف الموعد إلى تقويم جوالك ليصلك تنبيه في وقته.</p>
+      <p>أنجز مواعيدك، ورحّل ما لم يُنجز أو ألغِه. علّم الضروري بالنجمة ليظهر في الواجهة.</p>
     </section>
     <section class="sec" style="margin-top:22px">
       <div class="sh"><h2>موعد جديد</h2><span class="rule"></span></div>
@@ -368,7 +365,6 @@ dialog .row button{white-space:nowrap}
         <div class="tg">
           <label><input type="checkbox" id="aImp" checked> ضروري (يظهر في الواجهة)</label>
           <label><input type="checkbox" id="aRep"> يتكرر كل أسبوع</label>
-          <label><input type="checkbox" id="aCal"> أضفه إلى تقويم الجوال (تنبيه وقت الموعد)</label>
         </div>
         <div class="go" style="margin:0"><button class="btn" type="submit"><svg><use href="#i-plus"/></svg>أضف الموعد</button></div>
       </form>
@@ -421,7 +417,6 @@ dialog .row button{white-space:nowrap}
   <p class="hint">بياناتك محفوظة على هذا الجهاز فقط. خذ نسخة احتياطية بين حين وآخر.</p>
   <ul class="list" style="margin-top:10px">
     <li class="row"><div class="tx"><b>ملخص الأسبوع (PDF)</b><small>المواعيد وإنجاز المهام والأفكار في ملف مرتب</small><select class="mv" id="sumWeek" style="font-size:14.5px;margin-top:4px" aria-label="اختر الأسبوع"></select></div><button class="btn ghost" id="sumBtn" type="button">إنشاء</button></li>
-    <li class="row"><div class="tx"><b>مواعيد الأسبوع إلى التقويم</b><small>يضيف المواعيد القادمة هذا الأسبوع مع تنبيه وقت كل موعد</small></div><button class="btn ghost" id="calWeekBtn" type="button">إضافة</button></li>
     <li class="row"><div class="tx"><b>تصدير نسخة احتياطية</b><small>ملف JSON بالمهام والأفكار والمواعيد ونصوص التسجيلات</small></div><button class="btn ghost" id="expBtn" type="button">تصدير</button></li>
     <li class="row"><div class="tx"><b>استيراد نسخة</b><small>يستبدل البيانات الحالية بمحتوى الملف</small></div><button class="btn ghost" id="impBtn" type="button">استيراد</button><input type="file" id="impFile" accept="application/json,.json" hidden></li>
     <li class="row"><div class="tx"><b>لغة التفريغ الصوتي</b><small>اللهجة التي يُحوَّل بها الكلام إلى نص</small></div><select class="mv" id="langSel" style="font-size:15px"><option value="ar-SA">العربية (السعودية)</option><option value="ar-BH">العربية (البحرين)</option><option value="ar-KW">العربية (الكويت)</option><option value="ar-EG">العربية (مصر)</option><option value="ar-AE">العربية (الإمارات)</option></select></li>
@@ -506,9 +501,9 @@ applyTheme();
 
 /* ---------- toast ---------- */
 let toastT;
-function toast(msg, undo, label = 'تراجع') {
+function toast(msg, undo) {
   const t = $('#toast');
-  t.innerHTML = `<div><span>${esc(msg)}</span>${undo ? `<button type="button">${esc(label)}</button>` : ''}</div>`;
+  t.innerHTML = `<div><span>${esc(msg)}</span>${undo ? '<button type="button">تراجع</button>' : ''}</div>`;
   if (undo) $('button', t).onclick = () => { undo(); t.innerHTML = ''; };
   clearTimeout(toastT); toastT = setTimeout(() => { t.innerHTML = ''; }, 4500);
 }
@@ -925,58 +920,6 @@ $('#ideaGroups').addEventListener('change', e => {
   it.cat = e.target.value || null; save(); renderAll(); toast('نُقلت إلى: ' + catName(it.cat));
 });
 
-/* ---------- التقويم (ملف ics مع تنبيه وقت الموعد) ---------- */
-const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const icsEsc = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
-function icsFold(line) {
-  const enc = new TextEncoder(); let out = '', cur = '', len = 0;
-  for (const ch of line) { const b = enc.encode(ch).length; if (len + b > 73) { out += cur + '\r\n '; cur = ''; len = 1; } cur += ch; len += b; }
-  return out + cur;
-}
-const icsDate = d => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
-function vevent(a, k, series) {
-  const day = fromKey(k), now = new Date();
-  const stamp = `${now.getUTCFullYear()}${pad(now.getUTCMonth() + 1)}${pad(now.getUTCDate())}T${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}${pad(now.getUTCSeconds())}Z`;
-  const L = ['BEGIN:VEVENT', `UID:${a.id}${series ? '' : '-' + icsDate(day)}@yawmi`, `DTSTAMP:${stamp}`];
-  if (a.time) {
-    const [h, m] = a.time.split(':').map(Number);
-    const st = new Date(day); st.setHours(h, m, 0, 0); const en = new Date(st.getTime() + 30 * 60e3);
-    L.push(`DTSTART:${icsDate(st)}T${pad(h)}${pad(m)}00`, `DTEND:${icsDate(en)}T${pad(en.getHours())}${pad(en.getMinutes())}00`);
-  } else {
-    L.push(`DTSTART;VALUE=DATE:${icsDate(day)}`, `DTEND;VALUE=DATE:${icsDate(addDays(day, 1))}`);
-  }
-  if (series) L.push('RRULE:FREQ=WEEKLY');
-  L.push(`SUMMARY:${icsEsc(a.title)}`, 'DESCRIPTION:من تطبيق يومي',
-    'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsEsc(a.title)}`, a.time ? 'TRIGGER:PT0M' : 'TRIGGER:PT8H', 'END:VALARM', 'END:VEVENT');
-  return L;
-}
-function buildICS(items) {
-  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Yawmi//AR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
-  items.forEach(({a, k, series}) => L.push(...vevent(a, k, series)));
-  L.push('END:VCALENDAR');
-  return L.map(icsFold).join('\r\n') + '\r\n';
-}
-function shareICS(ics, name) {
-  const file = new File([ics], name, {type:'text/calendar'});
-  if (navigator.canShare && navigator.canShare({files:[file]})) { navigator.share({files:[file], title:name}).catch(() => {}); return true; }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 4000); return true;
-}
-function addToCalendar(items, name) {
-  if (!items.length) { toast('لا مواعيد جديدة لإضافتها'); return; }
-  const ics = buildICS(items);
-  items.forEach(({a}) => { a.cal = true; }); save(); renderAll();
-  if (isIOS) {
-    // في الآيفون: يفتح عرض التقويم «إضافة إلى التقويم»، وإن لم يظهر فمشاركة الملف
-    const w = window.open('data:text/calendar;charset=utf-8,' + encodeURIComponent(ics), '_blank');
-    if (!w) { shareICS(ics, name); return; }
-    toast('إن لم تظهر نافذة التقويم', () => shareICS(ics, name), 'شارك الملف');
-  } else {
-    shareICS(ics, name); toast('افتح الملف ليُضاف إلى التقويم');
-  }
-}
-const calItem = (a, k) => ({a, k:a.rep ? k : a.date, series:!!a.rep});
-
 /* ---------- appointments ---------- */
 // لكل ظهور للموعد حالة: done (أُنجز) | cancel (أُلغي) | moved:YYYY-MM-DD:id (رُحِّل)
 function occurrences(d) {
@@ -1011,7 +954,7 @@ function evHTML(a, k, withDate) {
     : `<button class="chk" type="button" data-act="done" aria-pressed="${kind === 'done'}" aria-label="أُنجز: ${esc(a.title)}"><svg><use href="#i-check"/></svg></button>`;
   return `<div class="ev${kind ? ' st-' + kind : ''}${kind === 'done' ? ' done' : ''}${over ? ' over' : ''}" data-id="${a.id}" data-k="${k}">
     ${chk}${lead}
-    <span class="t"><span class="nm">${esc(a.title)}</span>${a.cal && !kind ? '<svg class="bell" aria-label="في التقويم"><use href="#i-bell"/></svg>' : ''}${a.imp && !withDate ? '<span class="tag">ضروري</span>' : ''}${a.rep && !withDate ? '<svg aria-label="يتكرر"><use href="#i-rep"/></svg>' : ''}${over ? '<span class="tag due">لم يُنجز</span>' : ''}${note ? `<small class="stx">${note}</small>` : ''}</span>
+    <span class="t"><span class="nm">${esc(a.title)}</span>${a.imp && !withDate ? '<span class="tag">ضروري</span>' : ''}${a.rep && !withDate ? '<svg aria-label="يتكرر"><use href="#i-rep"/></svg>' : ''}${over ? '<span class="tag due">لم يُنجز</span>' : ''}${note ? `<small class="stx">${note}</small>` : ''}</span>
     <span class="x">${withDate ? '' : `<button class="sm star" type="button" data-act="star" aria-label="${a.imp ? 'إلغاء الضرورة' : 'اجعله ضروريًا'}"><svg><use href="${a.imp ? '#i-star-f' : '#i-star'}"/></svg></button>`}${kind === 'moved' || kind === 'cancel' ? '' : `<button class="sm" type="button" data-act="more" aria-label="ترحيل أو إلغاء" aria-expanded="false"><svg><use href="#i-more"/></svg></button>`}</span>
   </div>`;
 }
@@ -1027,7 +970,6 @@ function panelHTML(a, k) {
       <button class="chip" type="button" data-act="movego" aria-pressed="true">ترحيل</button>
       <button class="chip" type="button" data-act="tomorrow">إلى الغد مباشرة</button>
       <button class="chip" type="button" data-act="cancel">إلغاء الموعد</button>
-      <button class="chip" type="button" data-act="cal">${a.cal ? 'أضفه إلى التقويم مجددًا' : (a.rep ? 'أضفه إلى التقويم (كل أسبوع)' : 'أضفه إلى التقويم')}</button>
       <button class="chip warn" type="button" data-act="rm">${a.rep ? 'حذف الموعد المتكرر كله' : 'حذف نهائيًا'}</button>
     </div>
   </div>`;
@@ -1037,8 +979,7 @@ function moveAppt(a, k, date, time) {
   if (date === k && (time || '') === (a.time || '')) { toast('اختر يومًا أو وقتًا مختلفًا'); return; }
   const copy = {id:uid(), title:a.title, date, time:time || '', imp:a.imp, rep:false, from:k};
   S.appts.push(copy); setSt(a, k, `moved:${date}:${copy.id}`); save(); renderAll();
-  if (a.cal) toast(`رُحِّل إلى ${toDay(date)}`, () => addToCalendar([calItem(copy, date)], `yawmi-${copy.id}.ics`), 'أضفه للتقويم بموعده الجديد');
-  else toast(`رُحِّل إلى ${toDay(date)}`, () => { restoreAppt(a, k); });
+  toast(`رُحِّل إلى ${toDay(date)}`, () => { restoreAppt(a, k); });
 }
 function restoreAppt(a, k) {
   const st = stOf(a, k);
@@ -1060,8 +1001,7 @@ document.addEventListener('click', e => {
     if (!open) { ev.insertAdjacentHTML('afterend', panelHTML(a, k)); b.setAttribute('aria-expanded', 'true'); }
   } else if (act === 'movego') moveAppt(a, k, $('.mvDate', host).value, $('.mvTime', host).value);
   else if (act === 'tomorrow') moveAppt(a, k, dk(addDays(k < dk(today()) ? today() : fromKey(k), 1)), a.time);
-  else if (act === 'cal') addToCalendar([calItem(a, k)], `yawmi-${a.id}.ics`);
-  else if (act === 'cancel') { setSt(a, k, 'cancel'); save(); renderAll(); toast(a.cal ? 'أُلغي، احذفه من التقويم أيضًا' : 'أُلغي الموعد', () => restoreAppt(a, k)); }
+  else if (act === 'cancel') { setSt(a, k, 'cancel'); save(); renderAll(); toast('أُلغي الموعد', () => restoreAppt(a, k)); }
   else if (act === 'restore') { restoreAppt(a, k); toast('استُرجع الموعد'); }
   else if (act === 'rm') {
     const idx = S.appts.indexOf(a), [gone] = S.appts.splice(idx, 1); save(); renderAll();
@@ -1089,15 +1029,12 @@ $('#wkPrev').onclick = () => { wkStart = addDays(wkStart, -7); renderWeek(); };
 $('#wkNext').onclick = () => { wkStart = addDays(wkStart, 7); renderWeek(); };
 $('#wkNow').onclick = () => { wkStart = weekStart(today()); renderWeek(); };
 $('#aDate').value = dk(today());
-$('#aCal').checked = S.calDefault !== false;
 $('#apptForm').addEventListener('submit', e => {
   e.preventDefault();
   const title = $('#aTitle').value.trim(), date = $('#aDate').value; if (!title || !date) return;
-  const na = {id:uid(), title, date, time:$('#aTime').value, imp:$('#aImp').checked, rep:$('#aRep').checked};
-  S.appts.push(na); S.calDefault = $('#aCal').checked; save();
+  S.appts.push({id:uid(), title, date, time:$('#aTime').value, imp:$('#aImp').checked, rep:$('#aRep').checked}); save();
   $('#aTitle').value = ''; $('#aTime').value = ''; $('#aRep').checked = false;
-  wkStart = weekStart(fromKey(date)); renderAll();
-  if ($('#aCal').checked) addToCalendar([calItem(na, date)], `yawmi-${na.id}.ics`); else toast('أُضيف الموعد');
+  wkStart = weekStart(fromKey(date)); renderAll(); toast('أُضيف الموعد');
 });
 $('#weekDays').addEventListener('click', e => {
   const day = e.target.closest('.day'); if (!day) return;
@@ -1500,15 +1437,6 @@ function deliverFile(file) {
   const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
-
-$('#calWeekBtn').onclick = () => {
-  const t = today(), end = addDays(weekStart(t), 6), items = [], seen = new Set();
-  for (let d = new Date(t); d <= end; d = addDays(d, 1)) {
-    const k = dk(d);
-    occurrences(d).forEach(a => { if (a.cal || seen.has(a.id) || stOf(a, k) || isOver(a, k)) return; seen.add(a.id); items.push(calItem(a, k)); });
-  }
-  dlg.close(); addToCalendar(items, 'yawmi-week.ics');
-};
 
 /* ---------- routing ---------- */
 function route() {
