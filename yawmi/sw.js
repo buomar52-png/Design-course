@@ -1,5 +1,5 @@
 // يعمل التطبيق بلا إنترنت بعد أول فتح
-const CACHE = 'yawmi-v6';
+const CACHE = 'yawmi-v7';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './icon-180.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
