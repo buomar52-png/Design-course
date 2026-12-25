@@ -169,12 +169,39 @@ button{cursor:pointer}
 .day header small{color:var(--muted);font-size:14px}
 .day header .add{margin-inline-start:auto}
 .day.today header b{background:linear-gradient(transparent 58%,var(--hl) 58%,var(--hl) 92%,transparent 92%)}
-.day .ev{display:flex;align-items:flex-start;gap:12px;padding:7px 0}
-.day .ev .time{flex:none;width:72px;font-size:15px;color:var(--teal);font-weight:600;font-variant-numeric:tabular-nums;padding-top:1px}
+.day .ev{display:flex;align-items:flex-start;gap:10px;padding:8px 0}
+.day .ev .time{flex:none;width:64px;font-size:15px;color:var(--teal);font-weight:600;font-variant-numeric:tabular-nums;padding-top:1px}
 .day .ev .t{flex:1;font-size:16px}
 .day .ev .t svg{width:13px;height:13px;vertical-align:-1px;color:var(--muted);margin-inline-start:4px}
 .day .ev .x{flex:none;display:flex;gap:2px}
 .day .ev .x .sm{width:30px;height:30px}
+.day header .cnt{color:var(--teal);font-weight:600;font-size:13px}
+.ev .chk{width:26px;height:26px;margin-top:0}
+.ev .chk svg{width:14px;height:14px}
+.ev .restore{flex:none;width:26px;height:26px;color:var(--teal);border:1.5px dashed var(--faint)}
+.ev .nm{font-weight:500}
+.ev .stx{display:block;font-size:13px;color:var(--muted);line-height:1.5}
+.ev.done .nm{color:var(--muted);background:linear-gradient(transparent 58%,var(--hl) 58%,var(--hl) 92%,transparent 92%)}
+.ev.st-cancel .nm{text-decoration:line-through;text-decoration-color:var(--faint);color:var(--faint)}
+.ev.st-moved .nm{color:var(--faint)}
+.ev.st-cancel .time,.ev.st-moved .time,.ev.st-cancel .when b,.ev.st-moved .when b{color:var(--faint)}
+.tag.due{background:transparent;border:1px dashed var(--teal);color:var(--teal)}
+.evp{padding:4px 0 14px;padding-inline-start:38px}
+.evp .mvrow{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 14px;margin-bottom:10px}
+.evp .lb{font-size:13px;color:var(--muted);width:100%}
+.evp .field{flex:1 1 130px}
+.evp .field input{padding:6px 0;font-size:15.5px}
+.chip.warn{color:var(--faint)}
+.chip.warn:hover{color:#C2410C;border-color:#C2410C}
+.home-ev{list-style:none;border-bottom:1px solid var(--line)}
+.home-ev .ev{display:flex;align-items:flex-start;gap:12px;padding:12px 0}
+.home-ev .ev .t{flex:1;font-size:17px}
+.home-ev .ev .when{flex:none;width:44px;text-align:center;line-height:1.2}
+.home-ev .ev .when b{display:block;font-size:20px;font-weight:700;color:var(--teal)}
+.home-ev .ev .when small{font-size:12px;color:var(--muted)}
+.home-ev .ev .x{display:flex}
+.home-ev .ev .x .sm{width:30px;height:30px}
+.home-ev .evp{border:0}
 .day .none{color:var(--faint);font-size:14px;padding:4px 0}
 .form{display:grid;gap:12px;padding:8px 0 16px;border-bottom:1px solid var(--line)}
 .form .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -262,6 +289,7 @@ dialog .row button{white-space:nowrap}
   <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></symbol>
   <symbol id="i-star-f" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
   <symbol id="i-rep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2.5l3 3-3 3M20 5.5H8a4 4 0 0 0-4 4V11M7 21.5l-3-3 3-3M4 18.5h12a4 4 0 0 0 4-4V13"/></symbol>
 </svg>
 
@@ -324,7 +352,7 @@ dialog .row button{white-space:nowrap}
     <section class="hero">
       <div class="date">مواعيد الأسبوع</div>
       <h1>أسبوعك <span class="hl">في نظرة</span></h1>
-      <p>علّم الموعد بالنجمة ليظهر في الواجهة.</p>
+      <p>أنجز مواعيدك، ورحّل ما لم يُنجز أو ألغِه. علّم الضروري بالنجمة ليظهر في الواجهة.</p>
     </section>
     <section class="sec" style="margin-top:22px">
       <div class="sh"><h2>موعد جديد</h2><span class="rule"></span></div>
@@ -770,23 +798,13 @@ function renderHome() {
   renderAyah();
 }
 function renderImportant() {
-  const t = today(), now = new Date(), out = [];
-  for (let i = 0; i < 7; i++) {
-    const d = addDays(t, i);
-    occurrences(d).filter(a => a.imp).forEach(a => out.push({a, d}));
-  }
+  const t = today(), out = [];
+  // ما فات ولم يُنجز في آخر ١٤ يومًا (كل المواعيد)، ثم الضروري في الأيام السبعة القادمة
+  for (let i = -14; i < 0; i++) { const d = addDays(t, i), k = dk(d); occurrences(d).filter(a => isOver(a, k)).forEach(a => out.push({a, k})); }
+  for (let i = 0; i < 7; i++) { const d = addDays(t, i), k = dk(d); occurrences(d).filter(a => (a.imp || isOver(a, k)) && !/^(moved|cancel)/.test(stOf(a, k))).forEach(a => out.push({a, k})); }
   const el = $('#impList');
   if (!out.length) { el.innerHTML = `<li class="empty">لا مواعيد ضرورية في الأيام السبعة القادمة. أضفها من <a href="#week" style="color:var(--teal)">الأسبوع</a>.</li>`; return; }
-  el.innerHTML = out.map(({a, d}) => {
-    const i = Math.round((d - t) / 864e5);
-    const rel = i === 0 ? 'اليوم' : i === 1 ? 'غدًا' : fWeekday.format(d);
-    let past = false;
-    if (i === 0 && a.time) { const [h, m] = a.time.split(':').map(Number); const x = new Date(); x.setHours(h, m, 0, 0); past = x < now; }
-    return `<li class="row appt${past ? ' past' : ''}">
-      <div class="when"><b>${fDayNum.format(d)}</b><small>${fMonShort.format(d)}</small></div>
-      <div class="tx"><b>${esc(a.title)}</b><small>${rel}${a.time ? ` · <span class="time">${hhmm(a.time)}</span>` : ''}${a.rep ? ' · كل أسبوع' : ''}</small></div>
-    </li>`;
-  }).join('');
+  el.innerHTML = out.map(({a, k}) => `<li class="home-ev">${evHTML(a, k, true)}</li>`).join('');
 }
 function renderTasks() {
   const k = dk(viewDay), isToday = k === dk(today());
@@ -903,11 +921,93 @@ $('#ideaGroups').addEventListener('change', e => {
 });
 
 /* ---------- appointments ---------- */
+// لكل ظهور للموعد حالة: done (أُنجز) | cancel (أُلغي) | moved:YYYY-MM-DD:id (رُحِّل)
 function occurrences(d) {
   const k = dk(d);
   return S.appts.filter(a => a.date === k || (a.rep && a.date <= k && fromKey(a.date).getDay() === d.getDay()))
     .sort((x, y) => (x.time || '99').localeCompare(y.time || '99'));
 }
+const stOf = (a, k) => (a.st && a.st[k]) || '';
+const setSt = (a, k, v) => { a.st = a.st || {}; if (v) a.st[k] = v; else delete a.st[k]; };
+const isOver = (a, k) => {
+  if (stOf(a, k)) return false;
+  const t = dk(today());
+  if (k < t) return true;
+  if (k === t && a.time) { const [h, m] = a.time.split(':').map(Number); const x = new Date(); x.setHours(h, m, 0, 0); return x < new Date(Date.now() - 30 * 60e3); }
+  return false;
+};
+const dayName = k => { const d = fromKey(k), t = today(), i = Math.round((d - t) / 864e5); return i === 0 ? 'اليوم' : i === 1 ? 'غدًا' : i === -1 ? 'أمس' : `${fWeekday.format(d)} ${fDayNum.format(d)}`; };
+const toDay = k => ({'غدًا':'الغد'})[dayName(k)] || dayName(k);
+function evHTML(a, k, withDate) {
+  const st = stOf(a, k), kind = st.split(':')[0], over = isOver(a, k);
+  const d = fromKey(k);
+  const lead = withDate
+    ? `<span class="when"><b>${fDayNum.format(d)}</b><small>${fMonShort.format(d)}</small></span>`
+    : `<span class="time">${a.time ? hhmm(a.time) : '—'}</span>`;
+  let note = '';
+  if (withDate) note = `${dayName(k)}${a.time ? ` · ${hhmm(a.time)}` : ''}${a.rep ? ' · كل أسبوع' : ''}`;
+  if (a.from && !st) note += `${note ? ' · ' : ''}مُرحَّل من ${dayName(a.from)}`;
+  if (kind === 'moved') note = `رُحِّل إلى ${toDay(st.split(':')[1])}`;
+  if (kind === 'cancel') note = 'أُلغي';
+  const chk = kind === 'moved' || kind === 'cancel'
+    ? `<button class="sm restore" type="button" data-act="restore" aria-label="استرجاع الموعد" title="استرجاع"><svg><use href="#i-undo"/></svg></button>`
+    : `<button class="chk" type="button" data-act="done" aria-pressed="${kind === 'done'}" aria-label="أُنجز: ${esc(a.title)}"><svg><use href="#i-check"/></svg></button>`;
+  return `<div class="ev${kind ? ' st-' + kind : ''}${kind === 'done' ? ' done' : ''}${over ? ' over' : ''}" data-id="${a.id}" data-k="${k}">
+    ${chk}${lead}
+    <span class="t"><span class="nm">${esc(a.title)}</span>${a.imp && !withDate ? '<span class="tag">ضروري</span>' : ''}${a.rep && !withDate ? '<svg aria-label="يتكرر"><use href="#i-rep"/></svg>' : ''}${over ? '<span class="tag due">لم يُنجز</span>' : ''}${note ? `<small class="stx">${note}</small>` : ''}</span>
+    <span class="x">${withDate ? '' : `<button class="sm star" type="button" data-act="star" aria-label="${a.imp ? 'إلغاء الضرورة' : 'اجعله ضروريًا'}"><svg><use href="${a.imp ? '#i-star-f' : '#i-star'}"/></svg></button>`}${kind === 'moved' || kind === 'cancel' ? '' : `<button class="sm" type="button" data-act="more" aria-label="ترحيل أو إلغاء" aria-expanded="false"><svg><use href="#i-more"/></svg></button>`}</span>
+  </div>`;
+}
+function panelHTML(a, k) {
+  const t = dk(today());
+  const def = dk(addDays(k < t ? today() : fromKey(k), 1));
+  return `<div class="evp" data-id="${a.id}" data-k="${k}">
+    <div class="mvrow"><span class="lb">الترحيل إلى</span>
+      <div class="field"><input type="date" class="mvDate" value="${def}" aria-label="اليوم الجديد"></div>
+      <div class="field"><input type="time" class="mvTime" value="${a.time || ''}" aria-label="الساعة"></div>
+    </div>
+    <div class="chips">
+      <button class="chip" type="button" data-act="movego" aria-pressed="true">ترحيل</button>
+      <button class="chip" type="button" data-act="tomorrow">إلى الغد مباشرة</button>
+      <button class="chip" type="button" data-act="cancel">إلغاء الموعد</button>
+      <button class="chip warn" type="button" data-act="rm">${a.rep ? 'حذف الموعد المتكرر كله' : 'حذف نهائيًا'}</button>
+    </div>
+  </div>`;
+}
+function moveAppt(a, k, date, time) {
+  if (!date) { toast('اختر اليوم الجديد'); return; }
+  if (date === k && (time || '') === (a.time || '')) { toast('اختر يومًا أو وقتًا مختلفًا'); return; }
+  const copy = {id:uid(), title:a.title, date, time:time || '', imp:a.imp, rep:false, from:k};
+  S.appts.push(copy); setSt(a, k, `moved:${date}:${copy.id}`); save(); renderAll();
+  toast(`رُحِّل إلى ${toDay(date)}`, () => { restoreAppt(a, k); });
+}
+function restoreAppt(a, k) {
+  const st = stOf(a, k);
+  if (st.startsWith('moved:')) { const id = st.split(':')[2]; S.appts = S.appts.filter(x => x.id !== id); }
+  setSt(a, k, ''); save(); renderAll();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const host = b.closest('.ev, .evp'); if (!host) return;
+  const a = S.appts.find(x => x.id === host.dataset.id); if (!a) return;
+  const k = host.dataset.k, act = b.dataset.act;
+  if (act === 'done') {
+    const on = stOf(a, k) === 'done'; setSt(a, k, on ? '' : 'done'); save(); renderAll();
+    if (!on && navigator.vibrate) navigator.vibrate(12);
+  } else if (act === 'star') { a.imp = !a.imp; save(); renderAll(); }
+  else if (act === 'more') {
+    const ev = b.closest('.ev'), open = ev.nextElementSibling && ev.nextElementSibling.classList.contains('evp');
+    $$('.evp').forEach(p => p.remove()); $$('[data-act="more"]').forEach(x => x.setAttribute('aria-expanded', 'false'));
+    if (!open) { ev.insertAdjacentHTML('afterend', panelHTML(a, k)); b.setAttribute('aria-expanded', 'true'); }
+  } else if (act === 'movego') moveAppt(a, k, $('.mvDate', host).value, $('.mvTime', host).value);
+  else if (act === 'tomorrow') moveAppt(a, k, dk(addDays(k < dk(today()) ? today() : fromKey(k), 1)), a.time);
+  else if (act === 'cancel') { setSt(a, k, 'cancel'); save(); renderAll(); toast('أُلغي الموعد', () => restoreAppt(a, k)); }
+  else if (act === 'restore') { restoreAppt(a, k); toast('استُرجع الموعد'); }
+  else if (act === 'rm') {
+    const idx = S.appts.indexOf(a), [gone] = S.appts.splice(idx, 1); save(); renderAll();
+    toast(gone.rep ? 'حُذف الموعد المتكرر' : 'حُذف الموعد', () => { S.appts.splice(idx, 0, gone); save(); renderAll(); });
+  }
+});
 let wkStart = weekStart(today());
 function renderWeek() {
   const end = addDays(wkStart, 6), t = dk(today());
@@ -916,14 +1016,11 @@ function renderWeek() {
   let html = '';
   for (let i = 0; i < 7; i++) {
     const d = addDays(wkStart, i), k = dk(d), ev = occurrences(d);
+    const live = ev.filter(a => !/^(moved|cancel)/.test(stOf(a, k))), dn = live.filter(a => stOf(a, k) === 'done').length;
     html += `<div class="day${k === t ? ' today' : ''}" data-date="${k}">
-      <header><b>${fWeekday.format(d)}</b><small>${fDay.format(d)} · ${fHijriDay.format(d)}</small>
+      <header><b>${fWeekday.format(d)}</b><small>${fDay.format(d)} · ${fHijriDay.format(d)}</small>${live.length ? `<small class="cnt">${n(dn)} من ${n(live.length)}</small>` : ''}
       <button class="sm add" type="button" aria-label="أضف موعدًا في ${fWeekday.format(d)}"><svg><use href="#i-plus"/></svg></button></header>
-      ${ev.length ? ev.map(a => `<div class="ev" data-id="${a.id}">
-        <span class="time">${a.time ? hhmm(a.time) : '—'}</span>
-        <span class="t">${esc(a.title)}${a.imp ? '<span class="tag">ضروري</span>' : ''}${a.rep ? '<svg aria-label="يتكرر"><use href="#i-rep"/></svg>' : ''}</span>
-        <span class="x"><button class="sm star" type="button" aria-label="${a.imp ? 'إلغاء الضرورة' : 'اجعله ضروريًا'}"><svg><use href="${a.imp ? '#i-star-f' : '#i-star'}"/></svg></button><button class="sm rm" type="button" aria-label="حذف الموعد"><svg><use href="#i-x"/></svg></button></span>
-      </div>`).join('') : '<div class="none">لا مواعيد</div>'}
+      ${ev.length ? ev.map(a => evHTML(a, k, false)).join('') : '<div class="none">لا مواعيد</div>'}
     </div>`;
   }
   $('#weekDays').innerHTML = html;
@@ -941,15 +1038,7 @@ $('#apptForm').addEventListener('submit', e => {
 });
 $('#weekDays').addEventListener('click', e => {
   const day = e.target.closest('.day'); if (!day) return;
-  if (e.target.closest('.add')) { $('#aDate').value = day.dataset.date; $('#aTitle').focus(); window.scrollTo({top:$('#apptForm').offsetTop - 120, behavior:'smooth'}); return; }
-  const ev = e.target.closest('.ev'); if (!ev) return;
-  const idx = S.appts.findIndex(a => a.id === ev.dataset.id); if (idx < 0) return;
-  if (e.target.closest('.star')) { S.appts[idx].imp = !S.appts[idx].imp; save(); renderAll(); }
-  if (e.target.closest('.rm')) {
-    const a = S.appts[idx];
-    const [gone] = S.appts.splice(idx, 1); save(); renderAll();
-    toast(a.rep ? 'حُذف الموعد المتكرر' : 'حُذف الموعد', () => { S.appts.splice(idx, 0, gone); save(); renderAll(); });
-  }
+  if (e.target.closest('.add')) { $('#aDate').value = day.dataset.date; $('#aTitle').focus(); window.scrollTo({top:$('#apptForm').offsetTop - 120, behavior:'smooth'}); }
 });
 
 /* ---------- audio storage (IndexedDB) ---------- */
@@ -1162,12 +1251,15 @@ async function buildWeekPages(ws) {
   const pct = Math.round(doneAll / (TASKS.length * elapsed) * 100);
   const apptDays = days.map(d => ({d, ev:occurrences(d)}));
   const apptCount = apptDays.reduce((s, x) => s + x.ev.length, 0);
+  const cntSt = f => apptDays.reduce((s, x) => s + x.ev.filter(a => f(stOf(a, dk(x.d)), a, dk(x.d))).length, 0);
+  const apDone = cntSt(v => v === 'done'), apMoved = cntSt(v => v.startsWith('moved')), apCancel = cntSt(v => v === 'cancel');
+  const apLive = apptCount - apMoved - apCancel;
   const t0w = ws.getTime(), t1w = addDays(ws, 7).getTime();
   const ideas = S.ideas.filter(i => i.ts >= t0w && i.ts < t1w).sort((a, b) => a.ts - b.ts);
 
   // ----- stats -----
   y += 40;
-  const stats = [[`${n(pct)}٪`, 'إنجاز المهام'], [n(apptCount), 'موعدًا'], [n(ideas.length), 'فكرة جديدة']];
+  const stats = [[`${n(pct)}٪`, 'إنجاز المهام'], [`${n(apDone)} من ${n(apLive)}`, 'مواعيد أُنجزت'], [n(ideas.length), 'فكرة جديدة']];
   const cw = W / 3;
   stats.forEach(([v, l], i) => {
     const x = R - i * cw;
@@ -1225,7 +1317,7 @@ async function buildWeekPages(ws) {
   }
 
   // ----- appointments -----
-  section('المواعيد', apptCount ? `${n(apptCount)} موعدًا، منها ${n(apptDays.reduce((s, x) => s + x.ev.filter(a => a.imp).length, 0))} ضروري` : '');
+  section('المواعيد', apptCount ? [`أُنجز ${n(apDone)} من ${n(apLive)}`, apMoved ? `رُحِّل ${n(apMoved)}` : '', apCancel ? `أُلغي ${n(apCancel)}` : ''].filter(Boolean).join('، ') : '');
   if (!apptCount) { y += 14; txt('لا مواعيد مسجّلة في هذا الأسبوع.', R, y, {sz:11.5, c:PC.faint}); }
   apptDays.filter(x => x.ev.length).forEach(({d, ev}) => {
     ensure(26 + 22); y += 22;
@@ -1236,11 +1328,23 @@ async function buildWeekPages(ws) {
     txt(`${fDay.format(d)} · ${fHijriDay.format(d)}`, R - dw - 10, y, {sz:10, c:PC.muted});
     y += 4;
     ev.forEach(a => {
-      const lines = wrap(a.title, W - 150, 11.5);
+      const k0 = dk(d), st = stOf(a, k0), kind = st.split(':')[0], off = kind === 'moved' || kind === 'cancel';
+      const lines = wrap(a.title, W - 230, 11.5);
       ensure(lines.length * 17 + 6); y += 18;
-      txt(a.time ? hhmm(a.time) : '—', R, y, {sz:11, w:600, c:PC.teal});
-      lines.forEach((ln, k) => { if (k) y += 17; txt(ln, R - 78, y, {sz:11.5}); });
-      let tx = R - 78 - tw(lines[lines.length - 1], 11.5) - 10;
+      // الحالة
+      if (kind === 'done') { dot(R - 5, y - 4, 5, PC.teal); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(R - 7.3, y - 4); ctx.lineTo(R - 5.6, y - 2.2); ctx.lineTo(R - 2.5, y - 6); ctx.stroke(); }
+      else if (off) dot(R - 5, y - 4, 1.8, PC.faint);
+      else dot(R - 5, y - 4, 4.6, null, PC.faint);
+      const sLab = kind === 'done' ? 'أُنجز' : kind === 'cancel' ? 'أُلغي' : kind === 'moved' ? `رُحِّل إلى ${fWeekday.format(fromKey(st.split(':')[1]))} ${fDayNum.format(fromKey(st.split(':')[1]))}` : isOver(a, k0) ? 'لم يُنجز' : '';
+      if (sLab) txt(sLab, L, y, {sz:9.5, w:600, c:kind === 'done' ? PC.limeD : kind ? PC.faint : PC.teal, a:'left'});
+      txt(a.time ? hhmm(a.time) : '—', R - 16, y, {sz:11, w:600, c:off ? PC.faint : PC.teal});
+      lines.forEach((ln, k) => {
+        if (k) y += 17;
+        const lw = txt(ln, R - 88, y, {sz:11.5, c:off ? PC.faint : PC.ink});
+        if (kind === 'cancel') { ctx.fillStyle = PC.faint; ctx.fillRect(R - 88 - lw, y - 4, lw, .8); }
+      });
+      let tx = R - 88 - tw(lines[lines.length - 1], 11.5) - 10;
+      if (a.from && !off) { const t = `مُرحَّل من ${fWeekday.format(fromKey(a.from))}`; txt(t, tx, y, {sz:9.5, c:PC.muted}); tx -= tw(t, 9.5) + 8; }
       if (a.imp) { const t = 'ضروري', w = tw(t, 9, 600) + 14; ctx.fillStyle = PC.lime; ctx.beginPath(); ctx.roundRect(tx - w, y - 10.5, w, 14.5, 7.25); ctx.fill(); txt(t, tx - 7, y - .5, {sz:9, w:600}); tx -= w + 8; }
       if (a.rep) txt('كل أسبوع', tx, y, {sz:9.5, c:PC.muted});
     });
