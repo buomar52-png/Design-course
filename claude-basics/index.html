@@ -436,6 +436,27 @@ a.arow:hover{transform:translateX(-6px);border-color:var(--teal)}
 .sp i{font-style:normal;width:38px;height:38px;border-radius:12px;background:var(--teal);color:#F4F8F9;display:grid;place-items:center;font-weight:700;flex:none;direction:ltr}
 .sp b{display:block;line-height:1.45}
 .sp small{color:var(--soft);font-size:14px}
+.kgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.kp{background:#111518;color:#F2F5F6;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 0 #2A3036}
+.kp header{display:flex;gap:12px;align-items:center}
+.kp .kn{flex:none;width:40px;height:40px;border-radius:12px;background:var(--lime);color:#121619;font-weight:700;display:grid;place-items:center}
+.kp header b{display:block;font-size:18px}.kp header small{color:#AEB8BE;font-size:13.5px}
+.kp p{margin:0;font-size:16.5px;line-height:1.85;flex:1}.kp em{font-style:normal;color:var(--lime)}
+.kp footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.kgo{color:#8FD3EA;text-decoration:none;font-size:14.5px;font-weight:600}.kgo:hover{text-decoration:underline}
+.kc{font-size:14px;font-weight:600;color:var(--teal-d);background:#E2F0F5;border-radius:99px;padding:4px 12px}
+.kls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.kl{background:#FCFDFD;border:1.5px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 0 #D9E1E5}
+.klh{display:flex;flex-direction:column;gap:2px;position:relative}.klh b{font-size:17px}.klh small{color:var(--muted);font-size:13px;direction:rtl}
+.klh .kall{position:absolute;left:0;top:0;min-height:34px;padding:4px 12px;font-size:13.5px;background:#E2F0F5;color:var(--teal-d)}
+.kl ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.kl li{display:flex;align-items:center;gap:8px;background:#F1F4F5;border:1.5px solid var(--line);border-radius:14px;padding:6px 6px 6px 8px}
+.kl code{flex:1;min-width:0;direction:ltr;text-align:left;font:600 13.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kl .dcp{flex:none;min-height:36px;padding:6px 12px;font-size:13.5px}
+.kl code.kfn{font-family:inherit;font-size:15px}
+.kopen{flex:none;font-size:13.5px;font-weight:600;color:var(--teal);text-decoration:none;padding:6px 8px}
+@media(max-width:1000px){.kls{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.kgrid{grid-template-columns:minmax(0,1fr)}.kp{padding:16px}}
 .prompt{background:#111518;color:#F2F5F6;border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 8px 0 #2A3036}
 .prompt .lab{color:var(--lime);font-weight:600;font-size:15px}
 .prompt p{font-size:18px;line-height:1.85;margin:0}
@@ -626,7 +647,7 @@ a.arow:hover{transform:translateX(-6px);border-color:var(--teal)}
 <nav class="nav" id="w-nav" aria-label="الأقسام">
 <div class="wrap">
 <a class="brand" href="#top"><i><svg viewBox="0 0 24 24" fill="#121619" aria-hidden="true"><path d="M12 2c.6 5 2 6.4 7 7-5 .6-6.4 2-7 7-.6-5-2-6.4-7-7 5-.6 6.4-2 7-7z"/></svg></i>أساسيات <span class="lat">Claude</span></a>
-<div class="links" id="w-links"><a href="#ch0">الافتتاح</a><a href="#ch1">الواجهة</a><a href="#ch2">كيف تخاطبه</a><a href="#ch3">الإنتاج</a><a href="#ch4">قوالبك</a><a href="#ch5">الختام</a></div>
+<div class="links" id="w-links"><a href="#ch0">الافتتاح</a><a href="#ch1">الواجهة</a><a href="#ch2">كيف تخاطبه</a><a href="#ch3">الإنتاج</a><a href="#ch4">قوالبك</a><a href="#kit">الروابط والأوامر</a><a href="#ch5">الختام</a></div>
 <a class="btn btn-lime" href="training.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg><span>ملف الدورة PDF</span></a>
 </div>
 </nav>
@@ -1007,6 +1028,29 @@ cas-bridge.xethub.hf.co</span></div>
 </div></div></div>
 </div></section>
 
+<section class="ch" id="kit"><div class="wrap">
+<div class="ch-head rv"><div class="txt"><span class="k">مرجعك بعد الدورة</span><h2>الروابط والأوامر</h2><p>كل أوامر الدورة وروابطها في مكان واحد.. انسخ واستخدم مباشرة.</p></div><div class="big">★</div></div>
+
+<div class="blk item fx-up"><div class="bh"><h3>الأوامر <em>الجاهزة</em></h3><span class="kc">٧ أوامر</span></div><div class="body"><div class="kgrid">
+<article class="kp st" style="--i:1"><header><span class="kn">٠١</span><div><b>مثال الطلب القوي</b><small>المحور ٢ · معادلة الطلب</small></div></header><p id="kq1">«<em>أنت مربٍّ خبير في تعليم الشباب.</em> أعدّ لي عرضًا تقديميًا من ٨ شرائح عن الخشوع في الصلاة، لطلاب بعمر ١٥–١٨ في مخيم شبابي. ابدأ بسؤال يشدّ الانتباه، واختم بتحدٍّ عملي لأسبوع. نص قليل في كل شريحة، بالعربية الفصحى البسيطة، وألوان هادئة. واستخدم ملف الهوية المرفق.»</p><footer><button class="btn2 l" type="button" data-copy="kq1">انسخ الأمر</button><a class="kgo" href="#ch2">إلى الشرح ←</a></footer></article>
+<article class="kp st" style="--i:2"><header><span class="kn">٠٢</span><div><b>كاروسيل إنستقرام</b><small>المحور ٣ · المنتج ١</small></div></header><p id="kq2">«صمّم هذا الكلام على شكل كاروسيل للإنستقرام بالمقاس الطولي، واستفد من الملفات المرجعية في اختيار الألوان والخطوط وأسلوب الكلام. صدّر الملف بصيغة PDF و PNG، وأضف اسم الحساب تحت كل شريحة وأيضًا رقم كل صفحة، واختر عنوانًا جميلًا للكاروسيل. استخدم <em>MCP تراث</em> لنصوص القرآن والسنة وأقوال الأئمة.»</p><footer><button class="btn2 l" type="button" data-copy="kq2">انسخ الأمر</button><a class="kgo" href="#ch3">إلى الشرح ←</a></footer></article>
+<article class="kp st" style="--i:3"><header><span class="kn">٠٣</span><div><b>عرض تقديمي</b><small>المحور ٣ · المنتج ٢</small></div></header><p id="kq3">«حوّل هذا الملخص إلى عرض تقديمي من ٨–١٠ شرائح بالعربية. الجمهور: <em>[الفئة]</em>. فكرة واحدة في كل شريحة، وشريحة نشاط تفاعلي في المنتصف، وشريحة خلاصة في النهاية. <em>اكتب ملاحظات المقدّم لكل شريحة.</em>»</p><footer><button class="btn2 l" type="button" data-copy="kq3">انسخ الأمر</button><a class="kgo" href="#ch3">إلى الشرح ←</a></footer></article>
+<article class="kp st" style="--i:0"><header><span class="kn">٠٤</span><div><b>صفحة ويب تفاعلية</b><small>المحور ٣ · المنتج ٣</small></div></header><p id="kq4">«ابنِ لي صفحة ويب تفاعلية بالعربية <em>(من اليمين لليسار)</em> لدرس <em>[الموضوع]</em>: مقدمة قصيرة، ٢–٣ أقسام قابلة للفتح، واختبار من ٥ أسئلة يُظهر النتيجة في النهاية. تصميم <em>مريح للجوال</em>، وزر للوضع الليلي.»</p><footer><button class="btn2 l" type="button" data-copy="kq4">انسخ الأمر</button><a class="kgo" href="#ch3">إلى الشرح ←</a></footer></article>
+<article class="kp st" style="--i:1"><header><span class="kn">٠٥</span><div><b>ڤيديو موشن جرافيك</b><small>المحور ٣ · المنتج ٤</small></div></header><p id="kq5">«حوّل هذا الصوت لڤيديو موشن جرافيك بالمقاس الطولي للإنستقرام (ريل)، احذف التقطيعات والترددات والجمل المكررة، وحوّل الكلام الذي في الرسالة الصوتية من اللغة العامية إلى اللغة العربية الفصحى. استخدم <em>MCP تراث</em> لنصوص القرآن والسنة.»</p><footer><button class="btn2 l" type="button" data-copy="kq5">انسخ الأمر</button><a class="kgo" href="#ch3">إلى الشرح ←</a></footer></article>
+<article class="kp st" style="--i:2"><header><span class="kn">٠٦</span><div><b>اختيار الخطوط</b><small>المحور ٤ · الخطوط</small></div></header><p id="kq6">استخدم خط <em><bdi>Alexandria</bdi></em> للعناوين، وخط <em><bdi>IBM Plex Sans Arabic</bdi></em> للنصوص، من <bdi>Google Fonts</bdi>.</p><footer><button class="btn2 l" type="button" data-copy="kq6">انسخ الأمر</button><a class="kgo" href="#ch4">إلى الشرح ←</a></footer></article>
+<article class="kp st" style="--i:3"><header><span class="kn">٠٧</span><div><b>دليل الهوية البصرية</b><small>المحور ٤ · قالبك</small></div></header><p id="kq7">«ساعدني أبني دليل هوية بصرية لحسابي. <em>اسألني أسئلة واحدًا تلو الآخر.</em>»</p><footer><button class="btn2 l" type="button" data-copy="kq7">انسخ الأمر</button><a class="kgo" href="#ch4">إلى الشرح ←</a></footer></article>
+</div></div></div>
+
+<div class="blk item fx-up"><div class="bh"><h3>الروابط</h3><span class="kc">٨ روابط</span></div><div class="body"><div class="kls">
+<div class="kl st" style="--i:1"><div class="klh"><b>موصّل تراث</b><small>Settings ← Connectors ← Add custom connector</small></div><ol><li><code id="kl1">https://mcp.turath.io/mcp</code><button class="btn2 l dcp" type="button" data-copy="kl1" aria-label="انسخ https://mcp.turath.io/mcp">نسخ</button></li></ol></div>
+<div class="kl st" style="--i:2"><div class="klh"><b>روابط الموشن جرافيك</b><small>Settings ← Capabilities ← النطاقات المسموحة</small><button class="btn2 g kall" type="button" data-copy="klAll">انسخ الكل</button></div><ol><li><code id="kd1">huggingface.co</code><button class="btn2 l dcp" type="button" data-copy="kd1" aria-label="انسخ huggingface.co">نسخ</button></li><li><code id="kd2">us.aws.cdn.hf.co</code><button class="btn2 l dcp" type="button" data-copy="kd2" aria-label="انسخ us.aws.cdn.hf.co">نسخ</button></li><li><code id="kd3">cdn-lfs.huggingface.co</code><button class="btn2 l dcp" type="button" data-copy="kd3" aria-label="انسخ cdn-lfs.huggingface.co">نسخ</button></li><li><code id="kd4">cas-bridge.xethub.hf.co</code><button class="btn2 l dcp" type="button" data-copy="kd4" aria-label="انسخ cas-bridge.xethub.hf.co">نسخ</button></li></ol><span id="klAll" hidden>huggingface.co
+us.aws.cdn.hf.co
+cdn-lfs.huggingface.co
+cas-bridge.xethub.hf.co</span></div>
+<div class="kl st" style="--i:3"><div class="klh"><b>خطوط Google Fonts</b><small>المحور ٤ · الخطوط</small></div><ol><li><code class="kfn">IBM Plex Sans Arabic</code><span id="kf1" hidden>https://fonts.google.com/specimen/IBM+Plex+Sans+Arabic</span><a class="kopen" href="https://fonts.google.com/specimen/IBM+Plex+Sans+Arabic" target="_blank" rel="noopener" aria-label="افتح IBM Plex Sans Arabic">فتح</a><button class="btn2 l dcp" type="button" data-copy="kf1" aria-label="انسخ رابط IBM Plex Sans Arabic">نسخ الرابط</button></li><li><code class="kfn">Alexandria</code><span id="kf2" hidden>https://fonts.google.com/specimen/Alexandria</span><a class="kopen" href="https://fonts.google.com/specimen/Alexandria" target="_blank" rel="noopener" aria-label="افتح Alexandria">فتح</a><button class="btn2 l dcp" type="button" data-copy="kf2" aria-label="انسخ رابط Alexandria">نسخ الرابط</button></li><li><code class="kfn">Tajawal</code><span id="kf3" hidden>https://fonts.google.com/specimen/Tajawal</span><a class="kopen" href="https://fonts.google.com/specimen/Tajawal" target="_blank" rel="noopener" aria-label="افتح Tajawal">فتح</a><button class="btn2 l dcp" type="button" data-copy="kf3" aria-label="انسخ رابط Tajawal">نسخ الرابط</button></li></ol></div>
+</div></div></div>
+</div></section>
+
 <section class="ch" id="ch5"><div class="wrap">
 <div class="ch-head rv"><div class="txt"><span class="k">١٥ دقيقة</span><h2>الختام</h2><p>معرض الأعمال، وما بعد الدورة.</p></div><div class="big">05</div></div>
 
@@ -1023,7 +1067,7 @@ cas-bridge.xethub.hf.co</span></div>
 <div class="c af"><h4 class="hl st" style="--i:4">بعد الدورة</h4><div class="it st" style="--i:5">٤ منتجات حقيقية بيدك</div><div class="it st" style="--i:6">قالب شخصي بهويتك</div><div class="it st" style="--i:7">معادلة طلب تعمل في كل مرة</div></div>
 </div></div>
 
-<div class="blk item fx-up"><div class="bh"><h3>خطوتك <em>القادمة</em></h3></div><div class="body nx">
+<div class="blk item fx-right"><div class="bh"><h3>خطوتك <em>القادمة</em></h3></div><div class="body nx">
 <div class="card n1 st"><span class="tag" style="align-self:flex-start">هذا الأسبوع</span><h4>منتج واحد حقيقي</h4><p class="mut" style="margin:0">لعملك أو لحسابك.</p></div>
 <div class="card n2 st" style="--i:1"><span class="tag" style="align-self:flex-start">هذا الشهر</span><h4>مشروع <span class="hl lat">Project</span> لكل مادة</h4><p class="mut" style="margin:0">أو لكل نشاط دائم عندك.</p></div>
 <div class="card dk n3 st" style="--i:2"><span class="tag l" style="align-self:flex-start">المستوى التالي</span><h4>المهارات <span style="color:var(--lime)">Skills</span> و<span style="color:var(--lime)">Claude Code</span></h4></div>
