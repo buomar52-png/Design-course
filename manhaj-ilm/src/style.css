@@ -104,3 +104,8 @@ table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}td,th{b
 /* مقتطفات المدارج */
 .iq .qt p{line-height:1.75}
 .bt{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:14px;line-height:1.8}
+.lnk{font-weight:600;color:#8A6A1F}
+.tb{flex-shrink:0;border:1px solid #E3D5AE;border-radius:12px;overflow:hidden;background:#fff}
+.tb>div{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:7px 12px;border-top:1px solid #EFE6CC}
+.tb.t3>div{grid-template-columns:62px 1fr 1fr}
+.tb>.hd{background:#0B1F3F;color:#fff;border:0}

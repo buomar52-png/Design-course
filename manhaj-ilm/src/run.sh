@@ -8,3 +8,5 @@ python3 m3.py && node render.js 1-manhaj 2-istizada 3-maraji
 python3 m6.py && node render.js 6-madarij
 # النسخة العصرية من المنهج التربوي
 python3 m4.py && node render2.js 4-manhaj-modern
+# المنهج التربوي الجديد (الملف السادس)، يعيد استعمال غلاف m1.py وصفحتي الأهداف والمدخل
+python3 m7.py && node render.js 7-manhaj-jadid
