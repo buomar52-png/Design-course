@@ -101,3 +101,6 @@ table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}td,th{b
 .al a{display:flex;gap:9px;align-items:center;padding:3px 0;border-bottom:1px solid #E9DDBD;font-size:14px;line-height:1.5;font-weight:600;color:var(--n)}
 .al a>b{min-width:24px;color:var(--gd);text-align:center}.al span{flex:1}.al small{font-size:12px;font-weight:500;color:#4B5B77}.al em{font-style:normal;font-size:13px;color:var(--gd)}
 .ig{font-weight:700;color:var(--n);font-size:15px;margin-top:3px}
+/* مقتطفات المدارج */
+.iq .qt p{line-height:1.75}
+.bt{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:14px;line-height:1.8}
