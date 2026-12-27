@@ -3,3 +3,5 @@
 # (check.py اختياري: مطابقة الاقتباسات، ويحتاج نصوص الصفحات المقروءة من تراث)
 set -e
 python3 m3.py && node render.js 1-manhaj 2-istizada 3-maraji
+# النسخة العصرية من المنهج التربوي
+python3 m4.py && node render2.js 4-manhaj-modern
