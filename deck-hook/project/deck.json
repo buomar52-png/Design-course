@@ -1,0 +1,46 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-28T08:53:30Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "وهم اقتناص الفرص",
+ "order": [
+  "cover",
+  "baits",
+  "read",
+  "leave",
+  "ai",
+  "ask",
+  "rule"
+ ],
+ "cover": "cover",
+ "sections": {
+  "s1": {
+   "description": "المشكلة: كيف يصطادك المحتوى",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "الحل: إتقان مهارة واحدة بمساعدة الذكاء الاصطناعي",
+   "start": "leave"
+  },
+  "s3": {
+   "description": "التطبيق: ثلاثة أسئلة وقاعدة ذهبية",
+   "start": "ask"
+  }
+ },
+ "faces": {
+  "ibm-plex-sans-arabic": {
+   "family": "IBM Plex Sans Arabic",
+   "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+  }
+ },
+ "designSystems": []
+}
