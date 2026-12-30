@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>لستَ وحدك في الطريق</title>
+<style>
+@font-face{font-family:"Orn";src:url(f/amiri-quran-arabic-400-normal.woff2);unicode-range:U+FD3E-FD3F,U+FDFA,U+FDFD}
+@font-face{font-family:"PlexLat";src:url(f/plex-r.ttf);font-weight:400;unicode-range:U+0000-00FF}
+@font-face{font-family:"PlexLat";src:url(f/plex-sb.ttf);font-weight:600 700;unicode-range:U+0000-00FF}
+@font-face{font-family:"Plex";src:url(f/ibm-plex-sans-arabic-arabic-300-normal.woff2);font-weight:300}
+@font-face{font-family:"Plex";src:url(f/ibm-plex-sans-arabic-arabic-400-normal.woff2);font-weight:400}
+@font-face{font-family:"Plex";src:url(f/ibm-plex-sans-arabic-arabic-500-normal.woff2);font-weight:500}
+@font-face{font-family:"Plex";src:url(f/ibm-plex-sans-arabic-arabic-600-normal.woff2);font-weight:600}
+@font-face{font-family:"Plex";src:url(f/ibm-plex-sans-arabic-arabic-700-normal.woff2);font-weight:700}
+
+:root{
+  --bg:#f4f6f5; --bg2:#ffffff; --line:rgba(14,44,58,.055);
+  --text:#0f1316; --muted:#5f6970; --dim:#8a939a;
+  --blue:#1a7d9e; --sky:#65bdd5; --lime:#c4e773; --limeD:#4d7410; --olive:#c4e773; --card:#ffffff; --border:#e2e7ea; --soft:#3a4249;
+}
+@page{size:1080px 1350px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{font-family:"Orn","PlexLat","Plex",sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
+
+.slide{
+  width:1080px;height:1350px;position:relative;overflow:hidden;page-break-after:always;
+  background:
+    radial-gradient(circle 620px at 100% 0%, rgba(101,189,213,.20), transparent 70%),
+    radial-gradient(circle 560px at 0% 100%, rgba(196,231,115,.22), transparent 70%),
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0/54px 54px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0/54px 54px,
+    var(--bg);
+  display:flex;flex-direction:column;padding:120px 110px 0;
+}
+.slide:last-child{page-break-after:auto}
+
+/* header */
+.head{display:flex;align-items:center;gap:18px;font-size:28px;font-weight:500;color:var(--muted)}
+.head::before{content:"";width:5px;height:40px;background:var(--blue);border-radius:3px}
+.count{margin-inline-start:auto;font-size:24px;color:var(--dim);font-weight:400;letter-spacing:.04em}
+
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:60px}
+
+p.t{font-size:58px;line-height:1.75;font-weight:400;text-align:right}
+p.t + p.t{margin-top:28px}
+p.s{font-size:44px;line-height:1.8;font-weight:400;color:var(--soft)}
+b{font-weight:700;color:var(--blue)}
+.lime{color:var(--text);font-weight:700;background:linear-gradient(transparent 56%,rgba(196,231,115,.85) 56%,rgba(196,231,115,.85) 90%,transparent 90%);padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+.tag{align-self:flex-start;display:inline-block;background:var(--lime);color:#1c2806;
+  font-size:40px;font-weight:700;padding:10px 30px 16px;border-radius:12px;margin-bottom:56px}
+
+.verse{text-align:center;margin:64px 0 0}
+.verse .v{font-size:56px;line-height:1.95;font-weight:500;color:var(--text)}
+.verse .br{color:var(--blue);font-size:60px}
+.verse .ref{margin-top:14px;font-size:28px;color:var(--muted)}
+
+.note{margin-top:70px;background:var(--card);border:1px solid var(--border);border-radius:28px;padding:44px 52px;box-shadow:0 8px 0 0 #e3e9ec}
+.note .lbl{font-size:28px;color:var(--blue);font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:14px}
+.note .lbl::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--lime)}
+.note p{font-size:44px;line-height:1.7}
+.note .src{font-size:26px;color:var(--muted);margin-top:18px}
+
+.hadith{margin-top:60px;border-inline-start:6px solid #9fcb3c;padding:16px 44px 20px;background:linear-gradient(270deg,rgba(196,231,115,.28),rgba(196,231,115,0));border-radius:0 18px 18px 0}
+.hadith p{font-size:52px;line-height:1.85;font-weight:500}
+.hadith .ref{font-size:28px;color:var(--muted);margin-top:12px}
+
+.foot{height:120px;display:flex;align-items:center;justify-content:center;font-family:"PlexLat";font-size:26px;color:var(--dim);letter-spacing:.02em;position:relative}
+.swipe{position:absolute;left:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:12px;font-family:"Plex";font-size:24px;color:var(--muted)}
+.swipe svg{width:40px;height:40px}
+.send{position:absolute;left:0;top:50%;transform:translateY(-55%);width:84px;height:84px}
+
+/* cover */
+.cover .body{justify-content:flex-start;padding-top:40px;padding-bottom:40px}
+.cover .kicker{font-size:34px;color:var(--lime);font-weight:600;margin-bottom:10px}
+.cover h1{font-size:176px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.cover h1 span{color:var(--blue)}
+.cover .rule{width:140px;height:6px;background:var(--blue);border-radius:3px;margin:46px 0 46px}
+.cover .sub{font-size:50px;line-height:1.7;color:#c9cdd2;font-weight:400}
+.ring{position:absolute;left:-250px;bottom:150px;width:600px;height:600px;transform:rotate(180deg)}
+
+.cover h1.ct{font-size:112px;line-height:1.45;font-weight:700}
+.cover h1.ct span{font-size:170px;line-height:1.15;color:var(--blue);display:inline-block;margin:6px 0}
+.cover h1.ct em{display:block;margin-top:-6px;font-style:normal;font-size:52px;font-weight:500;color:var(--muted)}
+.big-q{font-size:200px;line-height:1;color:var(--blue);opacity:.18;font-family:"Plex";position:absolute;top:150px;left:100px}
+
+@font-face{font-family:"AmiriQ";src:url(f/amiri-quran-arabic-400-normal.woff2)}
+.verse .br{line-height:0}
+.cvt{font-size:136px;line-height:1.25;font-weight:700}
+.cvt span{display:block;color:var(--blue)}
+.cvs{font-size:40px;color:var(--soft);margin-top:26px;line-height:1.7}
+.path{position:absolute;left:0;top:620px;width:1080px;height:560px}
+.mid{font-size:48px;line-height:1.75}
+.big{font-size:92px;line-height:1.4;font-weight:700}
+.ref{font-size:28px;color:var(--muted);margin-top:24px}
+.sep{width:140px;height:6px;border-radius:3px;background:#9fcb3c;margin:46px 0 42px}
+.qt{font-size:46px;line-height:1.85;font-weight:500}
+.qt .hl{background:linear-gradient(transparent 58%,rgba(196,231,115,.85) 58%,rgba(196,231,115,.85) 90%,transparent 90%);font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 4px}
+.qt b{color:var(--blue)}
+.qk{font-size:30px;color:var(--muted);display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.qk::before{content:"";width:12px;height:12px;border-radius:50%;background:#b4dc52}
+.src{font-size:28px;color:var(--muted);margin-top:26px}
+.vq{font-size:56px;line-height:1.9;font-weight:500;text-align:center}
+.vq .br{color:var(--blue)}
+.tiers{display:flex;justify-content:space-between;gap:12px;margin-top:46px}
+.tiers div{flex:1;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:22px;padding:18px 6px 20px;box-shadow:0 6px 0 0 #e3e9ec}
+.tiers b{display:block;font-size:34px;color:var(--blue)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
+.vs div{border-radius:26px;padding:28px 28px 30px}
+.vs .a{background:#eceff1;border:1.5px dashed #c9d2d7}
+.vs .b{background:var(--card);border:2.5px solid var(--blue);box-shadow:0 8px 0 0 #d7eef5}
+.vs small{display:block;font-size:26px;color:var(--muted)}
+.vs b{display:block;font-size:42px;line-height:1.4;margin-top:6px}
+.vs .a b{color:#8a939a}
+.vs .b b{color:var(--blue)}
+.vs p{font-size:30px;line-height:1.6;margin-top:14px;color:var(--soft)}
+.vs svg{width:44px;height:44px;margin-top:16px}
+.lad{display:flex;flex-direction:column;gap:0;margin-top:40px;position:relative}
+.lad::before{content:"";position:absolute;right:31px;top:30px;bottom:30px;width:4px;background:linear-gradient(#1a7d9e,#b4dc52);border-radius:2px}
+.lad .s{display:flex;align-items:center;gap:26px;padding:16px 0;position:relative}
+.lad .n{width:66px;height:66px;border-radius:50%;background:#fff;border:4px solid var(--blue);display:flex;align-items:center;justify-content:center;flex:none;font-family:PlexLat;font-weight:700;font-size:28px;color:var(--blue)}
+.lad .s.k .n{background:var(--blue);color:#fff}
+.lad b{font-size:46px;line-height:1.3}
+.lad p{font-size:28px;color:var(--muted)}
+.aya{font-family:"AmiriQ";color:var(--blue);font-size:.9em;line-height:0}
+</style>
+</head>
+<body>
+<section class="slide cover"><svg class="path" viewBox="0 0 1080 560" fill="none">
+<path d="M-20 500 C 220 500 320 440 540 430 S 880 380 1100 330" stroke="#1a7d9e" stroke-opacity=".12" stroke-width="80" stroke-linecap="round"/>
+<path d="M-20 500 C 220 500 320 440 540 430 S 880 380 1100 330" stroke="#1a7d9e" stroke-opacity=".55" stroke-width="3" stroke-dasharray="2 18" stroke-linecap="round"/>
+<g fill="#1a7d9e">
+<circle cx="1000" cy="352" r="13" fill-opacity=".9"/><circle cx="920" cy="370" r="12" fill-opacity=".8"/><circle cx="840" cy="387" r="12" fill-opacity=".7"/>
+<circle cx="755" cy="403" r="11" fill-opacity=".55"/><circle cx="665" cy="417" r="10" fill-opacity=".4"/>
+</g>
+<circle cx="300" cy="466" r="22" fill="#b4dc52"/><circle cx="300" cy="466" r="38" stroke="#b4dc52" stroke-opacity=".5" stroke-width="2"/>
+<text x="300" y="540" text-anchor="middle" font-family="Plex" font-weight="700" font-size="30" fill="#4d7410">أنت</text>
+<text x="880" y="440" text-anchor="middle" font-family="Plex" font-weight="600" font-size="26" fill="#1a7d9e">مَن سبقوك</text>
+</svg>
+<div class="body" style="justify-content:flex-start;padding-top:50px">
+<div style="width:40px;height:40px;border-radius:50%;background:#b4dc52;background-clip:padding-box;border:8px solid rgba(196,231,115,.4);margin:0 0 40px"></div>
+<h1 class="cvt">لستَ وحدك<span>في الطريق</span></h1>
+<p class="cvs">التأسّي بمن سبق..<br>أُنسُ السالكين إلى الله.</p>
+</div><div class="foot"><span dir="ltr">@abdulla_7amdan</span><div class="swipe"><svg viewBox="0 0 24 24" fill="none" stroke="#4d7410" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>اسحب</div></div></section>
+<section class="slide"><div class="head">التأسّي بمن سبق<span class="count">٢ / ١١</span></div><div class="body" style="justify-content:center;padding-bottom:60px"><p class="mid" style="color:var(--soft)">هل شعرتَ يومًا..</p>
+<p class="big" style="margin-top:10px">بالغربة وأنت<br><span style="color:var(--blue)">على الحق؟</span></p>
+<div class="sep"></div>
+<p class="mid">كأنك وحدك في طريق..<br>والناس في طريقٍ آخر؟</p></div><div class="foot"><span dir="ltr">@abdulla_7amdan</span></div></section>
+<section class="slide"><div class="head">التأسّي بمن سبق<span class="count">٣ / ١١</span></div><div class="body" style="justify-content:center;padding-bottom:60px"><p class="qk">قال ابن القيم رحمه الله:</p>
+<p class="qt">«ولمّا كان طالبُ الصِّراط المستقيم طالبَ أمرٍ <span class="hl">أكثرُ النّاس ناكبون عنه</span>، مريدًا لسلوك طريقٍ مُرافِقُه فيها في غاية العزّة..<br>والنُّفوسُ مجبولةٌ على <b>وحشة التّفرُّد</b>، وعلى <b>الأنس بالرّفيق</b>؛ نبَّه الله سبحانه على الرّفيق في هذه الطّريق»</p>
+<p class="src">مدارج السالكين</p></div><div class="foot"><span dir="ltr">@abdulla_7amdan</span></div></section>
+<section class="slide"><div class="head">التأسّي بمن سبق<span class="count">٤ / ١١</span></div><div class="body" style="justify-content:center;padding-bottom:60px"><p class="mid" style="color:var(--soft);text-align:center">فمَن رفقاؤك في هذا الطريق؟</p>
+<p class="vq" style="margin-top:26px"><span class="br">﴿</span>فَأُولَٰئِكَ مَعَ الَّذِينَ أَنْعَمَ اللَّهُ عَلَيْهِم<br>مِّنَ النَّبِيِّينَ وَالصِّدِّيقِينَ وَالشُّهَدَاءِ وَالصَّالِحِينَ<br><b style="color:var(--blue)">وَحَسُنَ أُولَٰئِكَ رَفِيقًا</b><span class="br">﴾</span></p>
+<p class="ref" style="text-align:center">[سورة النساء: ٦٩]</p>
+<div class="tiers"><div><b>النبيّون</b></div><div><b>الصدّيقون</b></div><div><b>الشهداء</b></div><div><b>الصالحون</b></div></div></div><div class="foot"><span dir="ltr">@abdulla_7amdan</span></div></section>
+<section class="slide"><div class="head">التأسّي بمن سبق<span class="count">٥ / ١١</span></div><div class="body" style="justify-content:center;padding-bottom:60px"><p class="qk">ثم قال رحمه الله:</p>
+<p class="qt">«فلا يكترث بمخالفة النّاكبين عنه له..</p>
+<p class="big" style="font-size:84px;margin-top:20px">فإنّهم هم <span style="color:var(--blue)">الأقلُّون قدرًا</span></p>
+<p class="big" style="font-size:66px;color:#8a939a;margin-top:4px">وإن كانوا الأكثرين عددًا»</p>
+<p class="src">مدارج السالكين</p></div><div class="foot"><span dir="ltr">@abdulla_7amdan</span></div></section>
+<section class="slide"><div class="head">التأسّي بمن سبق<span class="count">٦ / ١١</span></div><div class="body" style="justify-content:center;padding-bottom:60px"><p class="qk">وقال ابن الجوزي رحمه الله:</p>
+<p class="big" style="font-size:180px;line-height:1.2">الطبعُ<br><span style="color:var(--blue)">لصّ</span></p>
+<div class="sep"></div>
+<p class="mid">يسرق ممّن حولك..<br>دون أن تشعر.</p></div><div class="foot"><span dir="ltr">@abdulla_7amdan</span></div></section>
+<section class="slide"><div class="head">التأسّي بمن سبق<span class="count">٧ / ١١</span></div><div class="body" style="justify-content:center;padding-bottom:60px"><p class="qt" style="font-size:42px">«فإذا تُرك مع أهل هذا الزمان سرق من طبائعهم فصار مثلهم، فإذا نظر في سِيَر القدماء زاحمهم وتأدّب بأخلاقهم»</p>
+<p class="src" style="margin-top:12px">تلبيس إبليس</p>
+<div class="vs">
+<div class="a"><small>إذا جالستَ..</small><b>أهل الزمان</b><p>سرق طبعُك من طبائعهم.. فصرتَ مثلهم.</p><svg viewBox="0 0 24 24" fill="none" stroke="#9aa3a9" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c.8-3.5 3.2-5 6-5s5.2 1.5 6 5M13 15.4c.9-.3 1.9-.4 3-.4 2.8 0 5.2 1.5 6 5"/></svg></div>
+<div class="b"><small>إذا قرأتَ..</small><b>سِيَر القدماء</b><p>زاحمتَهم.. وتأدّبتَ بأخلاقهم.</p><svg viewBox="0 0 24 24" fill="none" stroke="#1a7d9e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div>
+</div></div><div class="foot"><span dir="ltr">@abdulla_7amdan</span></div></section>
+<section class="slide"><div class="head">التأسّي بمن سبق<span class="count">٨ / ١١</span></div><div class="body" style="justify-content:center;padding-bottom:60px"><p class="mid" style="color:var(--soft)">فلا بدّ أن نجعل لنا</p>
+<p class="big" style="margin-top:8px">نصيبًا وحظًّا<br><span style="color:var(--blue)">في هدي الأنبياء</span></p>
+<div class="verse" style="margin-top:54px"><div class="v"><span class="br">﴿</span>أُولَٰئِكَ الَّذِينَ هَدَى اللَّهُ<br><b style="color:var(--blue)">فَبِهُدَاهُمُ اقْتَدِهْ</b><span class="br">﴾</span></div><div class="ref">[سورة الأنعام: ٩٠]</div></div></div><div class="foot"><span dir="ltr">@abdulla_7amdan</span></div></section>
+<section class="slide"><div class="head">التأسّي بمن سبق<span class="count">٩ / ١١</span></div><div class="body" style="justify-content:center;padding-bottom:60px"><p class="mid" style="color:var(--soft)">وأعظمُ الهدي..</p>
+<p class="big" style="margin-top:8px">هديُ محمّد <span style="color:var(--blue)">ﷺ</span></p>
+<div class="verse" style="margin-top:54px"><div class="v"><span class="br">﴿</span>لَّقَدْ كَانَ لَكُمْ فِي رَسُولِ اللَّهِ<br><b style="color:var(--blue)">أُسْوَةٌ حَسَنَةٌ</b><span class="br">﴾</span></div><div class="ref">[سورة الأحزاب: ٢١]</div></div></div><div class="foot"><span dir="ltr">@abdulla_7amdan</span></div></section>
+<section class="slide"><div class="head">التأسّي بمن سبق<span class="count">١٠ / ١١</span></div><div class="body" style="justify-content:center;padding-bottom:60px"><p class="big" style="font-size:76px">سلسلةُ النور<br><span style="color:var(--blue)">التي نقتدي بها</span></p>
+<div class="lad"><div class="s"><span class="n">1</span><div><b>الأنبياء</b><p>فبهداهم اقتده</p></div></div><div class="s k"><span class="n">2</span><div><b>محمّد ﷺ</b><p>الأسوة الحسنة</p></div></div><div class="s"><span class="n">3</span><div><b>الصحابة رضي الله عنهم</b><p>خير القرون</p></div></div><div class="s"><span class="n">4</span><div><b>ومن تبعهم بإحسان</b><p>إلى يومنا هذا</p></div></div></div></div><div class="foot"><span dir="ltr">@abdulla_7amdan</span></div></section>
+<section class="slide"><div class="head">التأسّي بمن سبق<span class="count">١١ / ١١</span></div><div class="body" style="justify-content:center;padding-bottom:60px">
+<p class="mid" style="color:var(--soft)">فإذا استوحشتَ في الطريق..</p>
+<p class="big" style="margin-top:10px">فانظر إلى<br><span style="color:var(--blue)">الرفيق السابق</span></p>
+<div class="sep"></div>
+<p class="mid">واحرص على اللحاق بهم..<br>فـ<b style="color:var(--blue)">لستَ وحدك في الطريق</b>.</p>
+<p class="src">من كلام ابن القيم في مدارج السالكين</p>
+</div><div class="foot"><span dir="ltr">@abdulla_7amdan</span>
+<svg class="send" viewBox="0 0 24 24" fill="none" stroke="#0f1316" stroke-width="1.3" stroke-linejoin="round"><path d="M21.5 2.5 2.8 9.6l7.4 3.3 3.3 7.4z"/><path d="m21.5 2.5-11.3 10.4"/></svg></div></section>
+</body>
+</html>
